@@ -8,7 +8,7 @@ import {
 const journey = [
   {
     type: "education",
-    logo: "/IMG/EDUCATION/uty.png",
+    logo: `${import.meta.env.BASE_URL}IMG/EDUCATION/uty.png`,
     period: "September 2019 — July 2023",
     title: "Bachelor of Informatics",
     organization: "Universitas Teknologi Yogyakarta",

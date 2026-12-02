@@ -1,0 +1,52 @@
+
+import { useEffect, useState } from "react";
+import "./App.css";
+
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Skills from "./components/Skills";
+import Projects from "./components/Projects";
+import Journey from "./components/Journey";
+import Certificates from "./components/Certificates";
+import Beyond from "./components/Beyond";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+
+function App() {
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    return savedTheme || "dark";
+  });
+
+  useEffect(() => {
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((current) =>
+      current === "dark" ? "light" : "dark"
+    );
+  };
+
+  return (
+    <div className={`app theme-${theme}`}>
+      <Navbar theme={theme} toggleTheme={toggleTheme} />
+
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Journey />
+        <Certificates />
+        <Beyond />
+        <Contact />
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
+
+export default App;

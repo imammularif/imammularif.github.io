@@ -1,0 +1,149 @@
+import { motion } from "framer-motion";
+import {
+  GraduationCap,
+  BriefcaseBusiness,
+  BookOpen,
+} from "lucide-react";
+
+const journey = [
+  {
+    type: "education",
+    logo: "/IMG/EDUCATION/uty.png",
+    period: "September 2019 — July 2023",
+    title: "Bachelor of Informatics",
+    organization: "Universitas Teknologi Yogyakarta",
+    description:
+      "Completed a Bachelor's degree in Informatics with a concentration in Intelligent Systems (Sistem Cerdas).",
+    details: [
+      "Bachelor of Computer Science (S.Kom.)",
+      "GPA: 3.14 / 4.00",
+      "Focus: Intelligent Systems",
+    ],
+  },
+  {
+    type: "work",
+    period: "November 2023 — December 2024",
+    title: "Technical Support Junior / L1",
+    organization: "PLN Icon Plus",
+    description:
+      "Provided enterprise technical support, incident handling, troubleshooting, and operational assistance for telecommunications services.",
+    details: [
+      "Handled technical incidents and service requests",
+      "Supported enterprise operational services",
+      "Collaborated with technical teams",
+    ],
+  },
+  {
+    type: "career",
+    period: "January 2025 — June 2026",
+    title: "Career Break & Professional Development",
+    organization: "Independent Learning",
+    description:
+      "A period dedicated to personal well-being, technical learning, and preparing for the next professional opportunity.",
+    details: [
+      "Technical skill development",
+      "SQL and data-related practice",
+      "Personal and professional preparation",
+    ],
+  },
+  {
+    type: "work",
+    period: "June 2026 — September 2026",
+    title: "Product Operations / Digital Problem Management",
+    organization: "Bank Raya Indonesia",
+    description:
+      "Supported digital banking operations, transaction troubleshooting, incident management, and SQL-based data validation.",
+    details: [
+      "Handled 150+ operational incidents",
+      "Achieved 96% incident resolution",
+      "Worked with SQL, Grafana, Jira, and Confluence",
+    ],
+  },
+];
+
+export default function Journey() {
+  return (
+    <section className="journey-section" id="journey">
+      <div className="journey-container">
+        <motion.div
+          className="journey-heading"
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <span className="section-eyebrow">
+            MY BACKGROUND
+          </span>
+
+          <h2>
+            Career <span>Journey.</span>
+          </h2>
+
+          <p>
+            My academic background and professional
+            experiences that shaped my technical journey.
+          </p>
+        </motion.div>
+
+        <div className="journey-timeline">
+          {journey.map((item, index) => {
+            const Icon =
+            item.type === "education"
+                ? GraduationCap
+                : item.type === "career"
+                ? BookOpen
+                : BriefcaseBusiness;
+
+            return (
+              <motion.article
+                className="journey-item"
+                key={item.title}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.55,
+                  delay: index * 0.08,
+                }}
+              >
+                <div className="journey-marker">
+                  <Icon size={20} />
+                </div>
+
+                <div className="journey-card">
+                  <span className="journey-period">
+                    {item.period}
+                  </span>
+
+                    <div className="journey-card-heading">
+                    {item.logo && (
+                        <img
+                        src={item.logo}
+                        alt={`${item.organization} logo`}
+                        className="journey-logo"
+                        />
+                    )}
+
+                    <div>
+                        <h3>{item.title}</h3>
+                        <h4>{item.organization}</h4>
+                    </div>
+                    </div>
+
+                  <p>{item.description}</p>
+
+                  <ul>
+                    {item.details.map((detail) => (
+                      <li key={detail}>{detail}</li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

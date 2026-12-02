@@ -4314,3 +4314,36 @@
   }
 }
 
+
+/* ========================================
+   HERO MOBILE LAYOUT
+======================================== */
+
+@media (max-width: 768px) {
+  .hero-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-visual {
+    order: -1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 35px;
+  }
+
+  .hero-content {
+    order: 1;
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-availability,
+  .hero-location,
+  .hero-actions,
+  .hero-socials {
+    justify-content: center;
+  }
+}

@@ -6,15 +6,16 @@ export default function Hero() {
     <section className="hero-section" id="home">
       <div className="hero-container">
 
+        {/* LEFT CONTENT */}
         <motion.div
           className="hero-content"
-          initial={{ opacity: 0, x: -35 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
           <div className="hero-availability">
             <span className="availability-dot" />
-            Open to Work
+            Available for Opportunities
           </div>
 
           <p className="hero-eyebrow">
@@ -22,72 +23,82 @@ export default function Hero() {
           </p>
 
           <h1>
-            Building Digital
-            <span> Experiences</span>
+            Turning Data
             <br />
-            Through Data.
+            Into <span>Digital</span>
+            <br />
+            Experiences.
           </h1>
 
           <p className="hero-description">
-            Hi, I'm <strong>Imammul Arif</strong>. A Product Operations
-            and Data Operations professional with experience in
-            digital banking, payment operations, and enterprise
-            technical support.
+            Hi, I'm <strong>Imammul Arif</strong> — a Product Operations
+            and Data Operations professional experienced in digital
+            banking, payment operations, and technical support.
           </p>
 
           <div className="hero-location">
-            <span>⌖</span> Jakarta, Indonesia
+            <span className="location-icon">⌖</span>
+            Jakarta, Indonesia
           </div>
 
           <div className="hero-actions">
             <a href="#projects" className="hero-primary-btn">
-              Explore My Work ↗
+              Explore My Work
+              <span className="hero-arrow">↗</span>
             </a>
 
-            <a href="/CV-Imammul-Arif.pdf" className="hero-secondary-btn">
-              Download CV ↓
+            <a
+              href={`${import.meta.env.BASE_URL}CV-Imammul-Arif.pdf`}
+              className="hero-secondary-btn"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="download-icon">↓</span>
+              Download CV
             </a>
           </div>
 
           <div className="hero-socials">
-            <a href="https://github.com/imammularif"
-              target="_blank" rel="noreferrer">
+            <a
+              href="https://github.com/imammularif"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+            >
               GH
             </a>
 
-            <a href="https://linkedin.com/in/imammularif"
-              target="_blank" rel="noreferrer">
+            <a
+              href="https://linkedin.com/in/imammularif"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
               in
             </a>
           </div>
         </motion.div>
 
+        {/* RIGHT PROFILE */}
         <motion.div
           className="hero-visual"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, x: 35 }}
+          animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, delay: 0.2 }}
         >
-          <div className="hero-glow" />
+        <div className="hero-image-wrapper">
+        <div className="hero-orbit hero-orbit-one" />
+        <div className="hero-orbit hero-orbit-two" />
+        <div className="hero-orbit hero-orbit-three" />
 
-          <div className="hero-image-frame">
-            <div className="hero-image-placeholder">
-              <span style={{ fontSize: 36 }}>✦</span>
-              <span>YOUR PHOTO</span>
-              <small>Place your profile image here</small>
-            </div>
-          </div>
+        <img
+            src={`${import.meta.env.BASE_URL}IMG/PROFILE/profile.png`}
+            alt="Imammul Arif"
+            className="hero-profile-image"
+        />
+        </div>
 
-          <div className="hero-floating-card">
-            <div className="floating-icon">✦</div>
-            <div>
-              <strong>1.5+ Years</strong>
-              <span>Professional Experience</span>
-            </div>
-          </div>
 
-          <div className="hero-orbit orbit-one" />
-          <div className="hero-orbit orbit-two" />
         </motion.div>
 
       </div>

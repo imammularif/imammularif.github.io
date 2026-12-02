@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import {
   GraduationCap,
@@ -22,6 +23,7 @@ const journey = [
   },
   {
     type: "work",
+    logo: `${import.meta.env.BASE_URL}IMG/COMPANY/pln-icon-plus.png`,
     period: "November 2023 — December 2024",
     title: "Technical Support Junior / L1",
     organization: "PLN Icon Plus",
@@ -35,6 +37,7 @@ const journey = [
   },
   {
     type: "career",
+    logo: null,
     period: "January 2025 — June 2026",
     title: "Career Break & Professional Development",
     organization: "Independent Learning",
@@ -48,6 +51,7 @@ const journey = [
   },
   {
     type: "work",
+    logo: `${import.meta.env.BASE_URL}IMG/COMPANY/bank-raya.png`,
     period: "June 2026 — September 2026",
     title: "Product Operations / Digital Problem Management",
     organization: "Bank Raya Indonesia",
@@ -89,11 +93,11 @@ export default function Journey() {
         <div className="journey-timeline">
           {journey.map((item, index) => {
             const Icon =
-            item.type === "education"
+              item.type === "education"
                 ? GraduationCap
                 : item.type === "career"
-                ? BookOpen
-                : BriefcaseBusiness;
+                  ? BookOpen
+                  : BriefcaseBusiness;
 
             return (
               <motion.article
@@ -116,20 +120,24 @@ export default function Journey() {
                     {item.period}
                   </span>
 
-                    <div className="journey-card-heading">
-                    {item.logo && (
-                        <img
+                  <div className="journey-card-heading">
+                    {item.logo ? (
+                      <img
                         src={item.logo}
                         alt={`${item.organization} logo`}
                         className="journey-logo"
-                        />
+                      />
+                    ) : (
+                      <div className="journey-logo journey-logo-fallback">
+                        <BookOpen size={28} />
+                      </div>
                     )}
 
                     <div>
-                        <h3>{item.title}</h3>
-                        <h4>{item.organization}</h4>
+                      <h3>{item.title}</h3>
+                      <h4>{item.organization}</h4>
                     </div>
-                    </div>
+                  </div>
 
                   <p>{item.description}</p>
 

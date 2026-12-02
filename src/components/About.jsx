@@ -27,10 +27,14 @@ export default function About() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-eyebrow">GET TO KNOW ME</span>
+          <span className="section-eyebrow">
+            GET TO KNOW ME
+          </span>
+
           <h2>
             About <span>Me.</span>
           </h2>
+
           <p>
             Combining operational excellence, technical
             problem-solving, and data-driven insights.
@@ -40,10 +44,13 @@ export default function About() {
         <div className="about-content">
           <motion.div
             className="about-description"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            transition={{
+              duration: 0.8,
+              ease: "easeOut",
+            }}
           >
             <h3>
               Product Operations & Data Operations
@@ -73,20 +80,25 @@ export default function About() {
             </p>
           </motion.div>
 
-          <motion.div
-            className="about-stats"
-            initial={{ opacity: 0, x: 25 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            {achievements.map((item) => (
-              <div className="about-stat-card" key={item.label}>
+          <div className="about-stats">
+            {achievements.map((item, index) => (
+              <motion.div
+                className="about-stat-card"
+                key={item.label}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.8,
+                  delay: index * 0.12,
+                  ease: "easeOut",
+                }}
+              >
                 <strong>{item.value}</strong>
                 <span>{item.label}</span>
-              </div>
+              </motion.div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

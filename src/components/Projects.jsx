@@ -10,16 +10,9 @@ const projects = [
     category: "Data Analytics",
     description:
       "An analytics project exploring the most popular YouTube videos through data processing, SQL analysis, and interactive visualization.",
-    technologies: [
-      "SQL",
-      "Looker Studio",
-      "Data Pipeline",
-      "Data Analytics",
-      "Content Analytics",
-    ],
+    technologies: ["SQL", "Looker Studio", "Data Pipeline", "Data Analytics", "Content Analytics"],
     status: "Completed",
-    github:
-      "https://github.com/imammularif/Most-popular-1000-youtube-videos",
+    github: "https://github.com/imammularif/Most-popular-1000-youtube-videos",
   },
   {
     number: "02",
@@ -28,17 +21,9 @@ const projects = [
     category: "Data Engineering",
     description:
       "A data preprocessing workflow for cleaning, transforming, and preparing raw datasets for further analysis and modeling.",
-    technologies: [
-      "Python",
-      "Pandas",
-      "NumPy",
-      "Data Cleaning",
-      "Feature Engineering",
-      "ETL",
-    ],
+    technologies: ["Python", "Pandas", "NumPy", "Data Cleaning", "Feature Engineering", "ETL"],
     status: "Completed",
-    github:
-      "https://github.com/imammularif/Data-Preprocessing-Pipeline",
+    github: "https://github.com/imammularif/Data-Preprocessing-Pipeline",
   },
   {
     number: "03",
@@ -47,15 +32,9 @@ const projects = [
     category: "Database Management",
     description:
       "Technical documentation covering PostgreSQL database management, Linux Ubuntu configuration, and database access control.",
-    technologies: [
-      "PostgreSQL",
-      "Linux Ubuntu",
-      "Database Management",
-      "Access Control",
-    ],
+    technologies: ["PostgreSQL", "Linux Ubuntu", "Database Management", "Access Control"],
     status: "Documentation",
-    github:
-      "https://github.com/imammularif/DOCUMENTASI-UBUNTU-POSTGRESQL",
+    github: "https://github.com/imammularif/DOCUMENTASI-UBUNTU-POSTGRESQL",
   },
   {
     number: "04",
@@ -64,15 +43,9 @@ const projects = [
     category: "Academic Project",
     description:
       "A face recognition-based attendance system developed using Python and OpenCV with the Local Binary Patterns Histograms method.",
-    technologies: [
-      "Python",
-      "OpenCV",
-      "LBPH",
-      "Face Recognition",
-    ],
+    technologies: ["Python", "OpenCV", "LBPH", "Face Recognition"],
     status: "Academic Project",
-    github:
-      "https://github.com/imammularif/SMART-ABSENSI-WITH-FACE-RECOGNITION-LBPH-USING-PYTHON",
+    github: "https://github.com/imammularif/SMART-ABSENSI-WITH-FACE-RECOGNITION-LBPH-USING-PYTHON",
   },
   {
     number: "05",
@@ -81,18 +54,9 @@ const projects = [
     category: "Full-Stack Development",
     description:
       "A digital top-up platform project featuring authentication, database management, storage, email integration, and sandbox payment integration.",
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Supabase",
-      "PostgreSQL",
-      "Midtrans",
-    ],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Midtrans"],
     status: "Development Paused",
-    github:
-      "https://github.com/imammularif/topupku",
+    github: "https://github.com/imammularif/topupku",
   },
   {
     number: "06",
@@ -101,16 +65,9 @@ const projects = [
     category: "Database",
     description:
       "A collection of SQL exercises and database query practices covering fundamental database operations and query optimization.",
-    technologies: [
-      "SQL",
-      "PostgreSQL",
-      "MySQL",
-      "Database Management",
-      "Query Optimization",
-    ],
+    technologies: ["SQL", "PostgreSQL", "MySQL", "Database Management", "Query Optimization"],
     status: "Learning Project",
-    github:
-      "https://github.com/imammularif/Basic-SQL",
+    github: "https://github.com/imammularif/Basic-SQL",
   },
   {
     number: "07",
@@ -119,15 +76,9 @@ const projects = [
     category: "Data Science",
     description:
       "A collection of data science exercises and analysis using Python, including data exploration and visualization.",
-    technologies: [
-      "Python",
-      "Data Analysis",
-      "Google Colab",
-      "Data Visualization",
-    ],
+    technologies: ["Python", "Data Analysis", "Google Colab", "Data Visualization"],
     status: "Learning Project",
-    github:
-      "https://github.com/imammularif/DATA-SCIENCE-WITH-PYTHON",
+    github: "https://github.com/imammularif/DATA-SCIENCE-WITH-PYTHON",
   },
   {
     number: "08",
@@ -136,16 +87,9 @@ const projects = [
     category: "Machine Learning",
     description:
       "An image classification project applying convolutional neural networks to recognize and classify natural image categories.",
-    technologies: [
-      "Python",
-      "Deep Learning",
-      "TensorFlow",
-      "Keras",
-      "Computer Vision",
-    ],
+    technologies: ["Python", "Deep Learning", "TensorFlow", "Keras", "Computer Vision"],
     status: "Academic Project",
-    github:
-      "https://github.com/imammularif/natural-image-classification",
+    github: "https://github.com/imammularif/natural-image-classification",
   },
   {
     number: "09",
@@ -154,15 +98,9 @@ const projects = [
     category: "Web Development",
     description:
       "A web-based student assessment information system developed as part of a university internship project.",
-    technologies: [
-      "HTML",
-      "CSS",
-      "Database",
-      "Web Development",
-    ],
+    technologies: ["HTML", "CSS", "Database", "Web Development"],
     status: "Internship Project",
-    github:
-      "https://github.com/imammularif/WEBSITE-PENILAIAN-SISWA-SMK-N-1-GODEAN",
+    github: "https://github.com/imammularif/WEBSITE-PENILAIAN-SISWA-SMK-N-1-GODEAN",
   },
   {
     number: "10",
@@ -171,15 +109,9 @@ const projects = [
     category: "Web Development",
     description:
       "A lightweight task management web application built to organize daily activities and practice frontend development.",
-    technologies: [
-      "HTML5",
-      "Tailwind CSS",
-      "JavaScript",
-      "Git",
-    ],
+    technologies: ["HTML5", "Tailwind CSS", "JavaScript", "Git"],
     status: "Completed",
-    github:
-      "https://github.com/imammularif/task-management-app",
+    github: "https://github.com/imammularif/task-management-app",
   },
 ];
 
@@ -213,12 +145,13 @@ export default function Projects() {
             <motion.article
               className="project-card"
               key={project.number}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{
-                duration: 0.55,
-                delay: (index % 2) * 0.1,
+                duration: 0.8,
+                delay: index * 0.12,
+                ease: "easeOut",
               }}
             >
               <div className="project-card-top">

@@ -7,7 +7,6 @@ import {
   Clapperboard,
   Compass,
   Coffee,
-  ArrowUpRight,
 } from "lucide-react";
 
 const interests = [
@@ -61,15 +60,16 @@ export default function Beyond() {
       <div className="beyond-container">
         <motion.div
           className="beyond-heading"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <span className="section-label">BEYOND THE WORK</span>
+
           <h2>
             A Little More <span>About Me.</span>
           </h2>
+
           <p>
             Life is more than just work and technology. These are some of the
             things I enjoy and the interests that shape who I am outside my
@@ -85,15 +85,19 @@ export default function Beyond() {
               <motion.article
                 className="beyond-card"
                 key={item.title}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{
+                  duration: 0.8,
+                  delay: index * 0.12,
+                  ease: "easeOut",
+                }}
               >
                 <div className="beyond-card-top">
                   <div className="beyond-icon">
                     <Icon size={23} />
                   </div>
+
                   <span className="beyond-number">
                     {String(index + 1).padStart(2, "0")}
                   </span>

@@ -6,50 +6,80 @@ const projects = [
   {
     number: "01",
     title: "Most Popular 1000 YouTube Videos",
-    subtitle: "Data Analytics & Content Insights",
+    subtitle: "YouTube Data Analytics & Visualization",
     category: "Data Analytics",
     image: "/IMG/PROJECT/project-01-youtube-analytics.png",
     description:
-      "An analytics project exploring the most popular YouTube videos through data processing, SQL analysis, and interactive visualization.",
-    technologies: ["SQL", "Looker Studio", "Data Pipeline", "Data Analytics", "Content Analytics"],
+      "A data analytics project exploring 1,000 popular YouTube videos worldwide using MySQL and Google Looker Studio. It examines video performance, audience engagement, category distribution, and publication trends through SQL queries and interactive dashboard visualization.",
+    technologies: [
+      "SQL",
+      "MySQL",
+      "DBeaver",
+      "Google Looker Studio",
+      "Data Analytics",
+      "Content Analytics",
+    ],
     status: "Completed",
-    github: "https://github.com/imammularif/Most-popular-1000-youtube-videos",
+    github:
+      "https://github.com/imammularif/Most-popular-1000-youtube-videos",
   },
   {
     number: "02",
     title: "Data Preprocessing Pipeline",
-    subtitle: "Automated Data Preparation",
+    subtitle: "Data Cleaning & Preparation",
     category: "Data Engineering",
     image: "/IMG/PROJECT/project-02-data-preprocessing.png",
     description:
-      "A data preprocessing workflow for cleaning, transforming, and preparing raw datasets for further analysis and modeling.",
-    technologies: ["Python", "Pandas", "NumPy", "Data Cleaning", "Feature Engineering", "ETL"],
+      "A Python-based data preprocessing project focused on preparing raw datasets for further analysis. It explores data cleaning, transformation, and feature preparation to improve data quality and consistency.",
+    technologies: [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Data Cleaning",
+      "Data Transformation",
+      "Feature Engineering",
+    ],
     status: "Completed",
-    github: "https://github.com/imammularif/Data-Preprocessing-Pipeline",
+    github:
+      "https://github.com/imammularif/Data-Preprocessing-Pipeline",
   },
   {
     number: "03",
-    title: "Database & Linux Ubuntu PostgreSQL",
-    subtitle: "Database Documentation",
+    title: "PostgreSQL on Ubuntu",
+    subtitle: "Database & Linux Administration",
     category: "Database Management",
     image: "/IMG/PROJECT/project-03-postgresql-ubuntu.png",
     description:
-      "Technical documentation covering PostgreSQL database management, Linux Ubuntu configuration, and database access control.",
-    technologies: ["PostgreSQL", "Linux Ubuntu", "Database Management", "Access Control"],
+      "Technical documentation and hands-on practice covering PostgreSQL setup and database management in an Ubuntu environment, including configuration, database access, and access control.",
+    technologies: [
+      "PostgreSQL",
+      "Linux Ubuntu",
+      "Database Administration",
+      "Configuration",
+      "Access Control",
+    ],
     status: "Documentation",
-    github: "https://github.com/imammularif/DOCUMENTASI-UBUNTU-POSTGRESQL",
+    github:
+      "https://github.com/imammularif/DOCUMENTASI-UBUNTU-POSTGRESQL",
   },
   {
     number: "04",
     title: "Smart Attendance with Face Recognition",
-    subtitle: "Automated Attendance System",
+    subtitle: "Computer Vision & Attendance System",
     category: "Academic Project",
     image: "/IMG/PROJECT/project-04-face-recognition.png",
     description:
-      "A face recognition-based attendance system developed using Python and OpenCV with the Local Binary Patterns Histograms method.",
-    technologies: ["Python", "OpenCV", "LBPH", "Face Recognition"],
+      "An academic project that applies face recognition to an attendance system using Python and OpenCV. It implements the Local Binary Patterns Histograms (LBPH) method to support facial detection and recognition.",
+    technologies: [
+      "Python",
+      "OpenCV",
+      "LBPH",
+      "Face Recognition",
+      "Computer Vision",
+    ],
     status: "Academic Project",
-    github: "https://github.com/imammularif/SMART-ABSENSI-WITH-FACE-RECOGNITION-LBPH-USING-PYTHON",
+    github:
+      "https://github.com/imammularif/SMART-ABSENSI-WITH-FACE-RECOGNITION-LBPH-USING-PYTHON",
   },
   {
     number: "05",
@@ -58,70 +88,115 @@ const projects = [
     category: "Full-Stack Development",
     image: "/IMG/PROJECT/project-05-topupku.png",
     description:
-      "A digital top-up platform project featuring authentication, database management, storage, email integration, and sandbox payment integration.",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Midtrans"],
-    status: "Development Paused",
+      "A full-stack digital top-up platform built with Next.js and Supabase. The project includes authentication, PostgreSQL database management, file storage, email integration, and Midtrans sandbox payment integration. Real payment processing and product fulfillment are not yet available.",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Resend",
+      "Midtrans Sandbox",
+    ],
+    status: "Development Hiatus",
     github: "https://github.com/imammularif/topupku",
   },
   {
     number: "06",
-    title: "SQL & Database Basic SQL",
-    subtitle: "SQL Learning & Query Practice",
+    title: "Basic SQL",
+    subtitle: "SQL Queries & Database Fundamentals",
     category: "Database",
     image: "/IMG/PROJECT/project-06-basic-sql.png",
     description:
-      "A collection of SQL exercises and database query practices covering fundamental database operations and query optimization.",
-    technologies: ["SQL", "PostgreSQL", "MySQL", "Database Management", "Query Optimization"],
+      "A collection of SQL learning exercises and practical queries covering fundamental database operations, data retrieval, filtering, table relationships, and query-based data analysis.",
+    technologies: [
+      "SQL",
+      "PostgreSQL",
+      "MySQL",
+      "Database Fundamentals",
+      "JOIN",
+      "Query Practice",
+    ],
     status: "Learning Project",
     github: "https://github.com/imammularif/Basic-SQL",
   },
   {
     number: "07",
     title: "Data Science with Python",
-    subtitle: "Data Analysis & Visualization",
+    subtitle: "Data Exploration & Visualization",
     category: "Data Science",
     image: "/IMG/PROJECT/project-07-data-science.png",
     description:
-      "A collection of data science exercises and analysis using Python, including data exploration and visualization.",
-    technologies: ["Python", "Data Analysis", "Google Colab", "Data Visualization"],
+      "A collection of Python-based data science exercises covering data exploration, basic analysis, and visualization. The project demonstrates practical use of Python tools for working with and understanding datasets.",
+    technologies: [
+      "Python",
+      "Google Colab",
+      "Data Exploration",
+      "Data Analysis",
+      "Data Visualization",
+    ],
     status: "Learning Project",
-    github: "https://github.com/imammularif/DATA-SCIENCE-WITH-PYTHON",
+    github:
+      "https://github.com/imammularif/DATA-SCIENCE-WITH-PYTHON",
   },
   {
     number: "08",
     title: "CNN Image Classification System",
-    subtitle: "Natural Image Classification",
+    subtitle: "Deep Learning & Image Recognition",
     category: "Machine Learning",
     image: "/IMG/PROJECT/project-08-cnn-classification.png",
     description:
-      "An image classification project applying convolutional neural networks to recognize and classify natural image categories.",
-    technologies: ["Python", "Deep Learning", "TensorFlow", "Keras", "Computer Vision"],
+      "An academic image classification project that explores Convolutional Neural Networks (CNN) for recognizing and classifying natural image categories using deep learning techniques.",
+    technologies: [
+      "Python",
+      "CNN",
+      "TensorFlow",
+      "Keras",
+      "Deep Learning",
+      "Computer Vision",
+    ],
     status: "Academic Project",
-    github: "https://github.com/imammularif/natural-image-classification",
+    github:
+      "https://github.com/imammularif/natural-image-classification",
   },
   {
     number: "09",
     title: "Student Assessment Website",
-    subtitle: "Web-Based Assessment System",
+    subtitle: "Web-Based Student Assessment System",
     category: "Web Development",
     image: "/IMG/PROJECT/project-09-student-assessment.png",
     description:
-      "A web-based student assessment information system developed as part of a university internship project.",
-    technologies: ["HTML", "CSS", "Database", "Web Development"],
+      "A web-based student assessment information system developed as part of a university internship project. It focuses on presenting student assessment information through a website-based application.",
+    technologies: [
+      "HTML",
+      "CSS",
+      "Database",
+      "Web Development",
+      "Information System",
+    ],
     status: "Internship Project",
-    github: "https://github.com/imammularif/WEBSITE-PENILAIAN-SISWA-SMK-N-1-GODEAN",
+    github:
+      "https://github.com/imammularif/WEBSITE-PENILAIAN-SISWA-SMK-N-1-GODEAN",
   },
   {
     number: "10",
     title: "To-Do List Web Application",
-    subtitle: "Task Management Application",
+    subtitle: "Task & Activity Management",
     category: "Web Development",
     image: "/IMG/PROJECT/project-10-todo-list.png",
     description:
-      "A lightweight task management web application built to organize daily activities and practice frontend development.",
-    technologies: ["HTML5", "Tailwind CSS", "JavaScript", "Git"],
+      "A lightweight web-based task management application designed to organize daily activities. This project demonstrates fundamental frontend development and interactive task management functionality.",
+    technologies: [
+      "HTML5",
+      "Tailwind CSS",
+      "JavaScript",
+      "Frontend Development",
+      "Git",
+    ],
     status: "Completed",
-    github: "https://github.com/imammularif/task-management-app",
+    github:
+      "https://github.com/imammularif/task-management-app",
   },
 ];
 
@@ -143,8 +218,9 @@ export default function Projects() {
           </h2>
 
           <p>
-            A collection of data analytics, database,
-            machine learning, and web development projects.
+            A selection of projects showcasing my experience in data
+            analytics, database management, software development,
+            and machine learning.
           </p>
         </motion.div>
 
@@ -162,7 +238,6 @@ export default function Projects() {
                 ease: "easeOut",
               }}
             >
-              {/* PROJECT IMAGE */}
               <div className="project-image">
                 <img
                   src={project.image}
@@ -206,9 +281,9 @@ export default function Projects() {
                   <a
                     href={project.github}
                     target="_blank"
-                    rel="noreferrer"
-                    aria-label={`GitHub ${project.title}`}
-                    title="View GitHub"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${project.title} on GitHub`}
+                    title="View GitHub Repository"
                   >
                     <GitBranch size={19} />
                   </a>
@@ -217,8 +292,8 @@ export default function Projects() {
                     <a
                       href={project.demo}
                       target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Live demo ${project.title}`}
+                      rel="noopener noreferrer"
+                      aria-label={`View ${project.title} live demo`}
                       title="View Live Demo"
                     >
                       <ArrowUpRight size={19} />

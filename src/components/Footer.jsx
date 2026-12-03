@@ -31,6 +31,7 @@ export default function Footer() {
   return (
     <footer className="footer-section">
       <div className="footer-container">
+
         <div className="footer-top">
           <a href="#home" className="footer-logo">
             <span className="logo-mark">A.</span>
@@ -83,6 +84,7 @@ export default function Footer() {
             Designed & built by IMUL.
           </span>
         </div>
+
       </div>
     </footer>
   );

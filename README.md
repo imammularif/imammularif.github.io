@@ -1,20 +1,20 @@
 # Imammul Arif — Personal Portfolio
 
-A modern personal portfolio website built to showcase my professional profile, career journey, technical expertise, projects, certifications, and achievements.
+A modern and interactive personal portfolio website built to showcase my professional profile, career journey, technical expertise, projects, certifications, and achievements.
 
-This project represents the **next evolution of my personal portfolio**, continuing and improving upon my previous portfolio versions (Portfolio 1.0 and Portfolio 2.0) with a more refined design, enhanced user experience, and interactive features.
+This project is the latest evolution of my personal portfolio, continuing the development of Portfolio 1.0 and Portfolio 2.0. Built with React and modern frontend technologies, it introduces a more refined visual identity, improved user experience, and interactive elements.
 
 ## 🚧 Development Status
 
 **Currently in Development**
 
-This portfolio is still actively being developed and refined. New features, visual improvements, project showcases, and content updates are being implemented progressively.
+The portfolio is actively being developed and refined. Improvements to the user interface, animations, responsive layouts, content presentation, and project showcases are being implemented progressively.
 
-The current version is a work in progress, and further improvements are planned before the final release.
+The website is already deployed and publicly accessible. Further enhancements and content updates will continue as development progresses.
 
 ## 🌐 Live Website
 
-**[Visit My Portfolio](https://imammularif.github.io/portfolio-react/)**
+**[Visit My Portfolio](https://imammularif.github.io/)**
 
 ## 🛠️ Tech Stack
 
@@ -24,39 +24,46 @@ The current version is a work in progress, and further improvements are planned 
 - CSS
 - Framer Motion
 - Lucide React
+- Git & GitHub
+- GitHub Pages
 
 ## ✨ Features
 
 - Modern and responsive user interface
-- Interactive animations and transitions
-- Dark-themed visual design
+- Interactive animations and scroll-based transitions
+- Dark and light mode support
 - Professional profile and introduction
 - Career and education journey
-- Technical skills and expertise
-- Project showcase
+- Technical skills and core competencies
+- Tools and technologies showcase
+- Project portfolio and showcases
 - Certifications and achievements
-- Contact and social media links
+- Contact information and social media links
 
 ## 🗺️ Development Roadmap
 
 Planned improvements and upcoming features:
 
+- [ ] Complete and refine all portfolio sections
 - [ ] Add project screenshots and visual previews
-- [ ] Enhance the About section with animated statistics and percentage counters
+- [ ] Enhance the About section with animated statistics and counters
+- [ ] Implement consistent scroll-based animations across all sections
 - [ ] Improve interactive elements and motion effects
 - [ ] Refine responsive layouts for desktop, tablet, and mobile
 - [ ] Improve overall visual consistency and user experience
-- [ ] Final content review and deployment refinement
+- [ ] Complete content review and final deployment refinement
 
 ## 📌 Project Background
 
-This repository is the continuation and refinement of my previous personal portfolio projects:
+This repository represents the latest stage of my personal portfolio development:
 
-- **Portfolio 1.0** — My first personal portfolio website.
-- **Portfolio 2.0** — A redesigned version with improved presentation and structure.
-- **Portfolio React** — The latest iteration, built with React and modern frontend technologies, focusing on a more polished design, interactive experience, and professional presentation.
+- **Portfolio 1.0** — My first personal portfolio website, introducing my professional profile and technical background.
+- **Portfolio 2.0** — A redesigned portfolio with improved visual presentation, structure, and content organization.
+- **Personal Portfolio (React)** — The latest iteration, rebuilt using React and modern frontend technologies to deliver a more refined design, interactive experience, and professional presentation.
 
-The goal is to bring together the lessons and improvements from previous versions into a more complete and refined portfolio.
+Each version represents a step forward in improving how I present my professional background, technical capabilities, and development journey.
+
+The ultimate goal is to bring together the experience and improvements from previous versions into one comprehensive, modern, and continuously evolving personal portfolio.
 
 ---
 

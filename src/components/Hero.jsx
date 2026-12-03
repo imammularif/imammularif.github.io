@@ -13,13 +13,11 @@ export default function Hero() {
   const sectionRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
 
-  // Track scroll progress within Hero section
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
 
-  // Content and profile move at different speeds
   const contentY = useTransform(
     scrollYProgress,
     [0, 1],
@@ -38,7 +36,6 @@ export default function Hero() {
     prefersReducedMotion ? [1, 1] : [1, 0.94]
   );
 
-  // Smooth out scroll movement
   const smoothContentY = useSpring(contentY, {
     stiffness: 100,
     damping: 25,
@@ -192,6 +189,14 @@ export default function Hero() {
               alt="Imammul Arif"
               className="hero-profile-image"
             />
+
+            {/* GLOWING CORNER FRAME */}
+            <div className="hero-photo-frame" aria-hidden="true">
+              <span className="hero-frame-corner top-left" />
+              <span className="hero-frame-corner top-right" />
+              <span className="hero-frame-corner bottom-left" />
+              <span className="hero-frame-corner bottom-right" />
+            </div>
 
           </div>
         </motion.div>

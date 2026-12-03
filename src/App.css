@@ -1986,6 +1986,7 @@
 
 
 
+
 /* ========================================
    CONTACT SECTION
 ======================================== */
@@ -2001,32 +2002,14 @@
 /* BACKGROUND */
 .app.theme-dark .contact-section {
   background:
-    radial-gradient(
-      circle at 50% 100%,
-      rgba(37, 99, 235, 0.19),
-      transparent 42%
-    ),
-    linear-gradient(
-      145deg,
-      #050816 0%,
-      #0b1428 55%,
-      #07101f 100%
-    );
+    radial-gradient(circle at 50% 100%, rgba(37, 99, 235, 0.19), transparent 42%),
+    linear-gradient(145deg, #050816 0%, #0b1428 55%, #07101f 100%);
 }
 
 .app.theme-light .contact-section {
   background:
-    radial-gradient(
-      circle at 50% 100%,
-      rgba(59, 130, 246, 0.13),
-      transparent 42%
-    ),
-    linear-gradient(
-      145deg,
-      #f7f9ff 0%,
-      #edf3ff 55%,
-      #f8faff 100%
-    );
+    radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.13), transparent 42%),
+    linear-gradient(145deg, #f7f9ff 0%, #edf3ff 55%, #f8faff 100%);
 }
 
 /* AMBIENT GLOW */
@@ -2078,11 +2061,12 @@
 }
 
 /* ========================================
-   CONTACT CONTENT
+   CONTACT CONTENT - ANIMATED BORDER GLOW
 ======================================== */
 
 .contact-content {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   padding: 55px;
 
@@ -2099,6 +2083,60 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.035);
 }
 
+/* MOVING LIGHT AROUND THE BORDER */
+.contact-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 5;
+
+  background: conic-gradient(
+    from var(--contact-glow-angle, 0deg),
+    transparent 0deg,
+    transparent 245deg,
+    rgba(59, 130, 246, 0.12) 275deg,
+    #3b82f6 305deg,
+    #22d3ee 325deg,
+    #60a5fa 340deg,
+    transparent 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  animation: contactBorderRotate 5s linear infinite;
+
+  filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.65))
+          drop-shadow(0 0 12px rgba(34, 211, 238, 0.35));
+}
+
+/* ROTATING LIGHT */
+@property --contact-glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes contactBorderRotate {
+  to {
+    --contact-glow-angle: 360deg;
+  }
+}
+
+/* DARK MODE */
+.app.theme-dark .contact-content {
+  box-shadow:
+    0 24px 65px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+/* LIGHT MODE */
 .app.theme-light .contact-content {
   box-shadow:
     0 24px 65px rgba(51, 65, 85, 0.08),
@@ -2151,9 +2189,7 @@
   display: flex;
   align-items: center;
   gap: 9px;
-
   margin: 22px 0 30px;
-
   color: var(--text-muted);
   font-size: 14px;
 }
@@ -2169,11 +2205,9 @@
 
 .contact-link-card {
   position: relative;
-
   display: flex;
   align-items: center;
   gap: 15px;
-
   min-width: 0;
   padding: 17px;
 
@@ -2202,7 +2236,6 @@
 .contact-link-icon {
   width: 42px;
   height: 42px;
-
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -2260,11 +2293,7 @@
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
 
-  background: linear-gradient(
-    110deg,
-    #3b82f6,
-    #0891b2
-  );
+  background: linear-gradient(110deg, #3b82f6, #0891b2);
 
   color: #ffffff;
   font-size: 14px;
@@ -2337,14 +2366,16 @@
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  .contact-content::after {
+    animation: none;
+  }
+
   .contact-link-card,
   .contact-link-icon,
   .contact-primary-btn {
     transition: none;
   }
 }
-
-
 
 
 /* ========================================
@@ -6860,6 +6891,189 @@
 @media (prefers-reduced-motion: reduce) {
   .contact-parallax-layer {
     will-change: auto;
+  }
+}
+
+
+
+/* ========================================
+   HERO PROFILE - GLOWING CORNER FRAME
+======================================== */
+
+.hero-image-wrapper {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Animated light around the photo */
+.hero-photo-frame {
+  position: absolute;
+  inset: 5%;
+  z-index: 5;
+  border-radius: 24px;
+  pointer-events: none;
+}
+
+/* Moving neon border */
+.hero-photo-frame::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 230deg,
+    rgba(34, 211, 238, 0.15) 260deg,
+    #22d3ee 290deg,
+    #60a5fa 315deg,
+    rgba(34, 211, 238, 0.15) 340deg,
+    transparent 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  animation: heroFrameRotate 5s linear infinite;
+  filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.7));
+}
+
+/* Four glowing corners */
+.hero-frame-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-color: #60a5fa;
+  border-style: solid;
+  filter:
+    drop-shadow(0 0 4px rgba(96, 165, 250, 0.9))
+    drop-shadow(0 0 10px rgba(34, 211, 238, 0.55));
+  animation: heroCornerPulse 2.8s ease-in-out infinite;
+}
+
+.hero-frame-corner.top-left {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 12px;
+}
+
+.hero-frame-corner.top-right {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+  border-top-right-radius: 12px;
+}
+
+.hero-frame-corner.bottom-left {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: 12px;
+}
+
+.hero-frame-corner.bottom-right {
+  right: 0;
+  bottom: 0;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 12px;
+}
+
+/* Dark and light theme */
+.app.theme-light .hero-frame-corner {
+  border-color: #2563eb;
+  filter:
+    drop-shadow(0 0 4px rgba(37, 99, 235, 0.65))
+    drop-shadow(0 0 9px rgba(8, 145, 178, 0.4));
+}
+
+.app.theme-light .hero-photo-frame::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 230deg,
+    rgba(37, 99, 235, 0.15) 260deg,
+    #2563eb 290deg,
+    #0891b2 315deg,
+    rgba(37, 99, 235, 0.15) 340deg,
+    transparent 360deg
+  );
+}
+
+/* Animations */
+@keyframes heroFrameRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heroCornerPulse {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo-frame::before,
+  .hero-frame-corner {
+    animation: none;
+  }
+}
+
+
+
+/* ========================================
+   NAVBAR - ENHANCED EXISTING ACTIVE GLOW
+======================================== */
+
+.nav-links a.active {
+  animation: activeNavPulse 2s ease-in-out infinite;
+}
+
+@keyframes activeNavPulse {
+  0%, 100% {
+    filter: brightness(1);
+    text-shadow: 0 0 6px rgba(96, 165, 250, 0.35);
+  }
+
+  50% {
+    filter: brightness(1.3);
+    text-shadow:
+      0 0 8px rgba(96, 165, 250, 0.75),
+      0 0 18px rgba(34, 211, 238, 0.45);
+  }
+}
+
+.app.theme-light .nav-links a.active {
+  animation-name: activeNavPulseLight;
+}
+
+@keyframes activeNavPulseLight {
+  0%, 100% {
+    filter: brightness(1);
+    text-shadow: 0 0 5px rgba(37, 99, 235, 0.2);
+  }
+
+  50% {
+    filter: brightness(1.15);
+    text-shadow:
+      0 0 8px rgba(37, 99, 235, 0.45),
+      0 0 15px rgba(8, 145, 178, 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links a.active {
+    animation: none;
   }
 }
 

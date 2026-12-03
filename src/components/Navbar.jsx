@@ -59,7 +59,6 @@ export default function Navbar({ theme, toggleTheme }) {
     };
   }, []);
 
-
   // ACTIVE SECTION OBSERVER
   useEffect(() => {
     const sections = navLinks
@@ -134,20 +133,32 @@ export default function Navbar({ theme, toggleTheme }) {
         >
           {navLinks.map((link) => {
             const sectionId = link.href.slice(1);
+            const isActive = activeSection === sectionId;
 
             return (
               <a
                 key={link.name}
                 href={link.href}
-                className={
-                  activeSection === sectionId ? "active" : ""
-                }
-                aria-current={
-                  activeSection === sectionId ? "location" : undefined
-                }
+                className={isActive ? "active" : ""}
+                aria-current={isActive ? "location" : undefined}
                 onClick={() => closeMenu(sectionId)}
               >
-                {link.name}
+                <span className="nav-link-label">{link.name}</span>
+
+                {isActive && (
+                  <motion.span
+                    className="nav-active-indicator"
+                    layoutId="nav-active-indicator"
+                    transition={{
+                      type: "spring",
+                      stiffness: 380,
+                      damping: 28,
+                    }}
+                  >
+                    <span className="nav-active-dot" />
+                    <span className="nav-active-line" />
+                  </motion.span>
+                )}
               </a>
             );
           })}
@@ -191,7 +202,7 @@ export default function Navbar({ theme, toggleTheme }) {
           </a>
         </div>
 
-        {/* ANIMATED MOBILE MENU */}
+        {/* MOBILE MENU TOGGLE */}
         <button
           type="button"
           className="nav-toggle"

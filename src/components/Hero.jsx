@@ -48,7 +48,7 @@ export default function Hero() {
             </a>
 
             <a
-              href={`${import.meta.env.BASE_URL}CV-Imammul-Arif.pdf`}
+              href={`${import.meta.env.BASE_URL}CV/CV-Imammul-Arif.pdf`}
               className="hero-secondary-btn"
               target="_blank"
               rel="noreferrer"
@@ -93,7 +93,7 @@ export default function Hero() {
             <div className="hero-orbit hero-orbit-two" />
             <div className="hero-orbit hero-orbit-three" />
 
-            {/* NEW ORBITING LIGHTS */}
+            {/* ORBITING LIGHTS */}
             <div className="hero-light-orbit hero-light-orbit-one">
               <span />
             </div>

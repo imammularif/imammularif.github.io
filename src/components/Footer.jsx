@@ -1,15 +1,36 @@
+
 import {
-  ArrowUp,
   GitBranch,
   BriefcaseBusiness,
   Mail,
+  ArrowUpRight,
 } from "lucide-react";
+
+const socialLinks = [
+  {
+    name: "GitHub Repository",
+    icon: GitBranch,
+    href: "https://github.com/imammularif",
+    external: true,
+  },
+  {
+    name: "LinkedIn Profile",
+    icon: BriefcaseBusiness,
+    href: "https://www.linkedin.com/in/imammularif/",
+    external: true,
+  },
+  {
+    name: "Send an Email",
+    icon: Mail,
+    href: "mailto:imammularif@gmail.com",
+    external: false,
+  },
+];
 
 export default function Footer() {
   return (
     <footer className="footer-section">
       <div className="footer-container">
-
         <div className="footer-top">
           <a href="#home" className="footer-logo">
             <span className="logo-mark">A.</span>
@@ -24,30 +45,30 @@ export default function Footer() {
           </p>
 
           <div className="footer-socials">
-            <a
-              href="https://github.com/imammularif"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-            >
-              <GitBranch size={19} />
-            </a>
+            {socialLinks.map((social) => {
+              const Icon = social.icon;
 
-            <a
-              href="https://www.linkedin.com/in/imammularif/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-            >
-              <BriefcaseBusiness size={19} />
-            </a>
+              return (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  className="footer-social-link"
+                  target={social.external ? "_blank" : undefined}
+                  rel={social.external ? "noreferrer" : undefined}
+                  aria-label={social.name}
+                  title={social.name}
+                >
+                  <Icon size={19} strokeWidth={2} />
 
-            <a
-              href="mailto:imammularif@gmail.com"
-              aria-label="Email"
-            >
-              <Mail size={19} />
-            </a>
+                  <span className="footer-social-tooltip">
+                    {social.name}
+                    {social.external && (
+                      <ArrowUpRight size={13} />
+                    )}
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </div>
 
@@ -61,12 +82,7 @@ export default function Footer() {
           <span>
             Designed & built by IMUL.
           </span>
-
-          <a href="#home" className="footer-back-top">
-            Back to Top <ArrowUp size={15} />
-          </a>
         </div>
-
       </div>
     </footer>
   );

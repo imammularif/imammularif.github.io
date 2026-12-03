@@ -127,10 +127,15 @@ export default function Beyond() {
           style={{ y: headingY }}
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
+          viewport={{
+            once: true,
+            amount: 0.2,
+          }}
           transition={{
-            duration: 0.8,
-            ease: "easeOut",
+            opacity: {
+              duration: 0.65,
+              ease: "easeOut",
+            },
           }}
         >
           <span className="section-label">
@@ -160,22 +165,18 @@ export default function Beyond() {
               <motion.article
                 className="beyond-card"
                 key={item.title}
-                initial={{
-                  opacity: 0,
-                  y: shouldReduceMotion ? 0 : 25,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{
                   once: true,
-                  amount: 0.15,
+                  amount: 0.2,
                 }}
                 transition={{
-                  duration: 0.65,
-                  delay: index * 0.1,
-                  ease: "easeOut",
+                  opacity: {
+                    duration: 0.55,
+                    delay: index * 0.07,
+                    ease: "easeOut",
+                  },
                 }}
               >
                 <div className="beyond-card-top">

@@ -285,10 +285,18 @@ export default function Projects() {
         <motion.div
           className="projects-heading"
           style={{ y: headingY }}
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{
+            once: true,
+            amount: 0.2,
+          }}
+          transition={{
+            opacity: {
+              duration: 0.65,
+              ease: "easeOut",
+            },
+          }}
         >
           <span className="section-eyebrow">SELECTED WORK</span>
 
@@ -312,16 +320,18 @@ export default function Projects() {
             <motion.article
               className="project-card"
               key={project.number}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{
                 once: true,
-                amount: 0.1,
+                amount: 0.15,
               }}
               transition={{
-                duration: 0.7,
-                delay: (index % 2) * 0.12,
-                ease: "easeOut",
+                opacity: {
+                  duration: 0.55,
+                  delay: (index % 2) * 0.08,
+                  ease: "easeOut",
+                },
               }}
             >
               <div className="project-image">

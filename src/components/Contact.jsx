@@ -102,8 +102,16 @@ export default function Contact() {
           style={{ y: contentY }}
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          viewport={{
+            once: true,
+            amount: 0.2,
+          }}
+          transition={{
+            opacity: {
+              duration: 0.65,
+              ease: "easeOut",
+            },
+          }}
         >
           <span className="section-eyebrow">
             GET IN TOUCH
@@ -146,22 +154,18 @@ export default function Contact() {
                       : "noopener noreferrer"
                   }
                   className="contact-link-card"
-                  initial={{
-                    opacity: 0,
-                    y: shouldReduceMotion ? 0 : 20,
-                  }}
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
                   viewport={{
                     once: true,
                     amount: 0.2,
                   }}
                   transition={{
-                    duration: 0.55,
-                    delay: index * 0.1,
-                    ease: "easeOut",
+                    opacity: {
+                      duration: 0.5,
+                      delay: index * 0.07,
+                      ease: "easeOut",
+                    },
                   }}
                 >
                   <div className="contact-link-icon">

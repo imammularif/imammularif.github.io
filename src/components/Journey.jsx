@@ -32,8 +32,8 @@ const journey = [
     type: "work",
     logo: `${import.meta.env.BASE_URL}IMG/COMPANY/pln-icon-plus.png`,
     period: "November 2023 — December 2024",
-    title: "Technical Support Junior / L1",
-    organization: "PLN Icon Plus",
+    title: "Technical Support Junior (L1)",
+    organization: "PT Indonesia Comnets Plus (PLN Icon Plus)",
     description:
       "Provided enterprise technical support, incident handling, troubleshooting, and operational assistance for telecommunications services.",
     details: [
@@ -60,8 +60,8 @@ const journey = [
     type: "work",
     logo: `${import.meta.env.BASE_URL}IMG/COMPANY/bank-raya.png`,
     period: "June 2026 — September 2026",
-    title: "Product Operations / Digital Problem Management",
-    organization: "Bank Raya Indonesia",
+    title: "Product Operations (Middle/L2) - Digital Problem Management",
+    organization: "PT Bank Raya Indonesia Tbk",
     description:
       "Supported digital banking operations, transaction troubleshooting, incident management, and SQL-based data validation.",
     details: [

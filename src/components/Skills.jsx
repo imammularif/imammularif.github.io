@@ -13,65 +13,70 @@ const skillGroups = [
     title: "Application Support & Incident Management",
     icon: Wrench,
     description:
-      "Maintaining application stability through incident handling, troubleshooting, and system monitoring.",
+      "Handling application incidents, troubleshooting technical issues, monitoring system performance, and supporting service stability.",
     skills: [
       "Incident Management",
-      "Troubleshooting",
-      "Ticket Handling",
+      "Technical Troubleshooting",
+      "Ticket Management",
       "System Monitoring",
       "Root Cause Analysis",
+      "Incident Resolution",
     ],
   },
   {
-    title: "Digital Banking Operations",
+    title: "Digital Banking & Payment Operations",
     icon: Workflow,
     description:
-      "Supporting digital banking services and payment transaction operations.",
+      "Supporting digital banking operations, payment transaction monitoring, issue coordination, and operational reconciliation.",
     skills: [
       "QRIS & BI-FAST",
       "Payment Operations",
       "Transaction Monitoring",
-      "Reconciliation",
+      "Transaction Reconciliation",
+  
       "Partner Coordination",
     ],
   },
   {
-    title: "Database & Data Operations",
+    title: "Database & SQL",
     icon: Database,
     description:
-      "Managing and validating operational data using database technologies and SQL.",
+      "Working with relational databases to retrieve, validate, analyze, and manage operational data using SQL.",
     skills: [
       "SQL Querying",
-      "PostgreSQL",
-      "Microsoft SQL Server",
-      "MySQL",
+      "SQL JOIN & Aggregation",
       "Data Validation",
+      "PostgreSQL",
+      "MySQL",
+      "Microsoft SQL Server",
     ],
   },
   {
-    title: "Data Processing & Automation",
+    title: "Data Analytics & Processing",
     icon: ChartNoAxesCombined,
     description:
-      "Processing and analyzing data to support reporting and operational efficiency.",
+      "Preparing, processing, and analyzing structured data to identify patterns and support operational insights.",
     skills: [
-      "Python",
       "Data Analysis",
+      "Python",
       "Data Cleaning",
       "Data Processing",
+      "Data Visualization",
       "Excel",
     ],
   },
   {
-    title: "Professional Development",
+    title: "Product & Technical Collaboration",
     icon: Code2,
     description:
-      "Expanding technical knowledge through continuous learning and exploration.",
+      "Supporting cross-functional workflows through technical documentation, issue tracking, analysis, and continuous development.",
     skills: [
-      "Business Analysis",
-      "Data Engineering",
-      "Cloud Computing",
-      "Machine Learning",
-      "Generative AI",
+      "Business Analysis Fundamentals",
+      "Product Operations",
+      "Technical Documentation",
+      "Jira & Confluence",
+      "Git & GitHub",
+      "UI/UX Fundamentals",
     ],
   },
 ];
@@ -85,7 +90,8 @@ const tools = [
   "Jira",
   "Confluence",
   "Python",
-  "Excel",
+  "Microsoft Excel",
+  "Google Looker Studio",
   "Figma",
   "Git & GitHub",
 ];
@@ -139,8 +145,9 @@ export default function Skills() {
           </h2>
 
           <p>
-            Core professional competencies, technical capabilities,
-            and tools developed through experience and continuous learning.
+            Professional competencies and technical capabilities
+            developed through experience in digital banking,
+            telecommunications, data operations, and continuous learning.
           </p>
         </motion.div>
 
@@ -236,8 +243,9 @@ export default function Skills() {
             </h3>
 
             <p>
-              Software, platforms, and technologies I use
-              in my professional and development work.
+              Technologies, database platforms, and productivity tools
+              used across professional operations, data analysis,
+              and development projects.
             </p>
           </div>
 

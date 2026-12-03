@@ -30,7 +30,7 @@ const projects = [
     category: "Data Engineering",
     image: "/IMG/PROJECT/project-02-data-preprocessing.png",
     description:
-      "A Python-based data preprocessing project focused on preparing raw datasets for further analysis. It explores data cleaning, transformation, and feature preparation to improve data quality and consistency.",
+      "A Python-based ETL project focused on extracting, cleaning, transforming, and preparing raw datasets for analysis. It demonstrates modular data processing workflows using Pandas and NumPy, with support for structured storage through SQLite and CSV/Excel formats.",
     technologies: [
       "Python",
       "Pandas",
@@ -50,7 +50,7 @@ const projects = [
     category: "Database Management",
     image: "/IMG/PROJECT/project-03-postgresql-ubuntu.png",
     description:
-      "Technical documentation and hands-on practice covering PostgreSQL setup and database management in an Ubuntu environment, including configuration, database access, and access control.",
+      "Technical documentation covering PostgreSQL installation, configuration, database management, and basic administration in an Ubuntu environment, including user privileges, CRUD operations, and database backup and recovery.",
     technologies: [
       "PostgreSQL",
       "Linux Ubuntu",
@@ -69,7 +69,7 @@ const projects = [
     category: "Academic Project",
     image: "/IMG/PROJECT/project-04-face-recognition.png",
     description:
-      "An academic project that applies face recognition to an attendance system using Python and OpenCV. It implements the Local Binary Patterns Histograms (LBPH) method to support facial detection and recognition.",
+      "A Python-based smart attendance system using OpenCV and the LBPH face recognition algorithm. The application captures facial datasets, trains a recognition model, identifies registered users through a webcam, and generates attendance records in CSV and Excel formats.",
     technologies: [
       "Python",
       "OpenCV",

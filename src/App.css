@@ -850,6 +850,7 @@
 }
 
 
+
 /* ========================================
    PROJECTS SECTION
 ======================================== */
@@ -895,8 +896,8 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 30px;
+  justify-content: flex-start;
+  padding: 26px;
   border: 1px solid var(--border-color);
   border-radius: 22px;
   background: var(--bg-card);
@@ -909,12 +910,35 @@
   border-color: var(--accent);
 }
 
-.project-card-top,
-.project-card-bottom {
+/* PROJECT IMAGE */
+.project-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0 0 18px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.project-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* PROJECT HEADER */
+.project-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  margin: 0 0 16px;
+}
+
+.project-identity {
+  display: contents;
 }
 
 .project-number {
@@ -924,14 +948,19 @@
   font-weight: 700;
 }
 
-.project-category,
-.project-status {
+.project-category {
+  padding: 6px 11px;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
   color: var(--text-muted);
   font-size: 11px;
+  text-align: center;
+  line-height: 1.4;
 }
 
+/* PROJECT CONTENT */
 .project-card-content {
-  padding: 35px 0;
+  padding: 0 0 22px;
 }
 
 .project-card-content h3 {
@@ -946,12 +975,13 @@
 }
 
 .project-card-content p {
-  margin: 20px 0;
+  margin: 16px 0;
   color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.8;
 }
 
+/* TECHNOLOGIES */
 .project-technologies {
   display: flex;
   flex-wrap: wrap;
@@ -966,6 +996,34 @@
   font-size: 11px;
 }
 
+/* PROJECT BOTTOM */
+.project-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.status-indicator {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+/* PROJECT LINKS */
 .project-links {
   display: flex;
   align-items: center;
@@ -975,8 +1033,9 @@
 .project-links a {
   width: 38px;
   height: 38px;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--border-color);
   border-radius: 50%;
   color: var(--text-primary);
@@ -984,9 +1043,12 @@
 }
 
 .project-links a:hover {
-  color: var(--accent);
+  color: #fff;
+  background: var(--accent);
   border-color: var(--accent);
+  transform: translateY(-3px);
 }
+
 
 /* ========================================
    PROJECTS RESPONSIVE
@@ -2824,6 +2886,64 @@
   .project-content h3 {
     font-size: 1.12rem;
   }
+}
+
+/* STATUS INDICATOR - GLOW EFFECT */
+.status-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow:
+    0 0 6px rgba(34, 197, 94, 0.8),
+    0 0 14px rgba(34, 197, 94, 0.45);
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow:
+      0 0 6px rgba(34, 197, 94, 0.8),
+      0 0 14px rgba(34, 197, 94, 0.45);
+  }
+
+  50% {
+    opacity: 0.55;
+    box-shadow:
+      0 0 3px rgba(34, 197, 94, 0.5),
+      0 0 8px rgba(34, 197, 94, 0.2);
+  }
+}
+
+/* GITHUB BUTTON */
+.project-links a {
+  position: relative;
+}
+
+.project-links a::after {
+  content: "Open in Repository";
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: 0.25s ease;
+}
+
+.project-links a:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
 }
 
 
@@ -4814,6 +4934,114 @@
 
 
 
+/* PROJECT CARD HEADER */
+.project-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 36px;
+  margin: 0 0 20px;
+  padding: 0 2px;
+  box-sizing: border-box;
+}
+
+.project-identity {
+  display: contents;
+}
+
+.project-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 30px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+}
+
+.project-category {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 75%;
+  min-height: 30px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-color, rgba(128, 128, 128, 0.25));
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-align: center;
+  line-height: 1.3;
+  box-sizing: border-box;
+}
+
+/* PROJECT STATUS */
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.status-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex-shrink: 0;
+}
+
+/* PROJECT LINKS */
+.project-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-color, rgba(128, 128, 128, 0.25));
+  border-radius: 50%;
+  color: inherit;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.project-links a:hover {
+  transform: translateY(-3px);
+  background: var(--accent-color, #6366f1);
+  color: #ffffff;
+  border-color: var(--accent-color, #6366f1);
+}
+
+.project-links svg {
+  display: block;
+}
+
+
+
+/* SPACE BETWEEN PROJECT IMAGE AND HEADER */
+.project-image {
+  margin-bottom: 24px;
+}
+
+.project-card-top {
+  margin-top: 0;
+  margin-bottom: 20px;
+  padding: 0 4px;
+}
 
 
 

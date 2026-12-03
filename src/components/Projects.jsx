@@ -1,5 +1,12 @@
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useReducedMotion,
+} from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 const projects = [
@@ -195,8 +202,7 @@ const projects = [
       "Git",
     ],
     status: "Completed",
-    github:
-      "https://github.com/imammularif/task-management-app",
+    github: "https://github.com/imammularif/task-management-app",
   },
 ];
 
@@ -216,11 +222,69 @@ function GithubIcon() {
 }
 
 export default function Projects() {
+  const sectionRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  // PARALLAX BACKGROUND
+  const backgroundRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [100, -100]
+  );
+
+  // PARALLAX HEADING
+  const headingRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [40, -35]
+  );
+
+  // PARALLAX PROJECT GRID
+  const gridRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [55, -55]
+  );
+
+  const backgroundY = useSpring(backgroundRaw, {
+    stiffness: 45,
+    damping: 22,
+    mass: 0.5,
+  });
+
+  const headingY = useSpring(headingRaw, {
+    stiffness: 60,
+    damping: 22,
+  });
+
+  const gridY = useSpring(gridRaw, {
+    stiffness: 50,
+    damping: 22,
+  });
+
   return (
-    <section className="projects-section" id="projects">
+    <section
+      className="projects-section"
+      id="projects"
+      ref={sectionRef}
+    >
+      {/* PARALLAX BACKGROUND */}
+      <motion.div
+        className="projects-parallax-layer"
+        style={{ y: backgroundY }}
+        aria-hidden="true"
+      />
+
       <div className="projects-container">
+        {/* SECTION HEADING */}
         <motion.div
           className="projects-heading"
+          style={{ y: headingY }}
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -239,17 +303,24 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <div className="projects-grid">
+        {/* PROJECT GRID */}
+        <motion.div
+          className="projects-grid"
+          style={{ y: gridY }}
+        >
           {projects.map((project, index) => (
             <motion.article
               className="project-card"
               key={project.number}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{
+                once: true,
+                amount: 0.1,
+              }}
               transition={{
-                duration: 0.8,
-                delay: index * 0.12,
+                duration: 0.7,
+                delay: (index % 2) * 0.12,
                 ease: "easeOut",
               }}
             >
@@ -321,7 +392,7 @@ export default function Projects() {
               </div>
             </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

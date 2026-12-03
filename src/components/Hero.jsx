@@ -1,17 +1,75 @@
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useReducedMotion,
+} from "framer-motion";
 import { ArrowUpRight, Download } from "lucide-react";
 
 export default function Hero() {
+  const sectionRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  // Track scroll progress within Hero section
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Content and profile move at different speeds
+  const contentY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReducedMotion ? [0, 0] : [0, 85]
+  );
+
+  const visualY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReducedMotion ? [0, 0] : [0, -65]
+  );
+
+  const visualScale = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReducedMotion ? [1, 1] : [1, 0.94]
+  );
+
+  // Smooth out scroll movement
+  const smoothContentY = useSpring(contentY, {
+    stiffness: 100,
+    damping: 25,
+    mass: 0.4,
+  });
+
+  const smoothVisualY = useSpring(visualY, {
+    stiffness: 90,
+    damping: 22,
+    mass: 0.4,
+  });
+
+  const smoothVisualScale = useSpring(visualScale, {
+    stiffness: 100,
+    damping: 25,
+  });
+
   return (
-    <section className="hero-section" id="home">
+    <section
+      className="hero-section"
+      id="home"
+      ref={sectionRef}
+    >
       <div className="hero-container">
 
         {/* LEFT CONTENT */}
         <motion.div
           className="hero-content"
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
+          style={{ y: smoothContentY }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
         >
           <div className="hero-availability">
@@ -104,13 +162,17 @@ export default function Hero() {
         {/* RIGHT PROFILE */}
         <motion.div
           className="hero-visual"
+          style={{
+            y: smoothVisualY,
+            scale: smoothVisualScale,
+          }}
           initial={{ opacity: 0, x: 35 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, delay: 0.2 }}
         >
           <div className="hero-image-wrapper">
 
-            {/* EXISTING ORBIT RINGS */}
+            {/* ORBIT RINGS */}
             <div className="hero-orbit hero-orbit-one" />
             <div className="hero-orbit hero-orbit-two" />
             <div className="hero-orbit hero-orbit-three" />

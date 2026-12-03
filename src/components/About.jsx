@@ -88,29 +88,47 @@ export default function About() {
     amount: 0.3,
   });
 
-  // PARALLAX SCROLL
+  const shouldReduceMotion = useReducedMotion();
+
+  // SECTION SCROLL PROGRESS
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
   });
 
-  const shouldReduceMotion = useReducedMotion();
-
-  // Orb pertama bergerak ke atas saat section di-scroll
+  // BACKGROUND ORBS
   const orbOneRaw = useTransform(
     scrollYProgress,
     [0, 1],
     shouldReduceMotion ? [0, 0] : [110, -110]
   );
 
-  // Orb kedua bergerak berlawanan arah
   const orbTwoRaw = useTransform(
     scrollYProgress,
     [0, 1],
     shouldReduceMotion ? [0, 0] : [-80, 100]
   );
 
-  // Smooth parallax
+  // CONTENT PARALLAX
+  const headingRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [35, -35]
+  );
+
+  const descriptionRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [55, -45]
+  );
+
+  const statsRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [-35, 45]
+  );
+
+  // SMOOTH SPRING MOVEMENT
   const orbOneY = useSpring(orbOneRaw, {
     stiffness: 55,
     damping: 20,
@@ -121,6 +139,21 @@ export default function About() {
     stiffness: 45,
     damping: 20,
     mass: 0.5,
+  });
+
+  const headingY = useSpring(headingRaw, {
+    stiffness: 65,
+    damping: 22,
+  });
+
+  const descriptionY = useSpring(descriptionRaw, {
+    stiffness: 55,
+    damping: 22,
+  });
+
+  const statsY = useSpring(statsRaw, {
+    stiffness: 60,
+    damping: 22,
   });
 
   const fadeOnly = {
@@ -135,7 +168,7 @@ export default function About() {
       id="about"
       ref={sectionRef}
     >
-      {/* PARALLAX BACKGROUND ORBS */}
+      {/* PARALLAX BACKGROUND */}
       <motion.div
         className="about-parallax-orb about-parallax-orb-one"
         style={{ y: orbOneY }}
@@ -153,6 +186,7 @@ export default function About() {
         {/* SECTION HEADING */}
         <motion.div
           className="about-heading"
+          style={{ y: headingY }}
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -177,6 +211,7 @@ export default function About() {
           {/* ABOUT DESCRIPTION CARD */}
           <motion.div
             className="about-description"
+            style={{ y: descriptionY }}
             {...fadeOnly}
             transition={{
               duration: 0.8,
@@ -212,7 +247,11 @@ export default function About() {
           </motion.div>
 
           {/* ANIMATED ACHIEVEMENTS */}
-          <div className="about-stats" ref={statsRef}>
+          <motion.div
+            className="about-stats"
+            ref={statsRef}
+            style={{ y: statsY }}
+          >
             {achievements.map((item, index) => (
               <motion.div
                 className="about-stat-card"
@@ -236,7 +275,7 @@ export default function About() {
                 <span>{item.label}</span>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
 
         </div>
       </div>

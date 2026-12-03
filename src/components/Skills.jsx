@@ -1,5 +1,12 @@
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useReducedMotion,
+} from "framer-motion";
 import {
   Database,
   ChartNoAxesCombined,
@@ -33,7 +40,6 @@ const skillGroups = [
       "Payment Operations",
       "Transaction Monitoring",
       "Transaction Reconciliation",
-  
       "Partner Coordination",
     ],
   },
@@ -121,13 +127,84 @@ const staggerContainer = {
 };
 
 export default function Skills() {
+  const sectionRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  // SECTION SCROLL PROGRESS
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  // BACKGROUND PARALLAX
+  const backgroundRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [100, -100]
+  );
+
+  // HEADING PARALLAX
+  const headingRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [45, -40]
+  );
+
+  // SKILL CARDS PARALLAX
+  const cardsRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [35, -35]
+  );
+
+  // TOOLS SECTION PARALLAX
+  const toolsRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [65, -55]
+  );
+
+  // SMOOTH SPRINGS
+  const backgroundY = useSpring(backgroundRaw, {
+    stiffness: 45,
+    damping: 22,
+    mass: 0.5,
+  });
+
+  const headingY = useSpring(headingRaw, {
+    stiffness: 65,
+    damping: 22,
+  });
+
+  const cardsY = useSpring(cardsRaw, {
+    stiffness: 55,
+    damping: 22,
+  });
+
+  const toolsY = useSpring(toolsRaw, {
+    stiffness: 50,
+    damping: 22,
+  });
+
   return (
-    <section className="skills-section" id="skills">
+    <section
+      className="skills-section"
+      id="skills"
+      ref={sectionRef}
+    >
+      {/* PARALLAX BACKGROUND */}
+      <motion.div
+        className="skills-parallax-layer"
+        style={{ y: backgroundY }}
+        aria-hidden="true"
+      />
+
       <div className="skills-container">
 
         {/* SECTION HEADING */}
         <motion.div
           className="skills-heading"
+          style={{ y: headingY }}
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
@@ -154,6 +231,7 @@ export default function Skills() {
         {/* CORE COMPETENCIES */}
         <motion.div
           className="skills-grid"
+          style={{ y: cardsY }}
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -225,6 +303,7 @@ export default function Skills() {
         {/* TOOLS & TECHNOLOGIES */}
         <motion.div
           className="tools-section"
+          style={{ y: toolsY }}
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"

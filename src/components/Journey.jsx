@@ -1,5 +1,12 @@
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useReducedMotion,
+} from "framer-motion";
 import {
   GraduationCap,
   BriefcaseBusiness,
@@ -66,15 +73,73 @@ const journey = [
 ];
 
 export default function Journey() {
+  const sectionRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  // BACKGROUND PARALLAX
+  const backgroundRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [100, -100]
+  );
+
+  // HEADING PARALLAX
+  const headingRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [40, -35]
+  );
+
+  // TIMELINE PARALLAX
+  const timelineRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [55, -45]
+  );
+
+  const backgroundY = useSpring(backgroundRaw, {
+    stiffness: 45,
+    damping: 22,
+    mass: 0.5,
+  });
+
+  const headingY = useSpring(headingRaw, {
+    stiffness: 60,
+    damping: 22,
+  });
+
+  const timelineY = useSpring(timelineRaw, {
+    stiffness: 50,
+    damping: 22,
+  });
+
   return (
-    <section className="journey-section" id="journey">
+    <section
+      className="journey-section"
+      id="journey"
+      ref={sectionRef}
+    >
+      {/* AMBIENT PARALLAX BACKGROUND */}
+      <motion.div
+        className="journey-parallax-layer"
+        style={{ y: backgroundY }}
+        aria-hidden="true"
+      />
+
       <div className="journey-container">
+        {/* SECTION HEADING */}
         <motion.div
           className="journey-heading"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          style={{ y: headingY }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.7 }}
         >
           <span className="section-eyebrow">
             MY BACKGROUND
@@ -90,7 +155,11 @@ export default function Journey() {
           </p>
         </motion.div>
 
-        <div className="journey-timeline">
+        {/* TIMELINE */}
+        <motion.div
+          className="journey-timeline"
+          style={{ y: timelineY }}
+        >
           {journey.map((item, index) => {
             const Icon =
               item.type === "education"
@@ -103,12 +172,22 @@ export default function Journey() {
               <motion.article
                 className="journey-item"
                 key={item.title}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
+                initial={{
+                  opacity: 0,
+                  x: shouldReduceMotion ? 0 : -25,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0,
+                }}
+                viewport={{
+                  once: true,
+                  amount: 0.2,
+                }}
                 transition={{
-                  duration: 0.55,
-                  delay: index * 0.08,
+                  duration: 0.65,
+                  delay: index * 0.1,
+                  ease: "easeOut",
                 }}
               >
                 <div className="journey-marker">
@@ -126,6 +205,7 @@ export default function Journey() {
                         src={item.logo}
                         alt={`${item.organization} logo`}
                         className="journey-logo"
+                        loading="lazy"
                       />
                     ) : (
                       <div className="journey-logo journey-logo-fallback">
@@ -150,7 +230,7 @@ export default function Journey() {
               </motion.article>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

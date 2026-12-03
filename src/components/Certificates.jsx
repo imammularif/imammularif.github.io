@@ -1,5 +1,12 @@
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useReducedMotion,
+} from "framer-motion";
 import {
   ChartNoAxesCombined,
   Brain,
@@ -71,15 +78,73 @@ const certificateGroups = [
 ];
 
 export default function Certificates() {
+  const sectionRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  // BACKGROUND PARALLAX
+  const backgroundRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [95, -95]
+  );
+
+  // HEADING PARALLAX
+  const headingRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [40, -35]
+  );
+
+  // CERTIFICATE GRID PARALLAX
+  const gridRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [50, -50]
+  );
+
+  const backgroundY = useSpring(backgroundRaw, {
+    stiffness: 45,
+    damping: 22,
+    mass: 0.5,
+  });
+
+  const headingY = useSpring(headingRaw, {
+    stiffness: 60,
+    damping: 22,
+  });
+
+  const gridY = useSpring(gridRaw, {
+    stiffness: 50,
+    damping: 22,
+  });
+
   return (
-    <section className="certificates-section" id="certificates">
+    <section
+      className="certificates-section"
+      id="certificates"
+      ref={sectionRef}
+    >
+      {/* PARALLAX BACKGROUND */}
+      <motion.div
+        className="certificates-parallax-layer"
+        style={{ y: backgroundY }}
+        aria-hidden="true"
+      />
+
       <div className="certificates-container">
+        {/* SECTION HEADING */}
         <motion.div
           className="certificates-heading"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          style={{ y: headingY }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.7 }}
         >
           <p className="section-label">CREDENTIALS</p>
 
@@ -95,7 +160,11 @@ export default function Certificates() {
           </p>
         </motion.div>
 
-        <div className="certificates-grid">
+        {/* CERTIFICATE GRID */}
+        <motion.div
+          className="certificates-grid"
+          style={{ y: gridY }}
+        >
           {certificateGroups.map((group, index) => {
             const Icon = group.icon;
 
@@ -103,12 +172,22 @@ export default function Certificates() {
               <motion.article
                 className="certificate-group"
                 key={group.number}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
+                initial={{
+                  opacity: 0,
+                  y: shouldReduceMotion ? 0 : 30,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                viewport={{
+                  once: true,
+                  amount: 0.12,
+                }}
                 transition={{
-                  duration: 0.5,
+                  duration: 0.6,
                   delay: index * 0.08,
+                  ease: "easeOut",
                 }}
               >
                 <div className="certificate-group-header">
@@ -146,7 +225,7 @@ export default function Certificates() {
               </motion.article>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

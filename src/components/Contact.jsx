@@ -1,4 +1,12 @@
-import { motion } from "framer-motion";
+
+import { useRef } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useReducedMotion,
+} from "framer-motion";
 
 import {
   Mail,
@@ -30,15 +38,72 @@ const contacts = [
 ];
 
 export default function Contact() {
+  const sectionRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  // BACKGROUND PARALLAX
+  const backgroundRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [90, -90]
+  );
+
+  // CONTENT PARALLAX
+  const contentRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [45, -35]
+  );
+
+  // CONTACT CARDS PARALLAX
+  const cardsRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [55, -45]
+  );
+
+  const backgroundY = useSpring(backgroundRaw, {
+    stiffness: 45,
+    damping: 22,
+    mass: 0.5,
+  });
+
+  const contentY = useSpring(contentRaw, {
+    stiffness: 60,
+    damping: 22,
+  });
+
+  const cardsY = useSpring(cardsRaw, {
+    stiffness: 50,
+    damping: 22,
+  });
+
   return (
-    <section className="contact-section" id="contact">
+    <section
+      className="contact-section"
+      id="contact"
+      ref={sectionRef}
+    >
+      {/* PARALLAX BACKGROUND */}
+      <motion.div
+        className="contact-parallax-layer"
+        style={{ y: backgroundY }}
+        aria-hidden="true"
+      />
+
       <div className="contact-container">
         <motion.div
           className="contact-content"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          style={{ y: contentY }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.7 }}
         >
           <span className="section-eyebrow">
             GET IN TOUCH
@@ -60,21 +125,44 @@ export default function Contact() {
             Jakarta, Indonesia
           </div>
 
-          <div className="contact-links">
-            {contacts.map((item) => {
+          {/* CONTACT LINKS */}
+          <motion.div
+            className="contact-links"
+            style={{ y: cardsY }}
+          >
+            {contacts.map((item, index) => {
               const Icon = item.icon;
 
               return (
-                <a
+                <motion.a
                   href={item.href}
                   key={item.label}
                   target={
                     item.label === "Email" ? undefined : "_blank"
                   }
                   rel={
-                    item.label === "Email" ? undefined : "noreferrer"
+                    item.label === "Email"
+                      ? undefined
+                      : "noopener noreferrer"
                   }
                   className="contact-link-card"
+                  initial={{
+                    opacity: 0,
+                    y: shouldReduceMotion ? 0 : 20,
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+                  viewport={{
+                    once: true,
+                    amount: 0.2,
+                  }}
+                  transition={{
+                    duration: 0.55,
+                    delay: index * 0.1,
+                    ease: "easeOut",
+                  }}
                 >
                   <div className="contact-link-icon">
                     <Icon size={21} />
@@ -86,18 +174,29 @@ export default function Contact() {
                   </div>
 
                   <ArrowUpRight size={18} />
-                </a>
+                </motion.a>
               );
             })}
-          </div>
+          </motion.div>
 
-          <a
+          {/* PRIMARY EMAIL BUTTON */}
+          <motion.a
             href="mailto:imammularif@gmail.com?subject=Professional%20Opportunity"
             className="contact-primary-btn"
+            whileHover={
+              shouldReduceMotion
+                ? undefined
+                : { y: -4, scale: 1.02 }
+            }
+            whileTap={
+              shouldReduceMotion
+                ? undefined
+                : { scale: 0.98 }
+            }
           >
             Send Me an Email
             <ArrowUpRight size={18} />
-          </a>
+          </motion.a>
         </motion.div>
       </div>
     </section>

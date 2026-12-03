@@ -1,5 +1,12 @@
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useReducedMotion,
+} from "framer-motion";
 import {
   Gamepad2,
   Music2,
@@ -55,16 +62,80 @@ const interests = [
 ];
 
 export default function Beyond() {
+  const sectionRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  // BACKGROUND PARALLAX
+  const backgroundRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [90, -90]
+  );
+
+  // HEADING PARALLAX
+  const headingRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [35, -30]
+  );
+
+  // INTEREST GRID PARALLAX
+  const gridRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [50, -45]
+  );
+
+  const backgroundY = useSpring(backgroundRaw, {
+    stiffness: 45,
+    damping: 22,
+    mass: 0.5,
+  });
+
+  const headingY = useSpring(headingRaw, {
+    stiffness: 60,
+    damping: 22,
+  });
+
+  const gridY = useSpring(gridRaw, {
+    stiffness: 50,
+    damping: 22,
+  });
+
   return (
-    <section className="beyond-section" id="beyond">
+    <section
+      className="beyond-section"
+      id="beyond"
+      ref={sectionRef}
+    >
+      {/* AMBIENT PARALLAX BACKGROUND */}
+      <motion.div
+        className="beyond-parallax-layer"
+        style={{ y: backgroundY }}
+        aria-hidden="true"
+      />
+
       <div className="beyond-container">
+        {/* SECTION HEADING */}
         <motion.div
           className="beyond-heading"
+          style={{ y: headingY }}
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{
+            duration: 0.8,
+            ease: "easeOut",
+          }}
         >
-          <span className="section-label">BEYOND THE WORK</span>
+          <span className="section-label">
+            BEYOND THE WORK
+          </span>
 
           <h2>
             A Little More <span>About Me.</span>
@@ -77,7 +148,11 @@ export default function Beyond() {
           </p>
         </motion.div>
 
-        <div className="beyond-grid">
+        {/* INTEREST GRID */}
+        <motion.div
+          className="beyond-grid"
+          style={{ y: gridY }}
+        >
           {interests.map((item, index) => {
             const Icon = item.icon;
 
@@ -85,11 +160,21 @@ export default function Beyond() {
               <motion.article
                 className="beyond-card"
                 key={item.title}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                initial={{
+                  opacity: 0,
+                  y: shouldReduceMotion ? 0 : 25,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                viewport={{
+                  once: true,
+                  amount: 0.15,
+                }}
                 transition={{
-                  duration: 0.8,
-                  delay: index * 0.12,
+                  duration: 0.65,
+                  delay: index * 0.1,
                   ease: "easeOut",
                 }}
               >
@@ -104,6 +189,7 @@ export default function Beyond() {
                 </div>
 
                 <h3>{item.title}</h3>
+
                 <p>{item.description}</p>
 
                 <div className="beyond-tags">
@@ -114,7 +200,7 @@ export default function Beyond() {
               </motion.article>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

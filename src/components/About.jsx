@@ -1,6 +1,13 @@
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import {
+  motion,
+  useInView,
+  useScroll,
+  useTransform,
+  useSpring,
+  useReducedMotion,
+} from "framer-motion";
 
 const achievements = [
   {
@@ -73,11 +80,47 @@ function AnimatedCounter({ value, suffix, decimals = 0, start }) {
 }
 
 export default function About() {
+  const sectionRef = useRef(null);
   const statsRef = useRef(null);
 
   const isInView = useInView(statsRef, {
     once: false,
     amount: 0.3,
+  });
+
+  // PARALLAX SCROLL
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const shouldReduceMotion = useReducedMotion();
+
+  // Orb pertama bergerak ke atas saat section di-scroll
+  const orbOneRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [110, -110]
+  );
+
+  // Orb kedua bergerak berlawanan arah
+  const orbTwoRaw = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [-80, 100]
+  );
+
+  // Smooth parallax
+  const orbOneY = useSpring(orbOneRaw, {
+    stiffness: 55,
+    damping: 20,
+    mass: 0.4,
+  });
+
+  const orbTwoY = useSpring(orbTwoRaw, {
+    stiffness: 45,
+    damping: 20,
+    mass: 0.5,
   });
 
   const fadeOnly = {
@@ -87,7 +130,24 @@ export default function About() {
   };
 
   return (
-    <section className="about-section" id="about">
+    <section
+      className="about-section"
+      id="about"
+      ref={sectionRef}
+    >
+      {/* PARALLAX BACKGROUND ORBS */}
+      <motion.div
+        className="about-parallax-orb about-parallax-orb-one"
+        style={{ y: orbOneY }}
+        aria-hidden="true"
+      />
+
+      <motion.div
+        className="about-parallax-orb about-parallax-orb-two"
+        style={{ y: orbTwoY }}
+        aria-hidden="true"
+      />
+
       <div className="about-container">
 
         {/* SECTION HEADING */}

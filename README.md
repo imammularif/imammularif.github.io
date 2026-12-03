@@ -50,41 +50,73 @@ The website is deployed and publicly accessible. Future updates may include cont
 ## 📁 Project Structure
 
 ```text
+
 portfolio-react/
-├── public/
-│   ├── favicon.svg
-│   ├── icons.svg
-│   ├── CV/
-│   └── IMG/
-│       ├── COMPANY/
-│       │   ├── bank-raya.png
-│       │   └── pln-icon-plus.png
-│       ├── EDUCATION/
-│       │   └── uty.png
-│       ├── PROFILE/
-│       │   └── profile.png
-│       └── PROJECT/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
 │
-└── src/
-    ├── assets/
-    │   ├── hero.png
-    │   ├── react.svg
-    │   └── vite.svg
-    ├── components/
-    │   ├── About.jsx
-    │   ├── Beyond.jsx
-    │   ├── Certificates.jsx
-    │   ├── Contact.jsx
-    │   ├── Footer.jsx
-    │   ├── Hero.jsx
-    │   ├── Journey.jsx
-    │   ├── Navbar.jsx
-    │   ├── Projects.jsx
-    │   └── Skills.jsx
-    ├── App.css
-    ├── App.jsx
-    ├── index.css
-    └── main.jsx
+├── public/
+│   ├── CV/
+│   │   └── CV-Imammul-Arif.pdf
+│   │
+│   ├── IMG/
+│   │   ├── COMPANY/
+│   │   │   ├── bank-raya.png
+│   │   │   └── pln-icon-plus.png
+│   │   │
+│   │   ├── EDUCATION/
+│   │   │   └── uty.png
+│   │   │
+│   │   ├── PROFILE/
+│   │   │   └── profile.png
+│   │   │
+│   │   └── PROJECT/
+│   │       ├── project-01-youtube-analytics.png
+│   │       ├── project-02-data-preprocessing.png
+│   │       ├── project-03-postgresql-ubuntu.png
+│   │       ├── project-04-face-recognition.png
+│   │       ├── project-05-topupku.png
+│   │       ├── project-06-basic-sql.png
+│   │       ├── project-07-data-science.png
+│   │       ├── project-08-cnn-classification.png
+│   │       ├── project-09-student-assessment.png
+│   │       └── project-10-todo-list.png
+│   │
+│   ├── favicon.svg
+│   └── icons.svg
+│
+├── src/
+│   ├── assets/
+│   │   ├── hero.png
+│   │   ├── react.svg
+│   │   └── vite.svg
+│   │
+│   ├── components/
+│   │   ├── About.jsx
+│   │   ├── Beyond.jsx
+│   │   ├── Certificates.jsx
+│   │   ├── Contact.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Hero.jsx
+│   │   ├── Journey.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── Projects.jsx
+│   │   └── Skills.jsx
+│   │
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+│
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package-lock.json
+├── package.json
+├── README.md
+└── vite.config.js
+
 ```
 
 ## 🗺️ Development Roadmap

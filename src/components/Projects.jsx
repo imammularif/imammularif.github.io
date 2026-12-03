@@ -8,6 +8,7 @@ const projects = [
     title: "Most Popular 1000 YouTube Videos",
     subtitle: "Data Analytics & Content Insights",
     category: "Data Analytics",
+    image: "/IMG/PROJECT/project-01-youtube-analytics.png",
     description:
       "An analytics project exploring the most popular YouTube videos through data processing, SQL analysis, and interactive visualization.",
     technologies: ["SQL", "Looker Studio", "Data Pipeline", "Data Analytics", "Content Analytics"],
@@ -19,6 +20,7 @@ const projects = [
     title: "Data Preprocessing Pipeline",
     subtitle: "Automated Data Preparation",
     category: "Data Engineering",
+    image: "/IMG/PROJECT/project-02-data-preprocessing.png",
     description:
       "A data preprocessing workflow for cleaning, transforming, and preparing raw datasets for further analysis and modeling.",
     technologies: ["Python", "Pandas", "NumPy", "Data Cleaning", "Feature Engineering", "ETL"],
@@ -30,6 +32,7 @@ const projects = [
     title: "Database & Linux Ubuntu PostgreSQL",
     subtitle: "Database Documentation",
     category: "Database Management",
+    image: "/IMG/PROJECT/project-03-postgresql-ubuntu.png",
     description:
       "Technical documentation covering PostgreSQL database management, Linux Ubuntu configuration, and database access control.",
     technologies: ["PostgreSQL", "Linux Ubuntu", "Database Management", "Access Control"],
@@ -41,6 +44,7 @@ const projects = [
     title: "Smart Attendance with Face Recognition",
     subtitle: "Automated Attendance System",
     category: "Academic Project",
+    image: "/IMG/PROJECT/project-04-face-recognition.png",
     description:
       "A face recognition-based attendance system developed using Python and OpenCV with the Local Binary Patterns Histograms method.",
     technologies: ["Python", "OpenCV", "LBPH", "Face Recognition"],
@@ -52,6 +56,7 @@ const projects = [
     title: "TOPUPKU",
     subtitle: "Digital Top-Up Platform",
     category: "Full-Stack Development",
+    image: "/IMG/PROJECT/project-05-topupku.png",
     description:
       "A digital top-up platform project featuring authentication, database management, storage, email integration, and sandbox payment integration.",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Midtrans"],
@@ -63,6 +68,7 @@ const projects = [
     title: "SQL & Database Basic SQL",
     subtitle: "SQL Learning & Query Practice",
     category: "Database",
+    image: "/IMG/PROJECT/project-06-basic-sql.png",
     description:
       "A collection of SQL exercises and database query practices covering fundamental database operations and query optimization.",
     technologies: ["SQL", "PostgreSQL", "MySQL", "Database Management", "Query Optimization"],
@@ -74,6 +80,7 @@ const projects = [
     title: "Data Science with Python",
     subtitle: "Data Analysis & Visualization",
     category: "Data Science",
+    image: "/IMG/PROJECT/project-07-data-science.png",
     description:
       "A collection of data science exercises and analysis using Python, including data exploration and visualization.",
     technologies: ["Python", "Data Analysis", "Google Colab", "Data Visualization"],
@@ -85,6 +92,7 @@ const projects = [
     title: "CNN Image Classification System",
     subtitle: "Natural Image Classification",
     category: "Machine Learning",
+    image: "/IMG/PROJECT/project-08-cnn-classification.png",
     description:
       "An image classification project applying convolutional neural networks to recognize and classify natural image categories.",
     technologies: ["Python", "Deep Learning", "TensorFlow", "Keras", "Computer Vision"],
@@ -96,6 +104,7 @@ const projects = [
     title: "Student Assessment Website",
     subtitle: "Web-Based Assessment System",
     category: "Web Development",
+    image: "/IMG/PROJECT/project-09-student-assessment.png",
     description:
       "A web-based student assessment information system developed as part of a university internship project.",
     technologies: ["HTML", "CSS", "Database", "Web Development"],
@@ -107,6 +116,7 @@ const projects = [
     title: "To-Do List Web Application",
     subtitle: "Task Management Application",
     category: "Web Development",
+    image: "/IMG/PROJECT/project-10-todo-list.png",
     description:
       "A lightweight task management web application built to organize daily activities and practice frontend development.",
     technologies: ["HTML5", "Tailwind CSS", "JavaScript", "Git"],
@@ -126,9 +136,7 @@ export default function Projects() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-eyebrow">
-            SELECTED WORK
-          </span>
+          <span className="section-eyebrow">SELECTED WORK</span>
 
           <h2>
             Featured <span>Projects.</span>
@@ -154,6 +162,15 @@ export default function Projects() {
                 ease: "easeOut",
               }}
             >
+              {/* PROJECT IMAGE */}
+              <div className="project-image">
+                <img
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                  loading="lazy"
+                />
+              </div>
+
               <div className="project-card-top">
                 <span className="project-number">
                   {project.number}

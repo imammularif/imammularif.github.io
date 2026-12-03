@@ -2,7 +2,7 @@
 
 A modern and interactive personal portfolio website built to showcase my professional profile, career journey, technical expertise, projects, certifications, and achievements.
 
-This project is the latest evolution of my personal portfolio, continuing the development of Portfolio 1.0 and Portfolio 2.0. Built with React and modern frontend technologies, it introduces a more refined visual identity, improved user experience, and interactive elements.
+This project is the latest evolution of my personal portfolio, continuing the development of Portfolio 1.0 and Portfolio 2.0. Rebuilt with React and modern frontend technologies, it introduces a refined visual identity, improved user experience, and interactive elements.
 
 ## 🚧 Development Status
 
@@ -39,6 +39,46 @@ The website is already deployed and publicly accessible. Further enhancements an
 - Project portfolio and showcases
 - Certifications and achievements
 - Contact information and social media links
+
+## 📁 Project Structure
+
+```text
+portfolio-react/
+├── public/
+│   ├── favicon.svg
+│   ├── icons.svg
+│   ├── CV/
+│   └── IMG/
+│       ├── COMPANY/
+│       │   ├── bank-raya.png
+│       │   └── pln-icon-plus.png
+│       ├── EDUCATION/
+│       │   └── uty.png
+│       ├── PROFILE/
+│       │   └── profile.png
+│       └── PROJECT/
+│
+└── src/
+    ├── assets/
+    │   ├── hero.png
+    │   ├── react.svg
+    │   └── vite.svg
+    ├── components/
+    │   ├── About.jsx
+    │   ├── Beyond.jsx
+    │   ├── Certificates.jsx
+    │   ├── Contact.jsx
+    │   ├── Footer.jsx
+    │   ├── Hero.jsx
+    │   ├── Journey.jsx
+    │   ├── Navbar.jsx
+    │   ├── Projects.jsx
+    │   └── Skills.jsx
+    ├── App.css
+    ├── App.jsx
+    ├── index.css
+    └── main.jsx
+```
 
 ## 🗺️ Development Roadmap
 

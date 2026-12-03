@@ -1,4 +1,4 @@
-# Imammul Arif — Personal Portfolio
+# Imammul Arif - Personal Portfolio
 
 A modern and interactive personal portfolio website built to showcase my professional profile, career journey, technical expertise, projects, certifications, and achievements.
 

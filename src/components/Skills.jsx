@@ -10,125 +10,265 @@ import {
 
 const skillGroups = [
   {
-    title: "Data & Database",
-    icon: Database,
+    title: "Application Support & Incident Management",
+    icon: Wrench,
+    description:
+      "Maintaining application stability through incident handling, troubleshooting, and system monitoring.",
     skills: [
-      "SQL",
+      "Incident Management",
+      "Troubleshooting",
+      "Ticket Handling",
+      "System Monitoring",
+      "Root Cause Analysis",
+    ],
+  },
+  {
+    title: "Digital Banking Operations",
+    icon: Workflow,
+    description:
+      "Supporting digital banking services and payment transaction operations.",
+    skills: [
+      "QRIS & BI-FAST",
+      "Payment Operations",
+      "Transaction Monitoring",
+      "Reconciliation",
+      "Partner Coordination",
+    ],
+  },
+  {
+    title: "Database & Data Operations",
+    icon: Database,
+    description:
+      "Managing and validating operational data using database technologies and SQL.",
+    skills: [
+      "SQL Querying",
       "PostgreSQL",
       "Microsoft SQL Server",
       "MySQL",
-      "Database Management",
       "Data Validation",
     ],
   },
   {
-    title: "Product & Operations",
-    icon: Workflow,
-    skills: [
-      "Product Operations",
-      "Incident Management",
-      "Payment Operations",
-      "Troubleshooting",
-      "Problem Management",
-    ],
-  },
-  {
-    title: "Analytics & Programming",
+    title: "Data Processing & Automation",
     icon: ChartNoAxesCombined,
+    description:
+      "Processing and analyzing data to support reporting and operational efficiency.",
     skills: [
       "Python",
       "Data Analysis",
-      "SQL Query Analysis",
-      "Data Reporting",
+      "Data Cleaning",
+      "Data Processing",
+      "Excel",
     ],
   },
   {
-    title: "Tools & Platforms",
-    icon: Wrench,
-    skills: [
-      "DBeaver",
-      "Grafana",
-      "Jira",
-      "Confluence",
-      "Figma",
-    ],
-  },
-  {
-    title: "Technical Foundation",
+    title: "Professional Development",
     icon: Code2,
+    description:
+      "Expanding technical knowledge through continuous learning and exploration.",
     skills: [
-      "UI/UX Design",
-      "Database Analysis",
-      "Technical Support",
-      "System Troubleshooting",
+      "Business Analysis",
+      "Data Engineering",
+      "Cloud Computing",
+      "Machine Learning",
+      "Generative AI",
     ],
   },
 ];
+
+const tools = [
+  "PostgreSQL",
+  "Microsoft SQL Server",
+  "MySQL",
+  "DBeaver",
+  "Grafana",
+  "Jira",
+  "Confluence",
+  "Python",
+  "Excel",
+  "Figma",
+  "Git & GitHub",
+];
+
+const fadeUp = {
+  hidden: {
+    opacity: 0,
+    y: 35,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: "easeOut",
+    },
+  },
+};
+
+const staggerContainer = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
 
 export default function Skills() {
   return (
     <section className="skills-section" id="skills">
       <div className="skills-container">
+
+        {/* SECTION HEADING */}
         <motion.div
           className="skills-heading"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: false,
+            amount: 0.2,
+          }}
         >
           <span className="section-eyebrow">
             MY EXPERTISE
           </span>
 
           <h2>
-            Skills & <span>Technologies.</span>
+            Skills & <span>Competencies.</span>
           </h2>
 
           <p>
-            Technical capabilities and tools I use to
-            solve operational and data-related challenges.
+            Core professional competencies, technical capabilities,
+            and tools developed through experience and continuous learning.
           </p>
         </motion.div>
 
-        <div className="skills-grid">
+        {/* CORE COMPETENCIES */}
+        <motion.div
+          className="skills-grid"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: false,
+            amount: 0.1,
+          }}
+        >
           {skillGroups.map((group, index) => {
             const Icon = group.icon;
 
             return (
-              <motion.div
+              <motion.article
                 className="skill-card"
                 key={group.title}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{
-                duration: 0.8,
-                delay: index * 0.12,
-                ease: "easeOut",
+                variants={fadeUp}
+                whileHover={{
+                  y: -7,
+                  transition: {
+                    duration: 0.25,
+                  },
                 }}
               >
                 <div className="skill-card-heading">
-                  <div className="skill-icon">
+                  <motion.div
+                    className="skill-icon"
+                    whileHover={{
+                      scale: 1.12,
+                      rotate: 8,
+                    }}
+                    transition={{
+                      duration: 0.25,
+                    }}
+                  >
                     <Icon size={22} />
-                  </div>
+                  </motion.div>
 
                   <div>
                     <span className="skill-number">
                       {String(index + 1).padStart(2, "0")}
                     </span>
+
                     <h3>{group.title}</h3>
                   </div>
                 </div>
 
+                <p className="skill-description">
+                  {group.description}
+                </p>
+
                 <div className="skill-tags">
                   {group.skills.map((skill) => (
-                    <span key={skill}>{skill}</span>
+                    <motion.span
+                      key={skill}
+                      whileHover={{ y: -3 }}
+                      transition={{
+                        duration: 0.2,
+                      }}
+                    >
+                      {skill}
+                    </motion.span>
                   ))}
                 </div>
-              </motion.div>
+              </motion.article>
             );
           })}
-        </div>
+        </motion.div>
+
+        {/* TOOLS & TECHNOLOGIES */}
+        <motion.div
+          className="tools-section"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: false,
+            amount: 0.15,
+          }}
+        >
+          <div className="tools-heading">
+            <span className="section-eyebrow">
+              MY TECH STACK
+            </span>
+
+            <h3>
+              Tools & <span>Technologies.</span>
+            </h3>
+
+            <p>
+              Software, platforms, and technologies I use
+              in my professional and development work.
+            </p>
+          </div>
+
+          <motion.div
+            className="tools-list"
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{
+              once: false,
+              amount: 0.2,
+            }}
+          >
+            {tools.map((tool) => (
+              <motion.span
+                key={tool}
+                variants={fadeUp}
+                whileHover={{
+                  y: -5,
+                  scale: 1.04,
+                }}
+                transition={{
+                  duration: 0.2,
+                }}
+              >
+                {tool}
+              </motion.span>
+            ))}
+          </motion.div>
+        </motion.div>
+
       </div>
     </section>
   );

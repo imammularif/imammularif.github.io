@@ -30,7 +30,7 @@ function App() {
   };
 
   return (
-    <div className={`app theme-${theme}`}>
+    <div className={`app theme-${theme}`} data-theme={theme}>
       <Navbar theme={theme} toggleTheme={toggleTheme} />
 
       <main>
@@ -50,5 +50,3 @@ function App() {
 }
 
 export default App;
-
-

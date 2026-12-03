@@ -86,19 +86,30 @@ export default function Hero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, delay: 0.2 }}
         >
-        <div className="hero-image-wrapper">
-        <div className="hero-orbit hero-orbit-one" />
-        <div className="hero-orbit hero-orbit-two" />
-        <div className="hero-orbit hero-orbit-three" />
+          <div className="hero-image-wrapper">
 
-        <img
-            src={`${import.meta.env.BASE_URL}IMG/PROFILE/profile.png`}
-            alt="Imammul Arif"
-            className="hero-profile-image"
-        />
-        </div>
+            {/* EXISTING ORBIT RINGS */}
+            <div className="hero-orbit hero-orbit-one" />
+            <div className="hero-orbit hero-orbit-two" />
+            <div className="hero-orbit hero-orbit-three" />
 
+            {/* NEW ORBITING LIGHTS */}
+            <div className="hero-light-orbit hero-light-orbit-one">
+              <span />
+            </div>
 
+            <div className="hero-light-orbit hero-light-orbit-two">
+              <span />
+            </div>
+
+            {/* PROFILE IMAGE */}
+            <img
+              src={`${import.meta.env.BASE_URL}IMG/PROFILE/profile.png`}
+              alt="Imammul Arif"
+              className="hero-profile-image"
+            />
+
+          </div>
         </motion.div>
 
       </div>

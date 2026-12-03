@@ -4705,3 +4705,115 @@
   color: var(--text-primary);
 }
 
+
+/* ========================================
+   HERO — ORBITING LIGHT EFFECT
+======================================== */
+
+.hero-image-wrapper {
+  isolation: isolate;
+  overflow: visible;
+}
+
+.hero-light-orbit {
+  position: absolute;
+  inset: -18px;
+  z-index: 3;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 245deg,
+    rgba(34, 211, 238, 0.12) 275deg,
+    #22d3ee 310deg,
+    #60a5fa 325deg,
+    transparent 345deg,
+    transparent 360deg
+  );
+
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2px),
+    #000 calc(100% - 1px)
+  );
+
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2px),
+    #000 calc(100% - 1px)
+  );
+
+  animation: orbit-light-spin 7s linear infinite;
+}
+
+.hero-light-orbit-two {
+  inset: -29px;
+  opacity: 0.65;
+  animation-duration: 11s;
+  animation-direction: reverse;
+  transform: rotate(120deg);
+}
+
+.hero-light-orbit span {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  top: 0;
+  left: 50%;
+  border-radius: 50%;
+  background: #67e8f9;
+  box-shadow:
+    0 0 8px #22d3ee,
+    0 0 18px #22d3ee,
+    0 0 30px rgba(34, 211, 238, 0.8);
+  transform: translate(-50%, -50%);
+}
+
+.hero-light-orbit-two span {
+  width: 6px;
+  height: 6px;
+  background: #93c5fd;
+  box-shadow:
+    0 0 8px #60a5fa,
+    0 0 20px #60a5fa;
+}
+
+@keyframes orbit-light-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* LIGHT MODE */
+.theme-light .hero-light-orbit {
+  opacity: 0.9;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .hero-light-orbit {
+    inset: -12px;
+  }
+
+  .hero-light-orbit-two {
+    inset: -20px;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .hero-light-orbit {
+    animation: none;
+  }
+}
+
+
+
+
+
+

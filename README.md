@@ -14,7 +14,7 @@ The website is deployed and publicly accessible. Future updates may include cont
 
 ## 🌐 Live Website
 
-**[Visit My Portfolio](https://imammularif.github.io/portfolio-V2.0/)**
+**[Visit My Portfolio](https://imammularif.github.io/)**
 
 ## 🛠️ Tech Stack
 

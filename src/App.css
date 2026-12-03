@@ -1633,10 +1633,21 @@
 /* MOBILE */
 @media (max-width: 600px) {
   .nav-clock {
-    display: none;
+    display: flex;
+    padding: 7px 9px;
+    gap: 6px;
+    font-size: 0.68rem;
+  }
+
+  .nav-clock small {
+    font-size: 0.58rem;
+  }
+
+  .clock-dot {
+    width: 6px;
+    height: 6px;
   }
 }
-
 
 
 /* ========================================
@@ -3978,6 +3989,7 @@
   }
 }
 
+
 @media (max-width: 600px) {
   .navbar {
     width: calc(100% - 24px);
@@ -3993,19 +4005,38 @@
   .nav-logo {
     font-size: 12px;
     letter-spacing: 0.8px;
+    white-space: nowrap;
   }
 
   .nav-clock {
-    display: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 7px;
+    font-size: 0.65rem;
+  }
+
+  .nav-clock small {
+    font-size: 0.55rem;
+  }
+
+  .clock-dot {
+    width: 5px;
+    height: 5px;
   }
 
   .nav-actions {
-    gap: 7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    flex-shrink: 0;
   }
 
   .nav-theme-toggle {
     width: 35px;
     height: 35px;
+    flex-shrink: 0;
   }
 
   .nav-cta {
@@ -4013,10 +4044,13 @@
   }
 
   .nav-toggle {
+    display: inline-flex;
     width: 35px;
     height: 35px;
+    flex-shrink: 0;
   }
 }
+
 
 
 

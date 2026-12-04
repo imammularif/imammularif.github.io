@@ -6,6 +6,8 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
+import { motion, useReducedMotion } from "framer-motion";
+
 const socialLinks = [
   {
     name: "GitHub Repository",
@@ -28,11 +30,23 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const shouldReduceMotion = useReducedMotion();
+
+  const reveal = shouldReduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 18 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.25 },
+        transition: { duration: 0.7, ease: "easeOut" },
+      };
+
   return (
     <footer className="footer-section">
-      <div className="footer-container">
+      <div className="footer-ambient-glow" />
 
-        <div className="footer-top">
+      <div className="footer-container">
+        <motion.div className="footer-top" {...reveal}>
           <a href="#home" className="footer-logo">
             <span className="logo-mark">A.</span>
             <span>
@@ -46,11 +60,11 @@ export default function Footer() {
           </p>
 
           <div className="footer-socials">
-            {socialLinks.map((social) => {
+            {socialLinks.map((social, index) => {
               const Icon = social.icon;
 
               return (
-                <a
+                <motion.a
                   key={social.name}
                   href={social.href}
                   className="footer-social-link"
@@ -58,6 +72,22 @@ export default function Footer() {
                   rel={social.external ? "noreferrer" : undefined}
                   aria-label={social.name}
                   title={social.name}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                  whileInView={
+                    shouldReduceMotion
+                      ? {}
+                      : { opacity: 1, y: 0 }
+                  }
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: 0.45,
+                    delay: shouldReduceMotion ? 0 : index * 0.1,
+                  }}
+                  whileHover={
+                    shouldReduceMotion
+                      ? {}
+                      : { y: -4, scale: 1.06 }
+                  }
                 >
                   <Icon size={19} strokeWidth={2} />
 
@@ -67,15 +97,25 @@ export default function Footer() {
                       <ArrowUpRight size={13} />
                     )}
                   </span>
-                </a>
+                </motion.a>
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
-        <div className="footer-divider" />
+        <motion.div
+          className="footer-divider"
+          {...reveal}
+          transition={{ duration: 0.8, delay: 0.15 }}
+        >
+          <span className="footer-divider-light" />
+        </motion.div>
 
-        <div className="footer-bottom">
+        <motion.div
+          className="footer-bottom"
+          {...reveal}
+          transition={{ duration: 0.7, delay: 0.2 }}
+        >
           <span>
             © {new Date().getFullYear()} IMUL. All rights reserved.
           </span>
@@ -83,8 +123,7 @@ export default function Footer() {
           <span>
             Designed & built by IMUL.
           </span>
-        </div>
-
+        </motion.div>
       </div>
     </footer>
   );

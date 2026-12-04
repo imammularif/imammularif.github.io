@@ -35,10 +35,13 @@ export default function Footer() {
   const reveal = shouldReduceMotion
     ? {}
     : {
-        initial: { opacity: 0, y: 18 },
-        whileInView: { opacity: 1, y: 0 },
+        initial: { opacity: 0 },
+        whileInView: { opacity: 1 },
         viewport: { once: true, amount: 0.25 },
-        transition: { duration: 0.7, ease: "easeOut" },
+        transition: {
+          duration: 0.9,
+          ease: [0.22, 1, 0.36, 1],
+        },
       };
 
   return (
@@ -60,7 +63,7 @@ export default function Footer() {
           </p>
 
           <div className="footer-socials">
-            {socialLinks.map((social, index) => {
+            {socialLinks.map((social) => {
               const Icon = social.icon;
 
               return (
@@ -72,21 +75,19 @@ export default function Footer() {
                   rel={social.external ? "noreferrer" : undefined}
                   aria-label={social.name}
                   title={social.name}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                  initial={shouldReduceMotion ? false : { opacity: 0 }}
                   whileInView={
-                    shouldReduceMotion
-                      ? {}
-                      : { opacity: 1, y: 0 }
+                    shouldReduceMotion ? {} : { opacity: 1 }
                   }
-                  viewport={{ once: true }}
+                  viewport={{ once: true, amount: 0.5 }}
                   transition={{
-                    duration: 0.45,
-                    delay: shouldReduceMotion ? 0 : index * 0.1,
+                    duration: 0.8,
+                    ease: "easeOut",
                   }}
                   whileHover={
                     shouldReduceMotion
                       ? {}
-                      : { y: -4, scale: 1.06 }
+                      : { y: -3, scale: 1.04 }
                   }
                 >
                   <Icon size={19} strokeWidth={2} />
@@ -106,7 +107,7 @@ export default function Footer() {
         <motion.div
           className="footer-divider"
           {...reveal}
-          transition={{ duration: 0.8, delay: 0.15 }}
+          transition={{ duration: 0.9, delay: 0.1 }}
         >
           <span className="footer-divider-light" />
         </motion.div>
@@ -114,7 +115,7 @@ export default function Footer() {
         <motion.div
           className="footer-bottom"
           {...reveal}
-          transition={{ duration: 0.7, delay: 0.2 }}
+          transition={{ duration: 0.9, delay: 0.15 }}
         >
           <span>
             © {new Date().getFullYear()} IMUL. All rights reserved.

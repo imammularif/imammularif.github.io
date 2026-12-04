@@ -16,7 +16,7 @@ Future updates may include new projects, additional professional experience, and
 
 ## Live Website
 
-**[Visit My Portfolio](https://imammularif.github.io/portfolio-V2.0/)**
+**[Visit My Portfolio](https://imammularif.github.io/)**
 
 ## Tech Stack
 

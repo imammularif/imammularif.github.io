@@ -1,11 +1,14 @@
 
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import {
   motion,
   useScroll,
   useTransform,
   useSpring,
   useReducedMotion,
+  useMotionValue,
+  useInView,
+  animate,
 } from "framer-motion";
 import {
   Database,
@@ -148,6 +151,99 @@ const staggerContainer = {
     },
   },
 };
+
+/* ========================================
+   ANIMATED SKILL PROFICIENCY ROW
+======================================== */
+
+function SkillProficiencyRow({
+  item,
+  index,
+  shouldReduceMotion,
+}) {
+  const rowRef = useRef(null);
+  const isInView = useInView(rowRef, {
+    once: true,
+    amount: 0.5,
+  });
+
+  const count = useMotionValue(
+    shouldReduceMotion ? item.score : 0
+  );
+
+  const displayedScore = useTransform(
+    count,
+    (value) => `${Math.round(value)}%`
+  );
+
+  useEffect(() => {
+    if (!isInView) return;
+
+    if (shouldReduceMotion) {
+      count.set(item.score);
+      return;
+    }
+
+    const controls = animate(count, item.score, {
+      duration: 1.2,
+      delay: index * 0.12,
+      ease: [0.22, 1, 0.36, 1],
+    });
+
+    return () => controls.stop();
+  }, [
+    isInView,
+    shouldReduceMotion,
+    item.score,
+    index,
+    count,
+  ]);
+
+  return (
+    <div
+      className="skill-proficiency-item"
+      ref={rowRef}
+    >
+      <div className="skill-proficiency-label">
+        <span>{item.title}</span>
+
+        <motion.span className="skill-proficiency-value">
+          {displayedScore}
+        </motion.span>
+      </div>
+
+      <div
+        className="skill-proficiency-track"
+        role="progressbar"
+        aria-label={item.title}
+        aria-valuenow={item.score}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <motion.div
+          className="skill-proficiency-fill"
+          initial={{
+            width: shouldReduceMotion
+              ? `${item.score}%`
+              : "0%",
+          }}
+          whileInView={{
+            width: `${item.score}%`,
+          }}
+          viewport={{
+            once: true,
+            amount: 0.5,
+          }}
+          transition={{
+            duration: 1.2,
+            delay: index * 0.12,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        />
+      </div>
+    </div>
+  );
+}
 
 export default function Skills() {
   const sectionRef = useRef(null);
@@ -562,48 +658,12 @@ export default function Skills() {
 
             <div className="skill-proficiency-list">
               {proficiencyGroups.map((item, index) => (
-                <div
-                  className="skill-proficiency-item"
+                <SkillProficiencyRow
                   key={item.title}
-                >
-                  <div className="skill-proficiency-label">
-                    <span>{item.title}</span>
-
-                    <span className="skill-proficiency-value">
-                      {item.score}%
-                    </span>
-                  </div>
-
-                  <div
-                    className="skill-proficiency-track"
-                    role="progressbar"
-                    aria-label={item.title}
-                    aria-valuenow={item.score}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                  >
-                    <motion.div
-                      className="skill-proficiency-fill"
-                      initial={{
-                        width: shouldReduceMotion
-                          ? `${item.score}%`
-                          : "0%",
-                      }}
-                      whileInView={{
-                        width: `${item.score}%`,
-                      }}
-                      viewport={{
-                        once: true,
-                        amount: 0.5,
-                      }}
-                      transition={{
-                        duration: 1.2,
-                        delay: index * 0.12,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                    />
-                  </div>
-                </div>
+                  item={item}
+                  index={index}
+                  shouldReduceMotion={shouldReduceMotion}
+                />
               ))}
             </div>
           </motion.div>

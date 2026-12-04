@@ -1,22 +1,24 @@
-# Imammul Arif - Personal Portfolio
+# Imammul Arif — Personal Portfolio
 
-A modern and interactive personal portfolio website built to showcase my professional profile, career journey, technical expertise, projects, certifications, and achievements.
+A modern, responsive, and interactive personal portfolio website built to showcase my professional profile, career journey, technical expertise, selected projects, certifications, and achievements.
 
-This project is the latest evolution of my personal portfolio, continuing the development of Portfolio 1.0 and Portfolio 2.0. Rebuilt with React and modern frontend technologies, it introduces a refined visual identity, improved user experience, smooth animations, and interactive elements.
+This project represents the latest evolution of my personal portfolio, building upon Portfolio 1.0 and Portfolio 2.0. Rebuilt with React and modern frontend technologies, it delivers a refined visual identity, improved user experience, interactive components, and smooth motion effects.
 
-## ✅ Development Status
+## Development Status
 
-**Completed — Version 2.0**
+**Completed — Final Release**
 
-The portfolio development and major visual refinements have been completed. The website features a responsive interface, polished section layouts, dark and light themes, smooth scroll-based animations, and an interactive portfolio assistant.
+The portfolio development and major visual refinements have been completed. The website features a responsive interface, consistent visual design, dark and light themes, smooth scroll-based animations, interactive elements, and a guided portfolio assistant.
 
-The website is deployed and publicly accessible. Future updates may include content improvements, additional projects, and further enhancements.
+The final release focuses on usability, visual consistency, and presenting my professional background and technical capabilities in a clear and engaging way.
 
-## 🌐 Live Website
+Future updates may include new projects, additional professional experience, and content improvements.
 
-**[Visit My Portfolio](https://imammularif.github.io/)**
+## Live Website
 
-## 🛠️ Tech Stack
+**[Visit My Portfolio](https://imammularif.github.io/portfolio-V2.0/)**
+
+## Tech Stack
 
 - React
 - Vite
@@ -27,30 +29,31 @@ The website is deployed and publicly accessible. Future updates may include cont
 - Git & GitHub
 - GitHub Pages
 
-## ✨ Features
+## Features
 
 - Modern and responsive user interface
-- Dark and light mode support
+- Dark and light theme support
 - Interactive navigation with active section indicators
 - Live WIB clock
-- Smooth animations and scroll-based transitions
+- Smooth scroll-based animations and transitions
 - Parallax scrolling effects
 - Professional profile and introduction
 - Animated statistics and counters
 - Career and education journey
-- Technical skills and tools showcase
+- Technical skills and competencies showcase
+- Overall Skill Proficiency indicators with animated percentage counters and progress bars
+- Technology stack showcase
 - Featured projects and portfolio showcases
 - Certifications and achievements
-- Interactive contact section with animated border effects
-- Social media links with interactive hover tooltips
+- Interactive contact section with animated visual effects
+- Social media links with interactive hover effects
 - Floating navigation dock with Back to Top functionality
-- Interactive **Ask Me Portfolio Assistant** with guided topics and conversational responses
+- Interactive **Ask Me Portfolio Assistant** with guided topics and responses
 - Responsive layouts for desktop, tablet, and mobile devices
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
-
 portfolio-react/
 ├── .github/
 │   └── workflows/
@@ -116,38 +119,78 @@ portfolio-react/
 ├── package.json
 ├── README.md
 └── vite.config.js
-
 ```
 
-## 🗺️ Development Roadmap
+## Getting Started
 
-All major development milestones for this version have been completed.
+To run this project locally:
 
-- [x] Complete and refine all portfolio sections
-- [x] Develop a consistent visual identity across the website
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/imammularif/imammularif.github.io.git
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd portfolio-react
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+**4. Start the development server**
+
+```bash
+npm run dev
+```
+
+Open the local URL provided by Vite in your browser.
+
+## Development Roadmap
+
+All major development milestones for this release have been completed.
+
+- [x] Rebuild the portfolio using React and Vite
+- [x] Develop and refine all portfolio sections
+- [x] Establish a consistent visual identity
 - [x] Implement dark and light themes
-- [x] Add animated statistics and counters to the About section
+- [x] Add animated statistics and counters
 - [x] Implement smooth scroll-based animations
 - [x] Add parallax scrolling effects
-- [x] Enhance interactive elements and motion effects
+- [x] Develop interactive skill proficiency indicators
+- [x] Enhance hover effects and interactive elements
 - [x] Refine responsive layouts for desktop, tablet, and mobile
 - [x] Improve navigation and active section indicators
 - [x] Develop the interactive Ask Me Portfolio Assistant
-- [x] Refine footer and social media interactions
+- [x] Refine contact and footer interactions
 - [x] Complete content review and final visual refinements
-- [x] Deploy the completed portfolio website
+- [x] Deploy the portfolio website
 
-## 📌 Project Background
+## Project Background
 
 This repository represents the latest stage of my personal portfolio development:
 
 - **Portfolio 1.0** — My first personal portfolio website, introducing my professional profile and technical background.
-- **Portfolio 2.0** — A redesigned portfolio with improved visual presentation, structure, and content organization.
-- **Personal Portfolio (React)** — The latest iteration, rebuilt using React and modern frontend technologies to deliver a more refined design, interactive experience, and professional presentation.
+- **Portfolio 2.0** — A redesigned version with improved visual presentation, structure, and content organization.
+- **Personal Portfolio (React)** — The latest iteration, rebuilt with React and modern frontend technologies to provide a more refined design, interactive experience, and professional presentation.
 
-Each version represents a step forward in improving how I present my professional background, technical capabilities, and development journey.
+Each version represents a step forward in improving how I communicate my professional background, technical capabilities, and development journey.
 
-The completed portfolio brings together the experience and improvements from previous versions into one comprehensive, modern, and interactive professional platform.
+The latest version brings these improvements together into one comprehensive platform that reflects my professional identity and continuous development.
+
+## Author
+
+**Imammul Arif**
+
+- Portfolio: [imammularif.github.io](https://imammularif.github.io/portfolio-V2.0/)
+- LinkedIn: [linkedin.com/in/imammularif](https://linkedin.com/in/imammularif)
+- GitHub: [github.com/imammularif](https://github.com/imammularif)
+- Email: [imammularif@gmail.com](mailto:imammularif@gmail.com)
 
 ---
 

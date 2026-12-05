@@ -35,11 +35,12 @@ const journey = [
     title: "Technical Support Junior (L1)",
     organization: "PT Indonesia Comnets Plus (PLN Icon Plus)",
     description:
-      "Provided enterprise technical support, incident handling, troubleshooting, and operational assistance for telecommunications services.",
+      "Provided technical support and incident management for telecommunications services, supporting operational stability and service continuity.",
     details: [
-      "Handled technical incidents and service requests",
-      "Supported enterprise operational services",
-      "Collaborated with technical teams",
+      "Handled 400+ technical incidents and service requests",
+      "Achieved over 95% incident resolution",
+      "Supported enterprise users and operational services",
+      "Improved reporting efficiency through SQL and Excel VBA automation",
     ],
   },
   {
@@ -49,25 +50,28 @@ const journey = [
     title: "Career Break & Professional Development",
     organization: "Independent Learning",
     description:
-      "A period dedicated to personal well-being, technical learning, and preparing for the next professional opportunity.",
+      "A period focused on independent learning, technical skill development, and professional preparation for the next career opportunity.",
     details: [
-      "Technical skill development",
-      "SQL and data-related practice",
-      "Personal and professional preparation",
+      "Strengthened SQL and database fundamentals",
+      "Practiced data analytics and technical problem-solving",
+      "Completed independent learning and development projects",
+      "Prepared for continued professional growth",
     ],
   },
   {
     type: "work",
     logo: `${import.meta.env.BASE_URL}IMG/COMPANY/bank-raya.png`,
     period: "June 2026 — September 2026",
-    title: "Product Operations (Middle/L2) - Digital Problem Management",
+    title: "Product Operations - Digital Problem Management (Middle/L2)",
     organization: "PT Bank Raya Indonesia Tbk",
     description:
-      "Supported digital banking operations, transaction troubleshooting, incident management, and SQL-based data validation.",
+      "Supported digital banking operations through incident management, transaction troubleshooting, technical coordination, and SQL-based data validation.",
     details: [
-      "Handled 150+ operational incidents",
-      "Achieved 96% incident resolution",
-      "Worked with SQL, Grafana, Jira, and Confluence",
+      "Handled 150+ digital banking operational incidents",
+      "Achieved a 96% incident resolution rate",
+      "Supported payment operations, including QRIS and BI-FAST",
+      "Performed SQL-based data validation and operational troubleshooting",
+      "Collaborated using Grafana, Jira, Confluence, and database tools",
     ],
   },
 ];

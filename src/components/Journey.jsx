@@ -21,7 +21,7 @@ const journey = [
     period: "September 2019 - July 2023",
     title: "Bachelor of Informatics",
     organization: "Universitas Teknologi Yogyakarta",
-    location: "Sleman, Yogyakarta, Indonesia",
+    location: "Sleman, Special Region of Yogyakarta, Indonesia",
     description:
       "Completed a Bachelor's degree in Informatics with a concentration in Intelligent Systems (Sistem Cerdas).",
     details: [

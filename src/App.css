@@ -8788,7 +8788,20 @@
   }
 }
 
+.journey-location {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
 
+.journey-location svg {
+  flex-shrink: 0;
+  opacity: 0.75;
+}
 
 
 

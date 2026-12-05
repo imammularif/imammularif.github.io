@@ -11,6 +11,7 @@ import {
   GraduationCap,
   BriefcaseBusiness,
   BookOpen,
+  MapPin,
 } from "lucide-react";
 
 const journey = [
@@ -20,6 +21,7 @@ const journey = [
     period: "September 2019 - July 2023",
     title: "Bachelor of Informatics",
     organization: "Universitas Teknologi Yogyakarta",
+    location: "Sleman, Yogyakarta, Indonesia",
     description:
       "Completed a Bachelor's degree in Informatics with a concentration in Intelligent Systems (Sistem Cerdas).",
     details: [
@@ -34,6 +36,7 @@ const journey = [
     period: "November 2023 - December 2024",
     title: "Technical Support Junior (L1)",
     organization: "PT Indonesia Comnets Plus (PLN Icon Plus)",
+    location: "South Jakarta, DKI Jakarta, Indonesia",
     description:
       "Provided technical support and incident management for telecommunications services, supporting operational stability and service continuity.",
     details: [
@@ -49,6 +52,7 @@ const journey = [
     period: "January 2025 - May 2026",
     title: "Career Break & Professional Development",
     organization: "Independent Learning",
+    location: null,
     description:
       "A period focused on independent learning, technical skill development, and professional preparation for the next career opportunity.",
     details: [
@@ -64,6 +68,7 @@ const journey = [
     period: "June 2026 - September 2026",
     title: "Product Operations - Digital Problem Management (Middle/L2)",
     organization: "PT Bank Raya Indonesia Tbk",
+    location: "South Jakarta, DKI Jakarta, Indonesia",
     description:
       "Supported digital banking operations through incident management, transaction troubleshooting, technical coordination, and SQL-based data validation.",
     details: [
@@ -220,6 +225,13 @@ export default function Journey() {
                     <div>
                       <h3>{item.title}</h3>
                       <h4>{item.organization}</h4>
+
+                      {item.location && (
+                        <span className="journey-location">
+                          <MapPin size={13} />
+                          {item.location}
+                        </span>
+                      )}
                     </div>
                   </div>
 

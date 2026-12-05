@@ -87,9 +87,7 @@ export default function Hero() {
           </h1>
 
           <p className="hero-description">
-            Hi, I'm <strong>Imammul Arif</strong> — a Product Operations
-            and Data Operations professional experienced in digital
-            banking, payment operations, and technical support.
+            Hi, I'm <strong>Imammul Arif</strong> - a professional with experience in product operations, data management, digital banking, payment operations, and technical support.
           </p>
 
           <div className="hero-location">

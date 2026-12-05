@@ -219,30 +219,19 @@ export default function About() {
             }}
           >
             <h3>
-              Product Operations & Data Operations
-              Professional
+              Product Operations & Data Operations Professional
             </h3>
 
             <p>
-              I am a Product Operations and Data Operations
-              professional with 1.5+ years of experience
-              across digital banking, payment operations,
-              and telecommunications.
+              I am a Product Operations and Data Operations professional with 1.5+ years of experience across digital banking, payment operations, and telecommunications.
             </p>
 
             <p>
-              Throughout my professional journey at Bank Raya
-              and PLN Icon Plus, I have handled more than
-              550 operational and technical incidents,
-              achieving a resolution rate above 95%.
+              Throughout my experience at Bank Raya and PLN Icon Plus, I have handled 550+ operational and technical incidents, maintaining an overall resolution rate of over 95%.
             </p>
 
             <p>
-              My experience includes transaction
-              troubleshooting, SQL-based data validation,
-              incident management, payment operations,
-              and collaboration with cross-functional teams
-              to maintain reliable digital services.
+              My expertise includes transaction troubleshooting, SQL-based data validation, incident management, payment operations, and cross-functional collaboration to support reliable digital services.
             </p>
           </motion.div>
 

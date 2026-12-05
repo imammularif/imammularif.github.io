@@ -46,7 +46,7 @@ const journey = [
   {
     type: "career",
     logo: null,
-    period: "January 2025 - June 2026",
+    period: "January 2025 - May 2026",
     title: "Career Break & Professional Development",
     organization: "Independent Learning",
     description:

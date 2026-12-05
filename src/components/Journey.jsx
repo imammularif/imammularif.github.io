@@ -17,7 +17,7 @@ const journey = [
   {
     type: "education",
     logo: `${import.meta.env.BASE_URL}IMG/EDUCATION/uty.png`,
-    period: "September 2019 — July 2023",
+    period: "September 2019 - July 2023",
     title: "Bachelor of Informatics",
     organization: "Universitas Teknologi Yogyakarta",
     description:
@@ -31,7 +31,7 @@ const journey = [
   {
     type: "work",
     logo: `${import.meta.env.BASE_URL}IMG/COMPANY/pln-icon-plus.png`,
-    period: "November 2023 — December 2024",
+    period: "November 2023 - December 2024",
     title: "Technical Support Junior (L1)",
     organization: "PT Indonesia Comnets Plus (PLN Icon Plus)",
     description:
@@ -46,7 +46,7 @@ const journey = [
   {
     type: "career",
     logo: null,
-    period: "January 2025 — June 2026",
+    period: "January 2025 - June 2026",
     title: "Career Break & Professional Development",
     organization: "Independent Learning",
     description:
@@ -61,7 +61,7 @@ const journey = [
   {
     type: "work",
     logo: `${import.meta.env.BASE_URL}IMG/COMPANY/bank-raya.png`,
-    period: "June 2026 — September 2026",
+    period: "June 2026 - September 2026",
     title: "Product Operations - Digital Problem Management (Middle/L2)",
     organization: "PT Bank Raya Indonesia Tbk",
     description:

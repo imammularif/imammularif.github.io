@@ -8805,6 +8805,19 @@
 
 
 
+/* PROJECT CATEGORY ICON */
+
+.project-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-category-icon {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
 
 
 

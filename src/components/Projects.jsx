@@ -7,8 +7,20 @@ import {
   useSpring,
   useReducedMotion,
 } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 
+import {
+  ArrowUpRight,
+  ChartNoAxesCombined,
+  Workflow,
+  Database,
+  GraduationCap,
+  CodeXml,
+  BrainCircuit,
+  Network,
+  Globe,
+} from "lucide-react";
+
+// PROJECT DATA
 const projects = [
   {
     number: "01",
@@ -206,6 +218,20 @@ const projects = [
   },
 ];
 
+// CATEGORY ICON MAPPING
+const categoryIcons = {
+  "Data Analytics": ChartNoAxesCombined,
+  "Data Engineering": Workflow,
+  "Database Management": Database,
+  "Academic Project": GraduationCap,
+  "Full-Stack Development": CodeXml,
+  Database: Database,
+  "Data Science": BrainCircuit,
+  "Machine Learning": Network,
+  "Web Development": Globe,
+};
+
+// GITHUB ICON
 function GithubIcon() {
   return (
     <svg
@@ -298,15 +324,18 @@ export default function Projects() {
             },
           }}
         >
-          <span className="section-eyebrow">SELECTED WORK</span>
+          <span className="section-eyebrow">
+            SELECTED WORK
+          </span>
 
           <h2>
             Featured <span>Projects.</span>
           </h2>
 
           <p>
-            A selection of projects showcasing my experience in data
-            analytics, database management, software development,
+            A collection of practical and academic projects
+            demonstrating my capabilities in data analytics,
+            SQL and database management, software development,
             and machine learning.
           </p>
         </motion.div>
@@ -316,92 +345,106 @@ export default function Projects() {
           className="projects-grid"
           style={{ y: gridY }}
         >
-          {projects.map((project, index) => (
-            <motion.article
-              className="project-card"
-              key={project.number}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{
-                once: true,
-                amount: 0.15,
-              }}
-              transition={{
-                opacity: {
-                  duration: 0.55,
-                  delay: (index % 2) * 0.08,
-                  ease: "easeOut",
-                },
-              }}
-            >
-              <div className="project-image">
-                <img
-                  src={project.image}
-                  alt={`${project.title} preview`}
-                  loading="lazy"
-                />
-              </div>
+          {projects.map((project, index) => {
+            const CategoryIcon =
+              categoryIcons[project.category];
 
-              <div className="project-card-top">
-                <div className="project-identity">
-                  <span className="project-number">
-                    {project.number}
+            return (
+              <motion.article
+                className="project-card"
+                key={project.number}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{
+                  once: true,
+                  amount: 0.15,
+                }}
+                transition={{
+                  opacity: {
+                    duration: 0.55,
+                    delay: (index % 2) * 0.08,
+                    ease: "easeOut",
+                  },
+                }}
+              >
+                <div className="project-image">
+                  <img
+                    src={project.image}
+                    alt={`${project.title} preview`}
+                    loading="lazy"
+                  />
+                </div>
+
+                <div className="project-card-top">
+                  <div className="project-identity">
+                    <span className="project-number">
+                      {project.number}
+                    </span>
+
+                    <span className="project-category">
+                      {CategoryIcon && (
+                        <CategoryIcon
+                          className="project-category-icon"
+                          size={14}
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
+                      )}
+
+                      {project.category}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="project-card-content">
+                  <h3>{project.title}</h3>
+
+                  <span className="project-subtitle">
+                    {project.subtitle}
                   </span>
 
-                  <span className="project-category">
-                    {project.category}
+                  <p>{project.description}</p>
+
+                  <div className="project-technologies">
+                    {project.technologies.map((tech) => (
+                      <span key={tech}>{tech}</span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="project-card-bottom">
+                  <span className="project-status">
+                    <span className="status-indicator" />
+                    {project.status}
                   </span>
-                </div>
-              </div>
 
-              <div className="project-card-content">
-                <h3>{project.title}</h3>
-
-                <span className="project-subtitle">
-                  {project.subtitle}
-                </span>
-
-                <p>{project.description}</p>
-
-                <div className="project-technologies">
-                  {project.technologies.map((tech) => (
-                    <span key={tech}>{tech}</span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="project-card-bottom">
-                <span className="project-status">
-                  <span className="status-indicator" />
-                  {project.status}
-                </span>
-
-                <div className="project-links">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View ${project.title} on GitHub`}
-                    title="View GitHub Repository"
-                  >
-                    <GithubIcon />
-                  </a>
-
-                  {project.demo && (
+                  <div className="project-links">
                     <a
-                      href={project.demo}
+                      href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`View ${project.title} live demo`}
-                      title="View Live Demo"
+                      aria-label={`View ${project.title} on GitHub`}
+                      title="View GitHub Repository"
                     >
-                      <ArrowUpRight size={19} />
+                      <GithubIcon />
                     </a>
-                  )}
+
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${project.title} live demo`}
+                        title="View Live Demo"
+                      >
+                        <ArrowUpRight size={19} />
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </motion.article>
-          ))}
+              </motion.article>
+            );
+          })}
         </motion.div>
       </div>
     </section>

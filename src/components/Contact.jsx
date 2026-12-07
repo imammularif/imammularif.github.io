@@ -130,7 +130,7 @@ export default function Contact() {
 
           <div className="contact-location">
             <MapPin size={17} />
-            Jakarta, Indonesia
+            Open to Opportunities in Jakarta, Indonesia
           </div>
 
           {/* CONTACT LINKS */}

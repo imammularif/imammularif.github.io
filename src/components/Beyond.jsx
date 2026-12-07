@@ -147,9 +147,7 @@ export default function Beyond() {
           </h2>
 
           <p>
-            Life is more than just work and technology. These are some of the
-            things I enjoy and the interests that shape who I am outside my
-            professional journey.
+            Beyond my professional journey, I enjoy exploring different interests, discovering new perspectives, and appreciating the little things that make life meaningful.
           </p>
         </motion.div>
 

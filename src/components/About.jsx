@@ -201,8 +201,7 @@ export default function About() {
           </h2>
 
           <p>
-            Combining operational excellence, technical
-            problem-solving, and data-driven insights.
+            Turning technical challenges into data-driven solutions.
           </p>
         </motion.div>
 

@@ -23,7 +23,7 @@ const skillGroups = [
     title: "Application Support & Incident Management",
     icon: Wrench,
     description:
-      "Handling application incidents, troubleshooting technical issues, monitoring system performance, and supporting service stability.",
+      "Managing application incidents, investigating technical issues, performing troubleshooting, and maintaining service reliability through structured incident resolution.",
     skills: [
       "Incident Management",
       "Technical Troubleshooting",
@@ -37,7 +37,7 @@ const skillGroups = [
     title: "Digital Banking & Payment Operations",
     icon: Workflow,
     description:
-      "Supporting digital banking operations, payment transaction monitoring, issue coordination, and operational reconciliation.",
+      "Managing digital banking operational issues, monitoring payment transactions, coordinating with payment partners, and supporting transaction reconciliation.",
     skills: [
       "QRIS & BI-FAST",
       "Payment Operations",
@@ -50,7 +50,7 @@ const skillGroups = [
     title: "Database & SQL",
     icon: Database,
     description:
-      "Working with relational databases to retrieve, validate, analyze, and manage operational data using SQL.",
+      "Using SQL and relational databases to retrieve, validate, investigate, and analyze operational data to support accurate reporting and technical problem-solving.",
     skills: [
       "SQL Querying",
       "SQL JOIN & Aggregation",
@@ -64,28 +64,27 @@ const skillGroups = [
     title: "Data Analytics & Processing",
     icon: ChartNoAxesCombined,
     description:
-      "Preparing, processing, and analyzing structured data to identify patterns and support operational insights.",
+      "Transforming raw and structured data through cleaning, processing, and analysis to identify patterns, generate insights, and support data-driven decisions.",
     skills: [
       "Data Analysis",
       "Python",
       "Data Cleaning",
       "Data Processing",
       "Data Visualization",
-      "Excel",
+      "Microsoft Excel",
     ],
   },
   {
     title: "Product & Technical Collaboration",
     icon: Code2,
     description:
-      "Supporting cross-functional workflows through technical documentation, issue tracking, analysis, and continuous development.",
+      "Bridging technical and business workflows through operational analysis, issue tracking, technical documentation, and cross-functional coordination.",
     skills: [
-      "Business Analysis Fundamentals",
       "Product Operations",
+      "Business Analysis Fundamentals",
       "Technical Documentation",
-      "Jira & Confluence",
+      "Jira & Confluence Stakeholder Coordination",
       "Git & GitHub",
-      "UI/UX Fundamentals",
     ],
   },
 ];

@@ -42,7 +42,7 @@ const interests = [
     icon: Clapperboard,
     title: "Stories",
     description:
-      "Enjoying Korean dramas, anime, manhwa, and webtoons — especially romance, fantasy, and everyday-life stories.",
+      "Enjoying Korean dramas, anime, manhwa, and webtoons - especially romance, fantasy, and everyday-life stories.",
     tags: ["K-Drama", "Anime", "Webtoon"],
   },
   {

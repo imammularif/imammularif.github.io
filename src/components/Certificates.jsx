@@ -23,11 +23,11 @@ const certificateGroups = [
     icon: ChartNoAxesCombined,
     items: [
       ["Introduction to Data Analytics", "RevoU · Aug 2026", "https://github.com/imammularif/My-Certificates/blob/main/2026/RevoU/DAMC_imammularif%40gmail.com_DAMC-100826-01-1-00324.pdf"],
-      ["SQL Basic–Advanced", "HackerRank · Sep 2025", "https://github.com/imammularif/Portfolio-Certificates/tree/main/2025/HackerRank"],
+      ["SQL Basic - Advanced", "HackerRank · Sep 2025", "https://github.com/imammularif/Portfolio-Certificates/tree/main/2025/HackerRank"],
       ["Introduction to Data Science", "DQLab · Aug 2025", "https://github.com/imammularif/Portfolio-Certificates/blob/main/2025/DQlab/intro_data%20science.pdf"],
       ["Fundamental Data Processing", "Dicoding · Mar 2026", "https://github.com/imammularif/Portfolio-Certificates/blob/main/2026/Dicoding/Microsoft%20Elevate/Belajar%20Fundamental%20Pemrosesan%20Data.pdf"],
       ["Data Science with Microsoft Fabric", "Dicoding · Mar 2026", "https://github.com/imammularif/Portfolio-Certificates/blob/main/2026/Dicoding/Microsoft%20Elevate/Belajar%20Penerapan%20Data%20Science%20dengan%20Microsoft%20Fabric.pdf"],
-      ["Google Cloud — BigQuery, Data Warehouse & Security", "Google Cloud · 2025", "https://github.com/imammularif/Portfolio-Certificates/tree/main/2025/Google%20Cloud"],
+      ["Google Cloud - BigQuery, Data Warehouse & Security", "Google Cloud · 2025", "https://github.com/imammularif/Portfolio-Certificates/tree/main/2025/Google%20Cloud"],
     ],
   },
   {
@@ -71,7 +71,7 @@ const certificateGroups = [
     title: "Other",
     icon: Folder,
     items: [
-      ["Microsoft Office Specialist — Word 2019", "Microsoft · Feb 2023", "https://github.com/imammularif/Portfolio-Certificates/blob/main/2023/MOS/Word%202019%20Associate.pdf"],
+      ["Microsoft Office Specialist - Word 2019", "Microsoft · Feb 2023", "https://github.com/imammularif/Portfolio-Certificates/blob/main/2023/MOS/Word%202019%20Associate.pdf"],
       ["Financial Literacy", "Dicoding · Dec 2025", "https://github.com/imammularif/Portfolio-Certificates/blob/main/2025/Dicoding/sertifikat_course_905_3053205_061225205017.pdf"],
     ],
   },

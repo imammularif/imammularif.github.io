@@ -75,7 +75,7 @@ export default function Hero() {
           </div>
 
           <p className="hero-eyebrow">
-            PRODUCT OPERATIONS · DATA · TECHNOLOGY
+            PRODUCT OPERATIONS · DATA ANALYST · SQL SPECIALIST
           </p>
 
           <h1>

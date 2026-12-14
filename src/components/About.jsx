@@ -222,15 +222,19 @@ export default function About() {
             </h3>
 
             <p>
-              I am a Product Operations and Data Operations professional with 1.5+ years of experience across digital banking, payment operations, and telecommunications.
+              I am a Product Operations and Data Operations professional with approximately 1.5 years of experience across digital banking, payment operations, and technical support.            
             </p>
 
             <p>
-              Throughout my experience at Bank Raya and PLN Icon Plus, I have handled 550+ operational and technical incidents, maintaining an overall resolution rate of over 95%.
+              Throughout my experience at Bank Raya and PLN Icon Plus, I have handled 550+ operational and technical incidents with an overall resolution rate above 95%.
             </p>
 
             <p>
-              My expertise includes transaction troubleshooting, SQL-based data validation, incident management, payment operations, and cross-functional collaboration to support reliable digital services.
+              My expertise includes digital banking operations, payment transaction monitoring, SQL-based data validation, transaction reconciliation, incident and problem management, and cross-functional collaboration.
+            </p>
+
+             <p>
+              I leverage data and technology to investigate operational issues, identify root causes, maintain data accuracy, and support reliable digital services.
             </p>
           </motion.div>
 

@@ -27,7 +27,7 @@ const skillGroups = [
     skills: [
       "Incident Management",
       "Technical Troubleshooting",
-      "Ticket Management",
+      "ITSM & Ticket Management",
       "System Monitoring",
       "Root Cause Analysis",
       "Incident Resolution",
@@ -53,7 +53,7 @@ const skillGroups = [
       "Using SQL and relational databases to retrieve, validate, investigate, and analyze operational data to support accurate reporting and technical problem-solving.",
     skills: [
       "SQL Querying",
-      "SQL JOIN & Aggregation",
+      "SQL JOINs & Aggregations",
       "Data Validation",
       "PostgreSQL",
       "MySQL",
@@ -83,7 +83,7 @@ const skillGroups = [
       "Product Operations",
       "Business Analysis Fundamentals",
       "Technical Documentation",
-      "Jira & Confluence Stakeholder Coordination",
+      "Jira & Confluence",
       "Git & GitHub",
     ],
   },

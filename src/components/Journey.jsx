@@ -38,12 +38,13 @@ const journey = [
     organization: "PT Indonesia Comnets Plus (PLN Icon Plus)",
     location: "South Jakarta, DKI Jakarta, Indonesia",
     description:
-      "Provided technical support and incident management for telecommunications services, supporting operational stability and service continuity.",
+      "Provided technical support and operational data management by resolving data-related incidents, validating operational records, and supporting enterprise users across regional offices and units.",
     details: [
-      "Handled 400+ technical incidents and service requests",
-      "Achieved over 95% incident resolution",
-      "Supported enterprise users and operational services",
-      "Improved reporting efficiency through SQL and Excel VBA automation",
+      "Handled 400+ operational data incidents and technical issues.",
+      "Achieved an incident resolution rate above 95%.",
+      "Generated bulk SQL INSERT queries using Microsoft Excel, reducing manual processing time by 20%.",
+      "Maintained reporting data accuracy above 99% through SQL validation and verification.",
+      "Supported the migration of 100+ users to FRAOnline and implemented Role-Based Access Control (RBAC).",
     ],
   },
   {
@@ -70,13 +71,13 @@ const journey = [
     organization: "PT Bank Raya Indonesia Tbk",
     location: "South Jakarta, DKI Jakarta, Indonesia",
     description:
-      "Supported digital banking operations through incident management, transaction troubleshooting, technical coordination, and SQL-based data validation.",
+      "Supported digital banking operations through incident management, transaction monitoring, payment troubleshooting, SQL-based data validation, and coordination with engineering teams and external partners.",
     details: [
-      "Handled 150+ digital banking operational incidents",
-      "Achieved a 96% incident resolution rate",
-      "Supported payment operations, including QRIS and BI-FAST",
-      "Performed SQL-based data validation and operational troubleshooting",
-      "Collaborated using Grafana, Jira, Confluence, and database tools",
+      "Handled 150+ digital banking operational incidents.",
+      "Achieved a 96% incident resolution rate.",
+      "Supported payment operations across QRIS, BI-FAST, interbank transfers, e-wallets, and merchant settlements.",
+      "Performed transaction reconciliation and SQL-based data validation.",
+      "Collaborated with engineering teams and 9+ external banking and payment partners using Grafana, Jira, Confluence, and database tools.",
     ],
   },
 ];

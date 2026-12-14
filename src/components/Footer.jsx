@@ -58,8 +58,7 @@ export default function Footer() {
           </a>
 
           <p>
-            Building digital experiences through data,
-            technology, and continuous learning.
+            Building reliable operations and practical solutions through data, technology, and continuous improvement.
           </p>
 
           <div className="footer-socials">

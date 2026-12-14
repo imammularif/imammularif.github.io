@@ -226,7 +226,7 @@ export default function About() {
             </p>
 
             <p>
-              Throughout my experience at Bank Raya and PLN Icon Plus, I have handled 550+ operational and technical incidents with an overall resolution rate above 95%.
+              Throughout my experience at Bank Raya and PLN Icon Plus, I have handled 550+ operational and technical incidents with an overall resolution rate above 95%. I have maintained over 99% reporting data accuracy and reduced manual processing time by 20% through SQL query preparation and process improvement.
             </p>
 
             <p>

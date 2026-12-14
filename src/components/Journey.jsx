@@ -25,7 +25,7 @@ const journey = [
     description:
       "Completed a Bachelor's degree in Informatics with a concentration in Intelligent Systems (Sistem Cerdas).",
     details: [
-      "Bachelor of Computer Science (S.Kom.)",
+      "Bachelor of Informatics (S.Kom.)",
       "GPA: 3.14 / 4.00",
       "Focus: Intelligent Systems",
     ],
@@ -34,7 +34,7 @@ const journey = [
     type: "work",
     logo: `${import.meta.env.BASE_URL}IMG/COMPANY/pln-icon-plus.png`,
     period: "November 2023 - December 2024",
-    title: "Technical Support Junior (L1)",
+    title: "Junior Technical Support (L1)",
     organization: "PT Indonesia Comnets Plus (PLN Icon Plus)",
     location: "South Jakarta, DKI Jakarta, Indonesia",
     description:
@@ -44,7 +44,7 @@ const journey = [
       "Achieved an incident resolution rate above 95%.",
       "Generated bulk SQL INSERT queries using Microsoft Excel, reducing manual processing time by 20%.",
       "Maintained reporting data accuracy above 99% through SQL validation and verification.",
-      "Supported the migration of 100+ users to FRAOnline and implemented Role-Based Access Control (RBAC).",
+      "Supported the migration of 100+ users to FRAOnline and the implementation of Role-Based Access Control (RBAC).",
     ],
   },
   {

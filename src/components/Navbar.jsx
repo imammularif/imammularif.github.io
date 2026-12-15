@@ -27,37 +27,37 @@ const topics = [
     id: "about",
     label: "About Me",
     answer:
-      "Hi! I'm Imammul Arif, an Informatics graduate and an IT professional with approximately 1.5 years of experience across Product Operations, Digital Banking Operations, and Technical Support.\n\nI have a strong interest in Product Operations, Data Analytics, and SQL. I enjoy investigating operational issues, working with data, improving processes, and supporting reliable digital services.\n\nMy professional focus is on turning data and technical insights into practical operational solutions. I'm continuously developing my analytical, technical, and problem-solving capabilities.",
+      "Hi! I'm Imammul Arif, an Informatics graduate with around 1.5 years of experience in Product Operations, Digital Banking, and Technical Support.\n\nI enjoy working with data, investigating technical issues, improving processes, and supporting reliable digital services.",
   },
   {
     id: "experience",
     label: "Work Experience",
     answer:
-      "I have professional experience in telecommunications and digital banking operations, with approximately 1.5 years of combined experience.\n\nAt PLN Icon Plus (PT Indonesia Comnets Plus), I worked as a Technical Support Junior (L1) from November 2023 to December 2024. My responsibilities included handling operational and data-related incidents, performing SQL-based data validation, supporting ITSM processes, and preparing operational reports.\n\nKey contributions:\n• Handled more than 400 operational and data-related incidents.\n• Achieved an incident resolution rate above 95%.\n• Maintained data accuracy above 99% through SQL validation and reporting.\n• Improved manual data-entry processes by 20% using Excel-generated bulk SQL INSERT queries.\n\nAt Bank Raya, I worked in Product Operations – Digital Problem Management from June to September 2026. I supported digital banking and payment operations, investigated transaction issues, performed database checks, and coordinated with internal teams and external partners.\n\nKey contributions:\n• Handled more than 150 operational incidents, with a 96% resolution rate.\n• Supported services involving QRIS, BI-FAST, Visa, transfers, e-wallets, and merchant settlements.\n• Conducted SQL-based validation and transaction investigations.\n• Supported operational monitoring, reconciliation procedures, and incident coordination with multiple partners.\n\nAcross both roles, I handled more than 550 incidents and developed practical experience in incident management, data validation, SQL, and digital operations.",
+      "I've worked at PLN Icon Plus and Bank Raya, gaining experience in technical support and digital banking operations.\n\nAt PLN Icon Plus, I handled 400+ incidents, maintained over 99% data accuracy, and improved SQL-related processes by 20%.\n\nAt Bank Raya, I handled 150+ incidents with a 96% resolution rate, supporting QRIS, BI-FAST, Visa, transfers, and other digital banking services.\n\nAcross both roles, I've handled 550+ incidents with a resolution rate above 95%.",
   },
   {
     id: "skills",
     label: "Skills & Technologies",
     answer:
-      "My competencies cover eight areas of technical and operational work:\n\n1. Application Support & Incident Management\nIncident handling, technical troubleshooting, ITSM ticket management, system monitoring, root cause analysis, and incident resolution.\n\n2. Digital Banking & Payment Operations\nQRIS, BI-FAST, payment operations, transaction monitoring, transaction reconciliation, and partner coordination.\n\n3. Database & SQL\nSQL querying, JOINs, aggregations, PostgreSQL, MySQL, Microsoft SQL Server, and database management.\n\n4. Data Analytics & Processing\nData analysis, Python, data cleaning, data processing, data visualization, and Microsoft Excel.\n\n5. Product & Technical Collaboration\nProduct Operations, business analysis fundamentals, cross-functional coordination, Jira, Confluence, Git, and GitHub.\n\n6. Data Quality & Validation\nData quality management, SQL data validation, data integrity, transaction anomaly detection, and data accuracy monitoring.\n\n7. Technical Documentation & Process Improvement\nTechnical documentation, operational documentation, process improvement, ITSM documentation, and Excel-based SQL automation.\n\n8. Web Development & Prototyping\nHTML, CSS, JavaScript, React, Next.js, TypeScript, and Tailwind CSS.\n\nTools and technologies I have worked with include PostgreSQL, Microsoft SQL Server, MySQL, DBeaver, Grafana, Jira, Confluence, Python, Microsoft Excel, Google Looker Studio, Figma, and GitHub.",
+      "My main areas of expertise include:\n\n• Product Operations & Incident Management\n• SQL & Database Management\n• Data Analytics & Data Validation\n• Digital Banking & Payment Operations\n• Technical Support & Troubleshooting\n• Process Improvement & Documentation\n\nTools: PostgreSQL, SQL Server, MySQL, Python, Excel, Grafana, DBeaver, Jira, Confluence, React, and Next.js.",
   },
   {
     id: "projects",
     label: "Projects & Portfolio",
     answer:
-      "I develop personal and academic projects to apply my technical knowledge and continuously improve my skills.\n\nTOPUPKU is one of my current personal projects. It is a digital top-up web application prototype built using Next.js, React, TypeScript, Tailwind CSS, and Supabase, with Midtrans Snap Sandbox for payment-flow experimentation.\n\nThe project explores user authentication, profile management, transaction flows, order history, and a responsive user interface. It is still a development project and is not a fully operational commercial service.\n\nI also maintain my personal portfolio, built to present my professional background, technical competencies, projects, and learning journey.\n\nYou can explore the available project details and repositories through the Projects section of this website and my GitHub profile.",
+      "I work on personal and academic projects to apply my technical knowledge.\n\nTOPUPKU is my current personal project: a digital top-up web application prototype built with Next.js, TypeScript, Tailwind CSS, and Supabase.\n\nYou can explore my projects and repositories in the Projects section and on my GitHub profile.",
   },
   {
     id: "education",
     label: "Education & Certificates",
     answer:
-      "I hold a Bachelor of Informatics degree (Sarjana Komputer / S.Kom.) from Universitas Teknologi Yogyakarta.\n\nEducation:\n• University: Universitas Teknologi Yogyakarta.\n• Degree: Bachelor of Informatics (S.Kom.).\n• Study period: September 2019 – July 2023.\n• GPA: 3.14 / 4.00.\n• Academic concentration: Intelligent Systems (Sistem Cerdas).\n\nMy academic background provided a foundation in programming, databases, information systems, and software development.\n\nI also continue developing my knowledge through independent learning and professional courses related to Data Analytics, Artificial Intelligence, Machine Learning, Programming, and Software Engineering.\n\nFor available certificates and credentials, please visit the Credentials section of this portfolio.",
+      "I hold a Bachelor of Informatics degree (S.Kom.) from Universitas Teknologi Yogyakarta.\n\nI graduated in July 2023 with a GPA of 3.14/4.00, specializing in Intelligent Systems.\n\nMy academic background includes programming, databases, information systems, and software development.\n\nYou can find my available credentials in the Credentials section.",
   },
   {
     id: "contact",
     label: "Contact Information",
     answer:
-      "Thank you for your interest in my profile!\n\nYou can reach me through the following channels:\n\nEmail: imammularif@gmail.com\nLinkedIn: linkedin.com/in/imammularif\nGitHub: github.com/imammularif\n\nI'm open to relevant professional opportunities, particularly in Product Operations, Data Analytics, SQL-related roles, and technology operations.\n\nFeel free to contact me for professional opportunities, collaboration, or discussions about technology and projects. I'd be happy to connect!",
+      "Thanks for your interest in my profile!\n\nEmail: imammularif@gmail.com\nLinkedIn: linkedin.com/in/imammularif\nGitHub: github.com/imammularif\n\nI'm open to relevant opportunities in Product Operations, Data Analytics, SQL, and Technology Operations. Feel free to connect!",
   },
 ];
 
@@ -71,6 +71,155 @@ function getWIBTime() {
   }).format(new Date());
 }
 
+// AUDIO ENGINE
+function playAskMeTone({
+  startFrequency,
+  endFrequency,
+  volume,
+  duration,
+}) {
+  try {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) return;
+
+    const audioContext = new AudioContextClass();
+
+    const playSound = () => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const now = audioContext.currentTime;
+
+      oscillator.type = "sine";
+
+      oscillator.frequency.setValueAtTime(startFrequency, now);
+      oscillator.frequency.exponentialRampToValueAtTime(
+        endFrequency,
+        now + duration * 0.7
+      );
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(
+        volume,
+        now + 0.015
+      );
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        now + duration
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start(now);
+      oscillator.stop(now + duration + 0.01);
+
+      oscillator.onended = () => audioContext.close();
+    };
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume().then(playSound).catch(() => {
+        audioContext.close();
+      });
+    } else {
+      playSound();
+    }
+  } catch {
+    // Audio is optional.
+  }
+}
+
+// OPEN SOUND
+function triggerAskMeFeedback() {
+  const isMobile =
+    window.matchMedia?.("(pointer: coarse)").matches ?? false;
+
+  if (isMobile) {
+    if ("vibrate" in navigator) navigator.vibrate(40);
+    return;
+  }
+
+  playAskMeTone({
+    startFrequency: 750,
+    endFrequency: 1100,
+    volume: 0.5,
+    duration: 0.09,
+  });
+}
+
+// QUESTION CLICK SOUND
+function triggerQuestionSound() {
+  playAskMeTone({
+    startFrequency: 780,
+    endFrequency: 1050,
+    volume: 0.35,
+    duration: 0.08,
+  });
+}
+
+// CLOSE SOUND
+function triggerAskMeCloseSound() {
+  playAskMeTone({
+    startFrequency: 850,
+    endFrequency: 480,
+    volume: 0.5,
+    duration: 0.15,
+  });
+}
+
+// ASSISTANT MESSAGE SOUND
+function triggerMessagePopSound() {
+  playAskMeTone({
+    startFrequency: 1000,
+    endFrequency: 550,
+    volume: 0.22,
+    duration: 0.12,
+  });
+}
+
+// TYPEWRITER
+function TypewriterText({ text, speed = 7, onComplete }) {
+  const [index, setIndex] = useState(0);
+  const soundPlayedRef = useRef(false);
+  const completionNotifiedRef = useRef(false);
+  const onCompleteRef = useRef(onComplete);
+
+  const characters = Array.from(text);
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
+
+  useEffect(() => {
+    if (index >= characters.length) {
+      if (!completionNotifiedRef.current) {
+        const timer = setTimeout(() => {
+          completionNotifiedRef.current = true;
+          onCompleteRef.current?.();
+        }, 300);
+
+        return () => clearTimeout(timer);
+      }
+
+      return;
+    }
+
+    if (index === 0 && !soundPlayedRef.current) {
+      soundPlayedRef.current = true;
+      triggerMessagePopSound();
+    }
+
+    const timer = setTimeout(() => {
+      setIndex((prev) => prev + 1);
+    }, speed);
+
+    return () => clearTimeout(timer);
+  }, [index, characters.length, speed]);
+
+  return <>{characters.slice(0, index).join("")}</>;
+}
+
 export default function Navbar({ theme, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
   const [showFloatingActions, setShowFloatingActions] = useState(false);
@@ -78,16 +227,17 @@ export default function Navbar({ theme, toggleTheme }) {
   const [wibTime, setWibTime] = useState(getWIBTime());
   const [activeSection, setActiveSection] = useState("home");
 
-  // ASK ME CHAT STATE
+  // ASK ME STATE
   const [chatOpen, setChatOpen] = useState(false);
   const [chatMessages, setChatMessages] = useState([]);
   const [chatStage, setChatStage] = useState("welcome");
   const [typing, setTyping] = useState(false);
+  const [assistantTextComplete, setAssistantTextComplete] =
+    useState(false);
 
   const chatBodyRef = useRef(null);
   const typingTimerRef = useRef(null);
 
-  // CLEAR PENDING CHAT TIMER
   const clearChatTimer = () => {
     if (typingTimerRef.current !== null) {
       clearTimeout(typingTimerRef.current);
@@ -104,24 +254,24 @@ export default function Navbar({ theme, toggleTheme }) {
     return () => clearInterval(timer);
   }, []);
 
-  // NAVBAR AND FLOATING ACTIONS SCROLL EFFECT
+  // SCROLL EFFECT
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
-
       setScrolled(scrollPosition > 30);
       setShowFloatingActions(scrollPosition > 350);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
     handleScroll();
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // ACTIVE SECTION OBSERVER
+  // ACTIVE SECTION
   useEffect(() => {
     const sections = navLinks
       .map((link) => document.querySelector(link.href))
@@ -154,29 +304,25 @@ export default function Navbar({ theme, toggleTheme }) {
         behavior: "smooth",
       });
     }
-  }, [chatMessages, typing, chatStage, chatOpen]);
+  }, [
+    chatMessages,
+    typing,
+    chatStage,
+    chatOpen,
+    assistantTextComplete,
+  ]);
 
-  // CLEANUP CHAT TIMER ON UNMOUNT
+  // CLEANUP
   useEffect(() => {
-    return () => {
-      if (typingTimerRef.current !== null) {
-        clearTimeout(typingTimerRef.current);
-        typingTimerRef.current = null;
-      }
-    };
+    return () => clearChatTimer();
   }, []);
 
-  // CLOSE MENU AND CHAT WITH ESCAPE
+  // ESCAPE KEY
   useEffect(() => {
     function handleKeyDown(event) {
       if (event.key === "Escape") {
         setMenuOpen(false);
-
-        if (typingTimerRef.current !== null) {
-          clearTimeout(typingTimerRef.current);
-          typingTimerRef.current = null;
-        }
-
+        clearChatTimer();
         setTyping(false);
         setChatOpen(false);
       }
@@ -184,44 +330,35 @@ export default function Navbar({ theme, toggleTheme }) {
 
     window.addEventListener("keydown", handleKeyDown);
 
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // CLOSE MENU
   const closeMenu = (section) => {
     setMenuOpen(false);
-
-    if (section) {
-      setActiveSection(section);
-    }
+    if (section) setActiveSection(section);
   };
 
-  // BACK TO TOP
   const handleBackToTop = () => {
     setMenuOpen(false);
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-
+    window.scrollTo({ top: 0, behavior: "smooth" });
     setActiveSection("home");
   };
 
-  // CLOSE ASK ME
+  // CLOSE CHAT
   const closeChat = () => {
+    triggerAskMeCloseSound();
     clearChatTimer();
     setTyping(false);
     setChatOpen(false);
   };
 
-  // OPEN AND RESET ASK ME SESSION
+  // OPEN CHAT
   const openChat = () => {
     clearChatTimer();
+    triggerAskMeFeedback();
 
     setChatMessages([]);
+    setAssistantTextComplete(false);
     setChatStage("welcome");
     setTyping(true);
     setChatOpen(true);
@@ -231,17 +368,16 @@ export default function Navbar({ theme, toggleTheme }) {
         {
           id: Date.now(),
           sender: "assistant",
-          text: "Hi there! 👋 Welcome to my portfolio. I'm here to help you learn more about my background, experience, skills, and projects.",
+          text: "Hi there! 👋 Welcome to my portfolio. What would you like to know about me?",
         },
       ]);
 
       setTyping(false);
       setChatStage("topics");
       typingTimerRef.current = null;
-    }, 850);
+    }, 650);
   };
 
-  // TOGGLE ASK ME CHAT
   const handleAskMeToggle = () => {
     if (chatOpen) {
       closeChat();
@@ -250,9 +386,12 @@ export default function Navbar({ theme, toggleTheme }) {
     }
   };
 
-  // SELECT A TOPIC
+  // SELECT TOPIC
   const selectTopic = (topic) => {
     clearChatTimer();
+    triggerQuestionSound();
+
+    setAssistantTextComplete(false);
 
     setChatMessages((previous) => [
       ...previous,
@@ -279,12 +418,15 @@ export default function Navbar({ theme, toggleTheme }) {
       setTyping(false);
       setChatStage("followup");
       typingTimerRef.current = null;
-    }, 1000);
+    }, 650);
   };
 
   // EXPLORE ANOTHER TOPIC
   const exploreAnotherTopic = () => {
     clearChatTimer();
+    triggerQuestionSound();
+
+    setAssistantTextComplete(false);
 
     setChatMessages((previous) => [
       ...previous,
@@ -303,9 +445,14 @@ export default function Navbar({ theme, toggleTheme }) {
     setChatStage("topics");
   };
 
-  // END CHAT SESSION
+  // END CHAT
   const endChatSession = () => {
     clearChatTimer();
+
+    // Play closing sound when the final option is selected.
+    triggerAskMeCloseSound();
+
+    setAssistantTextComplete(false);
 
     setChatMessages((previous) => [
       ...previous,
@@ -325,17 +472,18 @@ export default function Navbar({ theme, toggleTheme }) {
         {
           id: Date.now() + 1,
           sender: "assistant",
-          text: "Thank you for visiting my portfolio! It was great having you here. Feel free to explore the rest of my website. Have a wonderful day! 👋",
+          text: "Thanks for visiting! Have a wonderful day. 👋",
         },
       ]);
 
       setTyping(false);
 
       typingTimerRef.current = setTimeout(() => {
+        triggerAskMeCloseSound();
         setChatOpen(false);
         typingTimerRef.current = null;
       }, 2200);
-    }, 900);
+    }, 650);
   };
 
   return (
@@ -347,7 +495,6 @@ export default function Navbar({ theme, toggleTheme }) {
         transition={{ duration: 0.7 }}
       >
         <nav className="nav-container" aria-label="Main navigation">
-          {/* BRAND */}
           <a
             href="#home"
             className="nav-logo"
@@ -357,7 +504,6 @@ export default function Navbar({ theme, toggleTheme }) {
             IMAMMUL<span className="logo-accent"> ARIF</span>
           </a>
 
-          {/* NAVIGATION */}
           <div
             className={`nav-links ${menuOpen ? "active" : ""}`}
             id="primary-navigation"
@@ -395,7 +541,6 @@ export default function Navbar({ theme, toggleTheme }) {
             })}
           </div>
 
-          {/* ACTIONS */}
           <div className="nav-actions">
             <div
               className="nav-clock"
@@ -433,7 +578,6 @@ export default function Navbar({ theme, toggleTheme }) {
             </a>
           </div>
 
-          {/* MOBILE MENU TOGGLE */}
           <button
             type="button"
             className="nav-toggle"
@@ -480,7 +624,6 @@ export default function Navbar({ theme, toggleTheme }) {
             transition={{ duration: 0.25, ease: "easeOut" }}
           >
             <div className="floating-navigation-dock">
-              {/* SNAKE LIGHT BORDER */}
               <svg
                 className="floating-dock-snake-light"
                 viewBox="0 0 100 60"
@@ -495,7 +638,6 @@ export default function Navbar({ theme, toggleTheme }) {
                   </linearGradient>
                 </defs>
 
-                {/* Soft glow trail */}
                 <rect
                   className="dock-snake-blur"
                   x="1"
@@ -510,7 +652,6 @@ export default function Navbar({ theme, toggleTheme }) {
                   fill="none"
                 />
 
-                {/* Main moving light */}
                 <rect
                   className="dock-snake-line"
                   x="1"
@@ -538,7 +679,6 @@ export default function Navbar({ theme, toggleTheme }) {
 
               <span className="floating-dock-divider" />
 
-              {/* ASK ME */}
               <button
                 type="button"
                 className={`floating-ask-button ${chatOpen ? "chat-active" : ""}`}
@@ -571,7 +711,7 @@ export default function Navbar({ theme, toggleTheme }) {
         )}
       </AnimatePresence>
 
-      {/* ASK ME CHAT POPUP */}
+      {/* ASK ME CHAT */}
       <AnimatePresence>
         {chatOpen && (
           <motion.section
@@ -584,12 +724,29 @@ export default function Navbar({ theme, toggleTheme }) {
             aria-modal="false"
             aria-label="Ask Me portfolio assistant"
           >
-            {/* CHAT HEADER */}
+            {/* HEADER */}
             <div className="ask-chat-header">
               <div className="ask-chat-profile">
                 <div className="ask-chat-avatar">
                   <MessageCircle size={19} />
-                  <span className="ask-chat-online" />
+
+                  <motion.span
+                    className="ask-chat-online"
+                    animate={{
+                      opacity: [1, 0.55, 1],
+                      scale: [1, 1.25, 1],
+                      boxShadow: [
+                        "0 0 4px rgba(34,197,94,0.5)",
+                        "0 0 12px rgba(34,197,94,0.95)",
+                        "0 0 4px rgba(34,197,94,0.5)",
+                      ],
+                    }}
+                    transition={{
+                      duration: 1.8,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  />
                 </div>
 
                 <div>
@@ -609,9 +766,11 @@ export default function Navbar({ theme, toggleTheme }) {
               </button>
             </div>
 
-            {/* CHAT MESSAGES */}
+            {/* MESSAGES */}
             <div className="ask-chat-body" ref={chatBodyRef}>
-              <div className="ask-chat-date">PORTFOLIO CONVERSATION</div>
+              <div className="ask-chat-date">
+                PORTFOLIO CONVERSATION
+              </div>
 
               {chatMessages.map((message) => (
                 <div
@@ -630,7 +789,17 @@ export default function Navbar({ theme, toggleTheme }) {
 
                   <div className="ask-message-content">
                     <div className="ask-message-bubble">
-                      {message.text}
+                      {message.sender === "assistant" ? (
+                        <TypewriterText
+                          text={message.text}
+                          speed={7}
+                          onComplete={() =>
+                            setAssistantTextComplete(true)
+                          }
+                        />
+                      ) : (
+                        message.text
+                      )}
                     </div>
                   </div>
                 </div>
@@ -642,7 +811,10 @@ export default function Navbar({ theme, toggleTheme }) {
                     <MessageCircle size={13} />
                   </div>
 
-                  <div className="ask-typing-indicator" aria-label="Typing">
+                  <div
+                    className="ask-typing-indicator"
+                    aria-label="Typing"
+                  >
                     <span />
                     <span />
                     <span />
@@ -650,59 +822,80 @@ export default function Navbar({ theme, toggleTheme }) {
                 </div>
               )}
 
-              {/* TOPIC SELECTION */}
-              {chatStage === "topics" && !typing && (
-                <div className="ask-chat-options">
-                  <p>What would you like to know?</p>
+              {/* TOPIC OPTIONS */}
+              {chatStage === "topics" &&
+                !typing &&
+                assistantTextComplete && (
+                  <motion.div
+                    className="ask-chat-options"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.3,
+                      ease: "easeOut",
+                    }}
+                  >
+                    <p>What would you like to know?</p>
 
-                  <div className="ask-topic-list">
-                    {topics.map((topic) => (
-                      <button
-                        key={topic.id}
-                        type="button"
-                        className="ask-topic-button"
-                        onClick={() => selectTopic(topic)}
-                      >
-                        <span>{topic.label}</span>
-                        <ArrowUpRight size={15} />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
+                    <div className="ask-topic-list">
+                      {topics.map((topic) => (
+                        <button
+                          key={topic.id}
+                          type="button"
+                          className="ask-topic-button"
+                          onClick={() => selectTopic(topic)}
+                        >
+                          <span>{topic.label}</span>
+                          <ArrowUpRight size={15} />
+                        </button>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
 
               {/* FOLLOW-UP OPTIONS */}
-              {chatStage === "followup" && !typing && (
-                <div className="ask-chat-options">
-                  <p>Would you like to know anything else?</p>
+              {chatStage === "followup" &&
+                !typing &&
+                assistantTextComplete && (
+                  <motion.div
+                    className="ask-chat-options"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.3,
+                      ease: "easeOut",
+                    }}
+                  >
+                    <p>Anything else you'd like to know?</p>
 
-                  <div className="ask-followup-actions">
-                    <button
-                      type="button"
-                      className="ask-followup-yes"
-                      onClick={exploreAnotherTopic}
-                    >
-                      Yes, explore another topic
-                    </button>
+                    <div className="ask-followup-actions">
+                      <button
+                        type="button"
+                        className="ask-followup-yes"
+                        onClick={exploreAnotherTopic}
+                      >
+                        Yes, explore another topic
+                      </button>
 
-                    <button
-                      type="button"
-                      className="ask-followup-no"
-                      onClick={endChatSession}
-                    >
-                      No, end this session
-                    </button>
-                  </div>
-                </div>
-              )}
+                      <button
+                        type="button"
+                        className="ask-followup-no"
+                        onClick={endChatSession}
+                      >
+                        No, end this session
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
             </div>
 
-            {/* CHAT FOOTER */}
+            {/* FOOTER */}
             <div className="ask-chat-footer">
               <span>
                 <Send size={12} />
                 Choose a topic to get started
               </span>
+
               <small>Powered by portfolio information</small>
             </div>
           </motion.section>

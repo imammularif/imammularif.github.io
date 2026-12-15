@@ -16,6 +16,9 @@ import {
   Workflow,
   Code2,
   Wrench,
+  ShieldCheck,
+  FileText,
+  PanelsTopLeft,
 } from "lucide-react";
 
 const skillGroups = [
@@ -50,14 +53,14 @@ const skillGroups = [
     title: "Database & SQL",
     icon: Database,
     description:
-      "Using SQL and relational databases to retrieve, validate, investigate, and analyze operational data to support accurate reporting and technical problem-solving.",
+      "Using SQL and relational databases to retrieve, investigate, and analyze operational data to support accurate reporting and technical problem-solving.",
     skills: [
       "SQL Querying",
       "SQL JOINs & Aggregations",
-      "Data Validation",
       "PostgreSQL",
       "MySQL",
       "Microsoft SQL Server",
+      "Database Management",
     ],
   },
   {
@@ -78,13 +81,53 @@ const skillGroups = [
     title: "Product & Technical Collaboration",
     icon: Code2,
     description:
-      "Bridging technical and business workflows through operational analysis, issue tracking, technical documentation, and cross-functional coordination.",
+      "Bridging technical and business workflows through operational analysis, issue tracking, and cross-functional coordination.",
     skills: [
       "Product Operations",
       "Business Analysis Fundamentals",
-      "Technical Documentation",
+      "Cross-functional Coordination",
       "Jira & Confluence",
       "Git & GitHub",
+    ],
+  },
+  {
+    title: "Data Quality & Validation",
+    icon: ShieldCheck,
+    description:
+      "Maintaining data accuracy and integrity through SQL-based validation, transaction analysis, anomaly identification, and operational data verification.",
+    skills: [
+      "Data Quality Management",
+      "SQL Data Validation",
+      "Data Integrity",
+      "Transaction Anomaly Detection",
+      "Data Accuracy Monitoring",
+    ],
+  },
+  {
+    title: "Technical Documentation & Process Improvement",
+    icon: FileText,
+    description:
+      "Improving operational workflows through technical documentation, process standardization, reporting, and automation of repetitive tasks.",
+    skills: [
+      "Technical Documentation",
+      "Operational Documentation",
+      "Process Improvement",
+      "ITSM Documentation",
+      "Excel-based SQL Automation",
+    ],
+  },
+  {
+    title: "Web Development & Prototyping",
+    icon: PanelsTopLeft,
+    description:
+      "Building responsive web interfaces and functional application prototypes using modern frontend technologies and development tools.",
+    skills: [
+      "HTML & CSS",
+      "JavaScript",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
     ],
   },
 ];
@@ -109,6 +152,18 @@ const proficiencyGroups = [
   {
     title: "Product & Technical Collaboration",
     score: 78,
+  },
+  {
+    title: "Data Quality & Validation",
+    score: 82,
+  },
+  {
+    title: "Technical Documentation & Process Improvement",
+    score: 80,
+  },
+  {
+    title: "Web Development & Prototyping",
+    score: 70,
   },
 ];
 
@@ -650,8 +705,9 @@ export default function Skills() {
               </h3>
 
               <p>
-                An overview of professional competencies
-                and technical capabilities.
+                A self-assessed overview of professional competencies
+                and technical capabilities developed through hands-on
+                experience and continuous learning.
               </p>
             </div>
 

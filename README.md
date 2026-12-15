@@ -8,11 +8,11 @@ This project represents the latest evolution of my personal portfolio, building 
 
 **Completed — Final Release**
 
-The portfolio development and major visual refinements have been completed.
+The core portfolio development and major visual refinements have been completed.
 
-The final release features a responsive interface, consistent visual design, dark and light themes, smooth animations, interactive components, and an integrated portfolio assistant.
+The final release features a refined visual identity, responsive layouts, dark and light themes, smooth animations, interactive components, and an integrated portfolio assistant.
 
-The website has been tested across desktop and mobile devices, including iPhone, with particular attention to usability, responsive behavior, and interaction consistency.
+The website has undergone desktop and mobile testing, including iPhone, to review usability, responsive behavior, and interaction consistency. Minor responsive refinements may be addressed in future updates.
 
 Future updates may include new projects, additional professional experience, and content improvements.
 
@@ -71,7 +71,7 @@ Future updates may include new projects, additional professional experience, and
 ## Project Structure
 
 ```text
-portfolio-react/
+imammularif.github.io/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml
@@ -204,7 +204,7 @@ All major development milestones for this release have been completed.
 - [x] Refine contact and footer interactions.
 - [x] Complete content review and final visual refinements.
 - [x] Validate code quality and production build.
-- [x] Test the portfolio on desktop and mobile devices.
+- [x] Perform desktop and mobile testing.
 - [x] Deploy the portfolio website.
 
 ## Project Background

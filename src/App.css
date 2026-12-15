@@ -8256,15 +8256,22 @@
   color: #2563eb;
 }
 
-/* MOBILE */
 
+/* MOBILE */
 @media (max-width: 600px) {
   .ask-chat-window {
+    position: fixed;
+    top: auto;
+    left: 12px;
     right: 12px;
-    bottom: 88px;
-    width: calc(100vw - 24px);
-    height: min(590px, calc(100dvh - 110px));
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    height: min(590px, calc(100dvh - 125px));
+    min-height: 320px;
+    max-height: calc(100dvh - 125px);
+    z-index: 100001;
     border-radius: 19px;
+    isolation: isolate;
   }
 
   .ask-chat-header {
@@ -8272,13 +8279,18 @@
   }
 
   .ask-chat-body {
+    min-height: 0;
     padding: 15px 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   .ask-message-content {
     max-width: 88%;
   }
 }
+
 
 /* REDUCED MOTION */
 

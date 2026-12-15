@@ -325,6 +325,17 @@
   transition: transform 0.5s ease;
 }
 
+.hero-profile-wrapper {
+  background: #f1f3f5;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: background 0.4s ease;
+}
+
+.dark .hero-profile-wrapper {
+  background: #111827;
+}
+
 .hero-image-wrapper:hover .hero-profile-image {
   transform: translateY(-7px);
 }
@@ -8818,6 +8829,32 @@
   opacity: 0.85;
 }
 
+
+.hero-profile-wrapper {
+  background: #f1f3f5;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: background 0.4s ease;
+}
+
+.dark .hero-profile-wrapper {
+  background: #111827;
+}
+
+.hero-profile-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 590px;
+  object-fit: contain;
+  object-position: center;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.2));
+  transition: transform 0.5s ease;
+}
 
 
 

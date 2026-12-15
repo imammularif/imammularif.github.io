@@ -1,4 +1,3 @@
-
 import { useRef } from "react";
 import {
   motion,
@@ -9,7 +8,8 @@ import {
 } from "framer-motion";
 import { ArrowUpRight, Download } from "lucide-react";
 
-export default function Hero() {
+
+export default function Hero({ theme }) {
   const sectionRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -52,6 +52,11 @@ export default function Hero() {
     stiffness: 100,
     damping: 25,
   });
+
+ const profileImage =
+  theme === "dark"
+    ? `${import.meta.env.BASE_URL}IMG/PROFILE/profile-dark.png`
+    : `${import.meta.env.BASE_URL}IMG/PROFILE/profile-light.jpeg`;
 
   return (
     <section
@@ -182,11 +187,15 @@ export default function Hero() {
             </div>
 
             {/* PROFILE IMAGE */}
-            <img
-              src={`${import.meta.env.BASE_URL}IMG/PROFILE/profile.png`}
-              alt="Imammul Arif"
-              className="hero-profile-image"
-            />
+            <div className="hero-profile-wrapper">
+              <img
+                src={profileImage}
+                alt="Imammul Arif"
+                className="hero-profile-image"
+                onLoad={() => console.log("Profile image loaded:", profileImage)}
+                onError={() => console.error("Profile image failed:", profileImage)}
+              />
+            </div>
 
             {/* GLOWING CORNER FRAME */}
             <div className="hero-photo-frame" aria-hidden="true">

@@ -46,7 +46,7 @@ const projects = [
     number: "02",
     title: "Data Preprocessing Pipeline",
     subtitle: "Data Cleaning & Preparation",
-    category: "Data Engineering",
+    category: "Data Processing & ETL",
     image: "/IMG/PROJECT/project-02-data-preprocessing.png",
     description:
       "A Python-based ETL project focused on extracting, cleaning, transforming, and preparing raw datasets for analysis. It demonstrates modular data processing workflows using Pandas and NumPy, with support for structured storage through SQLite and CSV/Excel formats.",

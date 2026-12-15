@@ -28,37 +28,37 @@ const topics = [
     id: "about",
     label: "About Me",
     answer:
-      "Hi! I'm Imammul Arif, an Informatics graduate with a strong interest in Product Operations, Data Operations, and technology. I enjoy working with data, solving operational problems, and building digital experiences. I'm continuously learning and developing my skills across technology and business operations.",
+      "Hi! I'm Imammul Arif, an Informatics graduate and an IT professional with approximately 1.5 years of experience across Product Operations, Digital Banking Operations, and Technical Support.\n\nI have a strong interest in Product Operations, Data Analytics, and SQL. I enjoy investigating operational issues, working with data, improving processes, and supporting reliable digital services.\n\nMy professional focus is on turning data and technical insights into practical operational solutions. I'm continuously developing my analytical, technical, and problem-solving capabilities.",
   },
   {
     id: "experience",
     label: "Work Experience",
     answer:
-      "I have professional experience in telecommunications and fintech.\n\nAt PLN Icon Plus, I worked as a Technical Support Junior (L1), supporting technical operations and handling more than 400 incidents.\n\nAt Bank Raya, I worked in Product Operations / Digital Problem Management, handling 150+ incidents with a reported resolution rate of 96%. My work involved digital banking services, transaction monitoring, SQL validation, and coordination with internal teams and partners.",
+      "I have professional experience in telecommunications and digital banking operations, with approximately 1.5 years of combined experience.\n\nAt PLN Icon Plus (PT Indonesia Comnets Plus), I worked as a Technical Support Junior (L1) from November 2023 to December 2024. My responsibilities included handling operational and data-related incidents, performing SQL-based data validation, supporting ITSM processes, and preparing operational reports.\n\nKey contributions:\n• Handled more than 400 operational and data-related incidents.\n• Achieved an incident resolution rate above 95%.\n• Maintained data accuracy above 99% through SQL validation and reporting.\n• Improved manual data-entry processes by 20% using Excel-generated bulk SQL INSERT queries.\n\nAt Bank Raya, I worked in Product Operations – Digital Problem Management from June to September 2026. I supported digital banking and payment operations, investigated transaction issues, performed database checks, and coordinated with internal teams and external partners.\n\nKey contributions:\n• Handled more than 150 operational incidents, with a 96% resolution rate.\n• Supported services involving QRIS, BI-FAST, Visa, transfers, e-wallets, and merchant settlements.\n• Conducted SQL-based validation and transaction investigations.\n• Supported operational monitoring, reconciliation procedures, and incident coordination with multiple partners.\n\nAcross both roles, I handled more than 550 incidents and developed practical experience in incident management, data validation, SQL, and digital operations.",
   },
   {
     id: "skills",
     label: "Skills & Technologies",
     answer:
-      "My technical and operational skills include:\n\n• SQL: PostgreSQL, Microsoft SQL Server, data validation, queries, and troubleshooting.\n• Data & Monitoring: Grafana, incident analysis, and operational reporting.\n• Tools: DBeaver, Jira, and Confluence.\n• Development: Python, MySQL, React, JavaScript, and web technologies.\n• Design: UI/UX and Figma.\n\nI'm also continuously improving my analytical, communication, and problem-solving skills.",
+      "My competencies cover eight areas of technical and operational work:\n\n1. Application Support & Incident Management\nIncident handling, technical troubleshooting, ITSM ticket management, system monitoring, root cause analysis, and incident resolution.\n\n2. Digital Banking & Payment Operations\nQRIS, BI-FAST, payment operations, transaction monitoring, transaction reconciliation, and partner coordination.\n\n3. Database & SQL\nSQL querying, JOINs, aggregations, PostgreSQL, MySQL, Microsoft SQL Server, and database management.\n\n4. Data Analytics & Processing\nData analysis, Python, data cleaning, data processing, data visualization, and Microsoft Excel.\n\n5. Product & Technical Collaboration\nProduct Operations, business analysis fundamentals, cross-functional coordination, Jira, Confluence, Git, and GitHub.\n\n6. Data Quality & Validation\nData quality management, SQL data validation, data integrity, transaction anomaly detection, and data accuracy monitoring.\n\n7. Technical Documentation & Process Improvement\nTechnical documentation, operational documentation, process improvement, ITSM documentation, and Excel-based SQL automation.\n\n8. Web Development & Prototyping\nHTML, CSS, JavaScript, React, Next.js, TypeScript, and Tailwind CSS.\n\nTools and technologies I have worked with include PostgreSQL, Microsoft SQL Server, MySQL, DBeaver, Grafana, Jira, Confluence, Python, Microsoft Excel, Google Looker Studio, Figma, and GitHub.",
   },
   {
     id: "projects",
     label: "Projects & Portfolio",
     answer:
-      "I work on personal and academic projects to apply what I learn.\n\nOne of my current projects is TOPUPKU, a web application built with Next.js, React, TypeScript, Supabase, and Midtrans Sandbox.\n\nI also maintain my personal portfolio, where I showcase my projects, technical skills, learning journey, and professional background.\n\nYou can explore the project repositories through the Projects section of this website.",
+      "I develop personal and academic projects to apply my technical knowledge and continuously improve my skills.\n\nTOPUPKU is one of my current personal projects. It is a digital top-up web application prototype built using Next.js, React, TypeScript, Tailwind CSS, and Supabase, with Midtrans Snap Sandbox for payment-flow experimentation.\n\nThe project explores user authentication, profile management, transaction flows, order history, and a responsive user interface. It is still a development project and is not a fully operational commercial service.\n\nI also maintain my personal portfolio, built to present my professional background, technical competencies, projects, and learning journey.\n\nYou can explore the available project details and repositories through the Projects section of this website and my GitHub profile.",
   },
   {
     id: "education",
     label: "Education & Certificates",
     answer:
-      "I graduated with a Bachelor's degree in Informatics (S.Kom.) from Universitas Teknologi Yogyakarta, studying from September 2019 to July 2023, with a GPA of 3.14/4.00.\n\nMy academic concentration was Intelligent Systems (Sistem Cerdas).\n\nI also continue learning through professional courses and certificates in Data Analytics, AI & Machine Learning, Programming, and Software Engineering. You can explore the Credentials section for more details.",
+      "I hold a Bachelor of Informatics degree (Sarjana Komputer / S.Kom.) from Universitas Teknologi Yogyakarta.\n\nEducation:\n• University: Universitas Teknologi Yogyakarta.\n• Degree: Bachelor of Informatics (S.Kom.).\n• Study period: September 2019 – July 2023.\n• GPA: 3.14 / 4.00.\n• Academic concentration: Intelligent Systems (Sistem Cerdas).\n\nMy academic background provided a foundation in programming, databases, information systems, and software development.\n\nI also continue developing my knowledge through independent learning and professional courses related to Data Analytics, Artificial Intelligence, Machine Learning, Programming, and Software Engineering.\n\nFor available certificates and credentials, please visit the Credentials section of this portfolio.",
   },
   {
     id: "contact",
     label: "Contact Information",
     answer:
-      "Thanks for your interest! You can reach me through these channels:\n\nEmail: imammularif@gmail.com\nLinkedIn: linkedin.com/in/imammularif\nGitHub: github.com/imammularif\n\nFeel free to contact me for professional opportunities, collaboration, or discussions about technology and projects.",
+      "Thank you for your interest in my profile!\n\nYou can reach me through the following channels:\n\nEmail: imammularif@gmail.com\nLinkedIn: linkedin.com/in/imammularif\nGitHub: github.com/imammularif\n\nI'm open to relevant professional opportunities, particularly in Product Operations, Data Analytics, SQL-related roles, and technology operations.\n\nFeel free to contact me for professional opportunities, collaboration, or discussions about technology and projects. I'd be happy to connect!",
   },
 ];
 

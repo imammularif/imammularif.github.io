@@ -118,7 +118,7 @@ const projects = [
       "Resend",
       "Midtrans Sandbox",
     ],
-    status: "Development Hiatus",
+    status: "Development Paused",
     github: "https://github.com/imammularif/topupku",
   },
   {
@@ -221,7 +221,7 @@ const projects = [
 // CATEGORY ICON MAPPING
 const categoryIcons = {
   "Data Analytics": ChartNoAxesCombined,
-  "Data Engineering": Workflow,
+  "Data Processing & ETL": Workflow,
   "Database Management": Database,
   "Academic Project": GraduationCap,
   "Full-Stack Development": CodeXml,

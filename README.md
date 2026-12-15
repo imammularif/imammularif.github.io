@@ -1,4 +1,4 @@
-# Imammul Arif - Personal Portfolio
+# Imammul Arif — Personal Portfolio
 
 A modern, responsive, and interactive personal portfolio website built to showcase my professional profile, career journey, technical expertise, selected projects, certifications, and achievements.
 
@@ -8,9 +8,11 @@ This project represents the latest evolution of my personal portfolio, building 
 
 **Completed — Final Release**
 
-The portfolio development and major visual refinements have been completed. The website features a responsive interface, consistent visual design, dark and light themes, smooth scroll-based animations, interactive elements, and a guided portfolio assistant.
+The portfolio development and major visual refinements have been completed.
 
-The final release focuses on usability, visual consistency, and presenting my professional background and technical capabilities in a clear and engaging way.
+The final release features a responsive interface, consistent visual design, dark and light themes, smooth animations, interactive components, and an integrated portfolio assistant.
+
+The website has been tested across desktop and mobile devices, including iPhone, with particular attention to usability, responsive behavior, and interaction consistency.
 
 Future updates may include new projects, additional professional experience, and content improvements.
 
@@ -31,25 +33,40 @@ Future updates may include new projects, additional professional experience, and
 
 ## Features
 
-- Modern and responsive user interface
-- Dark and light theme support
-- Interactive navigation with active section indicators
-- Live WIB clock
-- Smooth scroll-based animations and transitions
-- Parallax scrolling effects
-- Professional profile and introduction
-- Animated statistics and counters
-- Career and education journey
-- Technical skills and competencies showcase
-- Overall Skill Proficiency indicators with animated percentage counters and progress bars
-- Technology stack showcase
-- Featured projects and portfolio showcases
-- Certifications and achievements
-- Interactive contact section with animated visual effects
-- Social media links with interactive hover effects
-- Floating navigation dock with Back to Top functionality
-- Interactive **Ask Me Portfolio Assistant** with guided topics and responses
-- Responsive layouts for desktop, tablet, and mobile devices
+### Interface & User Experience
+
+- Modern and responsive user interface.
+- Dark and light theme support.
+- Interactive navigation with active section indicators.
+- Floating navigation dock with Back to Top functionality.
+- Responsive layouts for desktop, tablet, and mobile devices.
+- Smooth scroll-based animations and transitions.
+- Parallax scrolling effects.
+- Interactive hover effects and visual feedback.
+
+### Portfolio Content
+
+- Professional profile and introduction.
+- Animated statistics and counters.
+- Career and education journey.
+- Technical skills and competencies showcase.
+- Overall Skill Proficiency indicators with animated percentage counters and progress bars.
+- Technology stack showcase.
+- Featured projects and portfolio showcases.
+- Certifications and achievements.
+- Interactive contact section with animated visual effects.
+- Social media links with interactive hover effects.
+- Live WIB clock.
+
+### Ask Me — Interactive Portfolio Assistant
+
+- Guided topics and predefined responses.
+- Typewriter text animation for assistant messages.
+- Topic and follow-up interaction.
+- Animated online status indicator.
+- Subtle interaction sounds for clicks and assistant responses.
+- Dedicated closing sound and automatic chat dismissal.
+- Options displayed after assistant messages finish typing.
 
 ## Project Structure
 
@@ -125,25 +142,25 @@ portfolio-react/
 
 To run this project locally:
 
-**1. Clone the repository**
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/imammularif/imammularif.github.io.git
 ```
 
-**2. Navigate to the project directory**
+### 2. Navigate to the Project Directory
 
 ```bash
-cd portfolio-react
+cd imammularif.github.io
 ```
 
-**3. Install dependencies**
+### 3. Install Dependencies
 
 ```bash
 npm install
 ```
 
-**4. Start the development server**
+### 4. Start the Development Server
 
 ```bash
 npm run dev
@@ -151,25 +168,44 @@ npm run dev
 
 Open the local URL provided by Vite in your browser.
 
+## Validation & Production Build
+
+Run ESLint to check code quality:
+
+```bash
+npm run lint
+```
+
+Generate an optimized production build:
+
+```bash
+npm run build
+```
+
+Both commands have been successfully executed during the final release validation.
+
 ## Development Roadmap
 
 All major development milestones for this release have been completed.
 
-- [x] Rebuild the portfolio using React and Vite
-- [x] Develop and refine all portfolio sections
-- [x] Establish a consistent visual identity
-- [x] Implement dark and light themes
-- [x] Add animated statistics and counters
-- [x] Implement smooth scroll-based animations
-- [x] Add parallax scrolling effects
-- [x] Develop interactive skill proficiency indicators
-- [x] Enhance hover effects and interactive elements
-- [x] Refine responsive layouts for desktop, tablet, and mobile
-- [x] Improve navigation and active section indicators
-- [x] Develop the interactive Ask Me Portfolio Assistant
-- [x] Refine contact and footer interactions
-- [x] Complete content review and final visual refinements
-- [x] Deploy the portfolio website
+- [x] Rebuild the portfolio using React and Vite.
+- [x] Develop and refine all portfolio sections.
+- [x] Establish a consistent visual identity.
+- [x] Implement dark and light themes.
+- [x] Add animated statistics and counters.
+- [x] Implement smooth scroll-based animations.
+- [x] Add parallax scrolling effects.
+- [x] Develop interactive skill proficiency indicators.
+- [x] Enhance hover effects and interactive elements.
+- [x] Refine responsive layouts for desktop, tablet, and mobile.
+- [x] Improve navigation and active section indicators.
+- [x] Develop the interactive Ask Me Portfolio Assistant.
+- [x] Implement assistant typing animations and interaction sounds.
+- [x] Refine contact and footer interactions.
+- [x] Complete content review and final visual refinements.
+- [x] Validate code quality and production build.
+- [x] Test the portfolio on desktop and mobile devices.
+- [x] Deploy the portfolio website.
 
 ## Project Background
 
@@ -187,10 +223,10 @@ The latest version brings these improvements together into one comprehensive pla
 
 **Imammul Arif**
 
-- Portfolio: [imammularif.github.io](https://imammularif.github.io/portfolio-V2.0/)
-- LinkedIn: [linkedin.com/in/imammularif](https://linkedin.com/in/imammularif)
-- GitHub: [github.com/imammularif](https://github.com/imammularif)
-- Email: [imammularif@gmail.com](mailto:imammularif@gmail.com)
+- **Portfolio:** [imammularif.github.io](https://imammularif.github.io/)
+- **LinkedIn:** [linkedin.com/in/imammularif](https://www.linkedin.com/in/imammularif/)
+- **GitHub:** [github.com/imammularif](https://github.com/imammularif)
+- **Email:** [imammularif@gmail.com](mailto:imammularif@gmail.com)
 
 ---
 

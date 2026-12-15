@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Menu,
   X,
   ArrowUp,
   ArrowUpRight,
@@ -90,7 +89,7 @@ export default function Navbar({ theme, toggleTheme }) {
 
   // CLEAR PENDING CHAT TIMER
   const clearChatTimer = () => {
-    if (typingTimerRef.current) {
+    if (typingTimerRef.current !== null) {
       clearTimeout(typingTimerRef.current);
       typingTimerRef.current = null;
     }
@@ -157,9 +156,14 @@ export default function Navbar({ theme, toggleTheme }) {
     }
   }, [chatMessages, typing, chatStage, chatOpen]);
 
-  // CLEANUP CHAT TIMER
+  // CLEANUP CHAT TIMER ON UNMOUNT
   useEffect(() => {
-    return () => clearChatTimer();
+    return () => {
+      if (typingTimerRef.current !== null) {
+        clearTimeout(typingTimerRef.current);
+        typingTimerRef.current = null;
+      }
+    };
   }, []);
 
   // CLOSE MENU AND CHAT WITH ESCAPE
@@ -167,7 +171,14 @@ export default function Navbar({ theme, toggleTheme }) {
     function handleKeyDown(event) {
       if (event.key === "Escape") {
         setMenuOpen(false);
-        closeChat();
+
+        if (typingTimerRef.current !== null) {
+          clearTimeout(typingTimerRef.current);
+          typingTimerRef.current = null;
+        }
+
+        setTyping(false);
+        setChatOpen(false);
       }
     }
 
@@ -178,6 +189,7 @@ export default function Navbar({ theme, toggleTheme }) {
     };
   }, []);
 
+  // CLOSE MENU
   const closeMenu = (section) => {
     setMenuOpen(false);
 
@@ -467,88 +479,94 @@ export default function Navbar({ theme, toggleTheme }) {
             exit={{ opacity: 0, y: 25, scale: 0.9 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
           >
+            <div className="floating-navigation-dock">
+              {/* SNAKE LIGHT BORDER */}
+              <svg
+                className="floating-dock-snake-light"
+                viewBox="0 0 100 60"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="dockSnakeGradient">
+                    <stop offset="0%" stopColor="#2563eb" />
+                    <stop offset="55%" stopColor="#06b6d4" />
+                    <stop offset="100%" stopColor="#ffffff" />
+                  </linearGradient>
+                </defs>
 
-          <div className="floating-navigation-dock">
-            {/* SNAKE LIGHT BORDER */}
-            <svg
-              className="floating-dock-snake-light"
-              viewBox="0 0 100 60"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="dockSnakeGradient">
-                  <stop offset="0%" stopColor="#2563eb" />
-                  <stop offset="55%" stopColor="#06b6d4" />
-                  <stop offset="100%" stopColor="#ffffff" />
-                </linearGradient>
-              </defs>
+                {/* Soft glow trail */}
+                <rect
+                  className="dock-snake-blur"
+                  x="1"
+                  y="1"
+                  width="98"
+                  height="58"
+                  rx="13"
+                  pathLength="300"
+                  stroke="url(#dockSnakeGradient)"
+                  strokeWidth="4"
+                  strokeDasharray="42 258"
+                  fill="none"
+                />
 
-              {/* Soft glow trail */}
-              <rect
-                className="dock-snake-blur"
-                x="1"
-                y="1"
-                width="98"
-                height="58"
-                rx="13"
-                pathLength="300"
-                stroke="url(#dockSnakeGradient)"
-                strokeWidth="4"
-                strokeDasharray="42 258"
-                fill="none"
-              />
+                {/* Main moving light */}
+                <rect
+                  className="dock-snake-line"
+                  x="1"
+                  y="1"
+                  width="98"
+                  height="58"
+                  rx="13"
+                  pathLength="300"
+                  stroke="url(#dockSnakeGradient)"
+                  strokeWidth="1.8"
+                  strokeDasharray="42 258"
+                  fill="none"
+                />
+              </svg>
 
-              {/* Main moving light */}
-              <rect
-                className="dock-snake-line"
-                x="1"
-                y="1"
-                width="98"
-                height="58"
-                rx="13"
-                pathLength="300"
-                stroke="url(#dockSnakeGradient)"
-                strokeWidth="1.8"
-                strokeDasharray="42 258"
-                fill="none"
-              />
-            </svg>
+              <button
+                type="button"
+                className="floating-action-button back-to-top-button"
+                onClick={handleBackToTop}
+                aria-label="Back to top"
+                title="Back to Top"
+              >
+                <ArrowUp size={20} strokeWidth={2.3} />
+              </button>
 
-            <button
-              type="button"
-              className="floating-action-button back-to-top-button"
-              onClick={handleBackToTop}
-              aria-label="Back to top"
-              title="Back to Top"
-            >
-              <ArrowUp size={20} strokeWidth={2.3} />
-            </button>
+              <span className="floating-dock-divider" />
 
-            <span className="floating-dock-divider" />
+              {/* ASK ME */}
+              <button
+                type="button"
+                className={`floating-ask-button ${chatOpen ? "chat-active" : ""}`}
+                onClick={handleAskMeToggle}
+                aria-label={
+                  chatOpen
+                    ? "Close Ask Me assistant"
+                    : "Open Ask Me assistant"
+                }
+                title={chatOpen ? "Close Ask Me" : "Ask Me"}
+                aria-expanded={chatOpen}
+              >
+                <span className="floating-ask-icon">
+                  {chatOpen ? (
+                    <X size={18} />
+                  ) : (
+                    <MessageCircle size={18} />
+                  )}
+                </span>
 
-            {/* ASK ME */}
-            <button
-              type="button"
-              className={`floating-ask-button ${chatOpen ? "chat-active" : ""}`}
-              onClick={handleAskMeToggle}
-              aria-label={chatOpen ? "Close Ask Me assistant" : "Open Ask Me assistant"}
-              title={chatOpen ? "Close Ask Me" : "Ask Me"}
-              aria-expanded={chatOpen}
-            >
-              <span className="floating-ask-icon">
-                {chatOpen ? <X size={18} /> : <MessageCircle size={18} />}
-              </span>
-
-              <span className="floating-ask-label">
-                <strong>Ask Me</strong>
-                <small>
-                  {chatOpen ? "Close Assistant" : "Portfolio Assistant"}
-                </small>
-              </span>
-            </button>
-          </div>
-
+                <span className="floating-ask-label">
+                  <strong>Ask Me</strong>
+                  <small>
+                    {chatOpen ? "Close Assistant" : "Portfolio Assistant"}
+                  </small>
+                </span>
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -598,7 +616,11 @@ export default function Navbar({ theme, toggleTheme }) {
               {chatMessages.map((message) => (
                 <div
                   key={message.id}
-                  className={`ask-chat-message ${message.sender === "user" ? "user-message" : "assistant-message"}`}
+                  className={`ask-chat-message ${
+                    message.sender === "user"
+                      ? "user-message"
+                      : "assistant-message"
+                  }`}
                 >
                   {message.sender === "assistant" && (
                     <div className="ask-message-avatar">

@@ -36,14 +36,18 @@ const achievements = [
   },
 ];
 
-function AnimatedCounter({ value, suffix, decimals = 0, start }) {
+
+function AnimatedCounter({
+  value,
+  suffix,
+  decimals = 0,
+  start,
+  reduceMotion,
+}) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    if (!start) {
-      setCount(0);
-      return;
-    }
+    if (!start || reduceMotion) return;
 
     let animationFrame;
     const duration = 1800;
@@ -68,16 +72,27 @@ function AnimatedCounter({ value, suffix, decimals = 0, start }) {
 
     animationFrame = requestAnimationFrame(animate);
 
-    return () => cancelAnimationFrame(animationFrame);
-  }, [start, value]);
+    return () => {
+      cancelAnimationFrame(animationFrame);
+    };
+  }, [start, value, reduceMotion]);
+
+  const displayedCount = reduceMotion
+    ? start
+      ? value
+      : 0
+    : start
+      ? count
+      : 0;
 
   return (
     <>
-      {count.toFixed(decimals)}
+      {displayedCount.toFixed(decimals)}
       {suffix}
     </>
   );
 }
+
 
 export default function About() {
   const sectionRef = useRef(null);
@@ -182,7 +197,6 @@ export default function About() {
       />
 
       <div className="about-container">
-
         {/* SECTION HEADING */}
         <motion.div
           className="about-heading"
@@ -206,7 +220,6 @@ export default function About() {
         </motion.div>
 
         <div className="about-content">
-
           {/* ABOUT DESCRIPTION CARD */}
           <motion.div
             className="about-description"
@@ -222,19 +235,31 @@ export default function About() {
             </h3>
 
             <p>
-              I am a Product Operations and Data Operations professional with approximately 1.5 years of experience across digital banking, payment operations, and technical support.            
+              I am a Product Operations and Data Operations professional
+              with approximately 1.5 years of experience across digital
+              banking, payment operations, and technical support.
             </p>
 
             <p>
-              Throughout my experience at Bank Raya and PLN Icon Plus, I have handled 550+ operational and technical incidents with an overall resolution rate above 95%. I have maintained over 99% reporting data accuracy and reduced manual processing time by 20% through SQL query preparation and process improvement.
+              Throughout my experience at Bank Raya and PLN Icon Plus,
+              I have handled 550+ operational and technical incidents
+              with an overall resolution rate above 95%. I have
+              maintained over 99% reporting data accuracy and reduced
+              manual processing time by 20% through SQL query
+              preparation and process improvement.
             </p>
 
             <p>
-              My expertise includes digital banking operations, payment transaction monitoring, SQL-based data validation, transaction reconciliation, incident and problem management, and cross-functional collaboration.
+              My expertise includes digital banking operations, payment
+              transaction monitoring, SQL-based data validation,
+              transaction reconciliation, incident and problem
+              management, and cross-functional collaboration.
             </p>
 
-             <p>
-              I leverage data and technology to investigate operational issues, identify root causes, maintain data accuracy, and support reliable digital services.
+            <p>
+              I leverage data and technology to investigate operational
+              issues, identify root causes, maintain data accuracy, and
+              support reliable digital services.
             </p>
           </motion.div>
 
@@ -261,6 +286,7 @@ export default function About() {
                     suffix={item.suffix}
                     decimals={item.decimals}
                     start={isInView}
+                    reduceMotion={shouldReduceMotion}
                   />
                 </strong>
 
@@ -268,7 +294,6 @@ export default function About() {
               </motion.div>
             ))}
           </motion.div>
-
         </div>
       </div>
     </section>

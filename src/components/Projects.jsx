@@ -15,9 +15,10 @@ import {
   Database,
   GraduationCap,
   CodeXml,
-  BrainCircuit,
   Network,
   Globe,
+  Sparkles,
+  BadgeCheck,
 } from "lucide-react";
 
 // PROJECT DATA
@@ -142,22 +143,24 @@ const projects = [
   },
   {
     number: "07",
-    title: "Data Science with Python",
-    subtitle: "Data Exploration & Visualization",
-    category: "Data Science",
-    image: "/IMG/PROJECT/project-07-data-science.png",
+    title: "Lunar Exploration: Generative AI",
+    subtitle: "AI Image Generation & Manipulation",
+    category: "Generative AI",
+    image: "/IMG/PROJECT/project-07-lunar-exploration.png",
     description:
-      "A collection of Python-based data science exercises covering data exploration, basic analysis, and visualization. The project demonstrates practical use of Python tools for working with and understanding datasets.",
+      "A Generative AI project demonstrating image generation and manipulation using Stable Diffusion and Segment Anything Model (SAM). It explores text-to-image generation, image-to-image refinement, automated object masking, inpainting, and outpainting to create and modify lunar exploration scenes.",
     technologies: [
       "Python",
-      "Google Colab",
-      "Data Exploration",
-      "Data Analysis",
-      "Data Visualization",
+      "PyTorch",
+      "Stable Diffusion",
+      "Hugging Face Diffusers",
+      "Segment Anything Model (SAM)",
+      "Matplotlib",
+      "PIL",
     ],
-    status: "Learning Project",
+    status: "Completed",
     github:
-      "https://github.com/imammularif/DATA-SCIENCE-WITH-PYTHON",
+      "https://github.com/imammularif/Lunar-Exploration-Generative-AI",
   },
   {
     number: "08",
@@ -227,10 +230,10 @@ const categoryIcons = {
   "Database Management": Database,
   "Academic Project": GraduationCap,
   "Full-Stack Development": CodeXml,
-  Database: Database,
-  "Data Science": BrainCircuit,
+  "Database": Database,
   "Machine Learning": Network,
   "Web Development": Globe,
+  "Generative AI": Sparkles,
 };
 
 // GITHUB ICON
@@ -249,6 +252,7 @@ function GithubIcon() {
   );
 }
 
+// PROJECTS COMPONENT
 export default function Projects() {
   const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
@@ -337,8 +341,9 @@ export default function Projects() {
           <p>
             A collection of practical and academic projects
             demonstrating my capabilities in data analytics,
-            SQL and database management, software development,
-            and machine learning.
+            data processing, SQL and database management,
+            software development, machine learning, and
+            Generative AI.
           </p>
         </motion.div>
 
@@ -399,7 +404,16 @@ export default function Projects() {
                 </div>
 
                 <div className="project-card-content">
-                  <h3>{project.title}</h3>
+                  <div className="project-title-wrapper">
+                    <h3>{project.title}</h3>
+
+                    <BadgeCheck
+                      className="project-verified-icon"
+                      size={18}
+                      strokeWidth={2.2}
+                      aria-label="Project"
+                    />
+                  </div>
 
                   <span className="project-subtitle">
                     {project.subtitle}

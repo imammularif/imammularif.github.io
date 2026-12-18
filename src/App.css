@@ -8883,6 +8883,48 @@
 }
 
 
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-status .status-indicator {
+  flex-shrink: 0;
+}
+
+
+/* PROJECT TITLE WITH VERIFIED ICON */
+.project-title-wrapper {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.project-title-wrapper h3 {
+  margin: 0;
+}
+
+.project-verified-icon {
+  color: #38bdf8;
+  flex-shrink: 0;
+  stroke-width: 2.2;
+}
+
+/* PROJECT STATUS */
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-status .status-indicator {
+  flex-shrink: 0;
+}
+
+
+
 
 
 

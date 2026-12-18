@@ -12,6 +12,7 @@ import {
   BriefcaseBusiness,
   BookOpen,
   MapPin,
+  BadgeCheck,
 } from "lucide-react";
 
 const journey = [
@@ -225,7 +226,17 @@ export default function Journey() {
 
                     <div>
                       <h3>{item.title}</h3>
+                      <div className="journey-organization">
                       <h4>{item.organization}</h4>
+
+                      {(item.type === "work" || item.type === "education") && (
+                      <BadgeCheck
+                        size={17}
+                        className="journey-verified-icon"
+                        aria-label="Completed background"
+                      />
+                    )}
+                    </div>
 
                       {item.location && (
                         <span className="journey-location">

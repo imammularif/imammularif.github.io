@@ -8869,6 +8869,20 @@
 }
 
 
+.journey-organization {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.journey-verified-icon {
+  color: #38bdf8;
+  flex-shrink: 0;
+  stroke-width: 2.2;
+}
+
+
 
 
 

@@ -1,4 +1,4 @@
-# Imammul Arif — Personal Portfolio
+# Imammul Arif - Personal Portfolio
 
 A modern, responsive, and interactive personal portfolio website built to showcase my professional profile, career journey, technical expertise, selected projects, certifications, and achievements.
 
@@ -6,13 +6,13 @@ This project represents the latest evolution of my personal portfolio, building 
 
 ## Development Status
 
-**Completed — Final Release**
+**Completed - Final Release**
 
-The portfolio development and major visual refinements have been completed.
+The core portfolio development and major visual refinements have been completed.
 
-The final release features a responsive interface, consistent visual design, dark and light themes, smooth animations, interactive components, and an integrated portfolio assistant.
+The final release features a refined visual identity, responsive layouts, dark and light themes, smooth animations, interactive components, and an integrated portfolio assistant.
 
-The website has been tested across desktop and mobile devices, including iPhone, with particular attention to usability, responsive behavior, and interaction consistency.
+The website has undergone desktop and mobile testing, including iPhone, to review usability, responsive behavior, and interaction consistency. Minor responsive refinements may be addressed in future updates.
 
 Future updates may include new projects, additional professional experience, and content improvements.
 
@@ -71,7 +71,7 @@ Future updates may include new projects, additional professional experience, and
 ## Project Structure
 
 ```text
-portfolio-react/
+imammularif.github.io/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml
@@ -204,16 +204,16 @@ All major development milestones for this release have been completed.
 - [x] Refine contact and footer interactions.
 - [x] Complete content review and final visual refinements.
 - [x] Validate code quality and production build.
-- [x] Test the portfolio on desktop and mobile devices.
+- [x] Perform desktop and mobile testing.
 - [x] Deploy the portfolio website.
 
 ## Project Background
 
 This repository represents the latest stage of my personal portfolio development:
 
-- **Portfolio 1.0** — My first personal portfolio website, introducing my professional profile and technical background.
-- **Portfolio 2.0** — A redesigned version with improved visual presentation, structure, and content organization.
-- **Personal Portfolio (React)** — The latest iteration, rebuilt with React and modern frontend technologies to provide a more refined design, interactive experience, and professional presentation.
+- **Portfolio 1.0** - My first personal portfolio website, introducing my professional profile and technical background.
+- **Portfolio 2.0** - A redesigned version with improved visual presentation, structure, and content organization.
+- **Personal Portfolio (React)** - The latest iteration, rebuilt with React and modern frontend technologies to provide a more refined design, interactive experience, and professional presentation.
 
 Each version represents a step forward in improving how I communicate my professional background, technical capabilities, and development journey.
 

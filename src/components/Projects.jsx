@@ -182,17 +182,19 @@ const projects = [
   {
     number: "09",
     title: "Student Assessment Website",
-    subtitle: "Web-Based Student Assessment System",
+    subtitle: "Web-Based Student Assessment & Management System",
     category: "Web Development",
     image: "/IMG/PROJECT/project-09-student-assessment.png",
     description:
-      "A web-based student assessment information system developed as part of a university internship project. It focuses on presenting student assessment information through a website-based application.",
+      "A PHP and MySQL-based web application developed as part of a university internship project. The system provides role-based access management for administrators, teachers, and students. Administrators can create and manage user accounts and access permissions, while teachers can manage student assessment records, including adding, editing, deleting, and viewing grades. The application also supports generating and downloading assessment reports in PDF format.",
     technologies: [
+      "PHP",
+      "MySQL",
       "HTML",
       "CSS",
-      "Database",
-      "Web Development",
-      "Information System",
+      "Role-Based Access Control",
+      "CRUD Operations",
+      "PDF Reporting",
     ],
     status: "Internship Project",
     github:

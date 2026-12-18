@@ -595,9 +595,7 @@ export default function Skills() {
           </h2>
 
           <p>
-            Professional competencies and technical capabilities
-            developed through experience in digital banking,
-            telecommunications, data operations, and continuous learning.
+            Professional competencies and technical capabilities developed through hands-on experience in digital banking, telecommunications, product operations, data management, and continuous learning.
           </p>
         </motion.div>
 
@@ -705,9 +703,7 @@ export default function Skills() {
               </h3>
 
               <p>
-                A self-assessed overview of professional competencies
-                and technical capabilities developed through hands-on
-                experience and continuous learning.
+                A self-assessed overview of professional competencies and technical capabilities based on practical experience, project contributions, and continuous learning.
               </p>
             </div>
 

@@ -22,44 +22,52 @@ const navLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
+
 const topics = [
   {
     id: "about",
     label: "About Me",
     answer:
-      "Hi! I'm Imammul Arif, an Informatics graduate with around 1.5 years of experience in Product Operations, Digital Banking, and Technical Support.\n\nI enjoy working with data, investigating technical issues, improving processes, and supporting reliable digital services.",
+      "Hi! I'm Imammul Arif, an Informatics graduate with 1.5+ years of professional experience across Product Operations, Digital Banking Operations, and Technical Support.\n\nMy professional interests focus on data analysis, SQL, incident management, and technology operations. I enjoy investigating technical issues, analyzing data, improving operational processes, and ensuring reliable digital services.\n\nI'm currently open to opportunities where I can contribute my technical and analytical skills while continuing to grow professionally.",
   },
   {
     id: "experience",
     label: "Work Experience",
     answer:
-      "I've worked at PLN Icon Plus and Bank Raya, gaining experience in technical support and digital banking operations.\n\nAt PLN Icon Plus, I handled 400+ incidents, maintained over 99% data accuracy, and improved SQL-related processes by 20%.\n\nAt Bank Raya, I handled 150+ incidents with a 96% resolution rate, supporting QRIS, BI-FAST, Visa, transfers, and other digital banking services.\n\nAcross both roles, I've handled 550+ incidents with a resolution rate above 95%.",
+      "I have professional experience at PLN Icon Plus and Bank Raya, working across technical support, IT operations, and digital banking operations.\n\nAt PLN Icon Plus (November 2023 - December 2024), I worked as a Technical Support Junior (L1). My responsibilities included handling operational and data-related incidents, performing SQL-based data validation and corrections, managing ITSM tickets, and supporting internal applications.\n\nKey contributions:\n• Handled 400+ operational and data-related incidents.\n• Maintained over 99% data accuracy through SQL validation and reporting.\n• Improved SQL query preparation processes, reducing manual work by approximately 20%.\n• Supported more than 100 FRAOnline users through application access and role-based access management.\n\nAt Bank Raya (June 2026 - September 2026), I worked in Product Operations - Digital Problem Management (L2), supporting digital banking and payment operations.\n\nKey contributions:\n• Handled 150+ operational incidents with a 96% resolution rate.\n• Supported QRIS, BI-FAST, Visa, fund transfers, e-wallets, and merchant settlement operations.\n• Performed transaction monitoring, investigation, and SQL-based data verification.\n• Coordinated incident follow-ups with internal teams and external payment partners.\n\nAcross both organizations, I handled 550+ incidents with an overall resolution rate above 95%.",
+  },
+  {
+    id: "career",
+    label: "Career Journey",
+    answer:
+      "My professional journey started in November 2023 at PLN Icon Plus, where I developed my foundation in Technical Support, SQL, ITSM, and operational data management.\n\nAfter completing my role in December 2024, I took a career break from January 2025 to May 2026, focusing on professional development, technical upskilling, and strengthening my project portfolio.\n\nIn June 2026, I continued my career at Bank Raya in Product Operations - Digital Problem Management, gaining further experience in digital banking, payment operations, and incident management.\n\nI'm now looking forward to my next professional opportunity, particularly in Product Operations, Data Analytics, SQL, and Technology Operations.",
   },
   {
     id: "skills",
     label: "Skills & Technologies",
     answer:
-      "My main areas of expertise include:\n\n• Product Operations & Incident Management\n• SQL & Database Management\n• Data Analytics & Data Validation\n• Digital Banking & Payment Operations\n• Technical Support & Troubleshooting\n• Process Improvement & Documentation\n\nTools: PostgreSQL, SQL Server, MySQL, Python, Excel, Grafana, DBeaver, Jira, Confluence, React, and Next.js.",
+      "My main areas of expertise include:\n\n• Product Operations & Digital Incident Management\n• SQL Querying, Database Operations & Data Validation\n• Data Analysis, Reporting & Data Quality Management\n• Digital Banking, Payment & Transaction Operations\n• Application Support & Technical Troubleshooting\n• IT Service Management (ITSM) & Problem Management\n• Process Improvement, Automation & Technical Documentation\n\nTools & Technologies: PostgreSQL, Microsoft SQL Server, MySQL, Python, Excel, Grafana, DBeaver, Jira, Confluence, Git, React, and Next.js.",
   },
   {
     id: "projects",
     label: "Projects & Portfolio",
     answer:
-      "I work on personal and academic projects to apply my technical knowledge.\n\nTOPUPKU is my current personal project: a digital top-up web application prototype built with Next.js, TypeScript, Tailwind CSS, and Supabase.\n\nYou can explore my projects and repositories in the Projects section and on my GitHub profile.",
+      "I develop personal and academic projects to apply my knowledge of programming, databases, data processing, and modern web technologies.\n\nSome of my projects include:\n\n• TOPUPKU: A personal digital top-up web application prototype built with Next.js, TypeScript, Tailwind CSS, and Supabase.\n\n• Student Assessment Information System: An academic web application developed using PHP, MySQL, HTML, and CSS to manage student records, teacher access, and academic assessments.\n\n• Smart Attendance System: An academic project involving face recognition technology using Python, OpenCV, and the LBPH algorithm.\n\n• Lunar Exploration - Generative AI: A project exploring the application of Generative AI in a lunar exploration context.\n\nYou can explore my projects, technical documentation, and source code in the Projects section and on my GitHub profile.",
   },
   {
     id: "education",
     label: "Education & Certificates",
     answer:
-      "I hold a Bachelor of Informatics degree (S.Kom.) from Universitas Teknologi Yogyakarta.\n\nI graduated in July 2023 with a GPA of 3.14/4.00, specializing in Intelligent Systems.\n\nMy academic background includes programming, databases, information systems, and software development.\n\nYou can find my available credentials in the Credentials section.",
+      "I hold a Bachelor of Informatics degree (Sarjana Komputer / S.Kom.) from Universitas Teknologi Yogyakarta (UTY).\n\nI graduated in July 2023 with a GPA of 3.14/4.00, specializing in Intelligent Systems (Sistem Cerdas).\n\nMy academic background provided a foundation in programming, database management, information systems, software development, and intelligent systems.\n\nYou can explore my academic background and available credentials in the Education and Credentials sections of this portfolio.",
   },
   {
     id: "contact",
     label: "Contact Information",
     answer:
-      "Thanks for your interest in my profile!\n\nEmail: imammularif@gmail.com\nLinkedIn: linkedin.com/in/imammularif\nGitHub: github.com/imammularif\n\nI'm open to relevant opportunities in Product Operations, Data Analytics, SQL, and Technology Operations. Feel free to connect!",
+      "Thank you for your interest in my professional profile!\n\nI'm currently open to relevant full-time opportunities in Product Operations, Data Analytics, SQL, and Technology Operations.\n\nEmail: imammularif@gmail.com\nLinkedIn: linkedin.com/in/imammularif\nGitHub: github.com/imammularif\n\nFeel free to reach out for professional opportunities, collaborations, or discussions about technology and data. I'd be happy to connect!",
   },
 ];
+
 
 function getWIBTime() {
   return new Intl.DateTimeFormat("id-ID", {

@@ -18,6 +18,21 @@ import {
 const journey = [
   {
     type: "education",
+    logo: `${import.meta.env.BASE_URL}IMG/EDUCATION/sma-negeri-1-dompu.png`,
+    period: "2017 - 2019",
+    title: "Senior High School",
+    organization: "SMA Negeri 1 Dompu",
+    location: "Dompu, West Nusa Tenggara, Indonesia",
+    description:
+      "Completed senior high school education in the Mathematics and Natural Sciences (MIPA) program, with an academic focus on mathematics.",
+    details: [
+      "Major: Mathematics and Natural Sciences (MIPA)",
+      "Academic Focus: Mathematics",
+      "Education Level: Senior High School",
+    ],
+  },
+  {
+    type: "education",
     logo: `${import.meta.env.BASE_URL}IMG/EDUCATION/uty.png`,
     period: "September 2019 - July 2023",
     title: "Bachelor of Informatics",
@@ -226,17 +241,19 @@ export default function Journey() {
 
                     <div>
                       <h3>{item.title}</h3>
-                      <div className="journey-organization">
-                      <h4>{item.organization}</h4>
 
-                      {(item.type === "work" || item.type === "education") && (
-                      <BadgeCheck
-                        size={17}
-                        className="journey-verified-icon"
-                        aria-label="Completed background"
-                      />
-                    )}
-                    </div>
+                      <div className="journey-organization">
+                        <h4>{item.organization}</h4>
+
+                        {(item.type === "work" ||
+                          item.type === "education") && (
+                          <BadgeCheck
+                            size={17}
+                            className="journey-verified-icon"
+                            aria-label="Completed background"
+                          />
+                        )}
+                      </div>
 
                       {item.location && (
                         <span className="journey-location">

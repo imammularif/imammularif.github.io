@@ -48,7 +48,7 @@ Future updates may include new projects, additional professional experience, and
 
 - Professional profile and introduction.
 - Animated statistics and counters.
-- Career and education journey.
+- Career and education journey, covering academic background, professional experience, and career development.
 - Technical skills and competencies showcase.
 - Overall Skill Proficiency indicators with animated percentage counters and progress bars.
 - Technology stack showcase.
@@ -86,7 +86,8 @@ imammularif.github.io/
 │   │   │   └── pln-icon-plus.png
 │   │   │
 │   │   ├── EDUCATION/
-│   │   │   └── uty.png
+│   │   │   ├── uty.png
+│   │   │   └── career-break.png
 │   │   │
 │   │   ├── PROFILE/
 │   │   │   └── profile.png
@@ -202,6 +203,7 @@ All major development milestones for this release have been completed.
 - [x] Develop the interactive Ask Me Portfolio Assistant.
 - [x] Implement assistant typing animations and interaction sounds.
 - [x] Refine contact and footer interactions.
+- [x] Update and refine career and education journey content.
 - [x] Complete content review and final visual refinements.
 - [x] Validate code quality and production build.
 - [x] Perform desktop and mobile testing.
@@ -211,9 +213,9 @@ All major development milestones for this release have been completed.
 
 This repository represents the latest stage of my personal portfolio development:
 
-- **Portfolio 1.0** - My first personal portfolio website, introducing my professional profile and technical background.
-- **Portfolio 2.0** - A redesigned version with improved visual presentation, structure, and content organization.
-- **Personal Portfolio (React)** - The latest iteration, rebuilt with React and modern frontend technologies to provide a more refined design, interactive experience, and professional presentation.
+- **Portfolio 1.0** — My first personal portfolio website, introducing my professional profile and technical background.
+- **Portfolio 2.0** — A redesigned version with improved visual presentation, structure, and content organization.
+- **Personal Portfolio (React)** — The latest iteration, rebuilt with React and modern frontend technologies to provide a more refined design, interactive experience, and professional presentation.
 
 Each version represents a step forward in improving how I communicate my professional background, technical capabilities, and development journey.
 

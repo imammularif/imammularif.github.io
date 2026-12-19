@@ -7,6 +7,7 @@ import {
   useSpring,
   useReducedMotion,
 } from "framer-motion";
+
 import {
   GraduationCap,
   BriefcaseBusiness,
@@ -15,7 +16,14 @@ import {
   BadgeCheck,
 } from "lucide-react";
 
+// ==========================================
+// JOURNEY DATA
+// ==========================================
+
 const journey = [
+  // ----------------------------------------
+  // SMA
+  // ----------------------------------------
   {
     type: "education",
     logo: `${import.meta.env.BASE_URL}IMG/EDUCATION/sma-negeri-1-dompu.png`,
@@ -26,11 +34,31 @@ const journey = [
     description:
       "Completed senior high school education in the Mathematics and Natural Sciences (MIPA) program, with an academic focus on mathematics.",
     details: [
-      "Major: Mathematics and Natural Sciences (MIPA)",
-      "Academic Focus: Mathematics",
-      "Education Level: Senior High School",
+      {
+        type: "section",
+        title: "Academic Information",
+      },
+      {
+        type: "meta",
+        label: "Major",
+        value: "Mathematics and Natural Sciences (MIPA)",
+      },
+      {
+        type: "meta",
+        label: "Academic Focus",
+        value: "Mathematics",
+      },
+      {
+        type: "meta",
+        label: "Education Level",
+        value: "Senior High School",
+      },
     ],
   },
+
+  // ----------------------------------------
+  // UNIVERSITAS TEKNOLOGI YOGYAKARTA
+  // ----------------------------------------
   {
     type: "education",
     logo: `${import.meta.env.BASE_URL}IMG/EDUCATION/uty.png`,
@@ -41,11 +69,61 @@ const journey = [
     description:
       "Completed a Bachelor's degree in Informatics with a concentration in Intelligent Systems (Sistem Cerdas).",
     details: [
-      "Bachelor of Informatics (S.Kom.)",
-      "GPA: 3.14 / 4.00",
-      "Focus: Intelligent Systems",
+      {
+        type: "section",
+        title: "Academic Information",
+      },
+      {
+        type: "meta",
+        label: "Degree",
+        value: "Bachelor of Informatics (S.Kom.)",
+      },
+      {
+        type: "meta",
+        label: "GPA",
+        value: "3.14 / 4.00",
+      },
+      {
+        type: "meta",
+        label: "Concentration",
+        value: "Intelligent Systems",
+      },
+      {
+        type: "section",
+        title: "Academic Projects",
+      },
+      {
+        type: "project",
+        label: "KP",
+        title: "Student Assessment Website",
+        description:
+          "Contributed to the development of a student assessment website.",
+        technologies: "PHP · MySQL · HTML · CSS",
+      },
+      {
+        type: "project",
+        label: "TA",
+        title: "Smart Attendance System",
+        description:
+          "Face recognition-based attendance system using computer vision.",
+        technologies: "Python · OpenCV · LBPH",
+      },
+      {
+        type: "section",
+        title: "Community Engagement",
+      },
+      {
+        type: "experience",
+        label: "Committee Member · January 2023",
+        title:
+          "Introduction to Digital Marketing to Foster Entrepreneurial Mindset in Grogol Tourism Village Community",
+      },
     ],
   },
+
+  // ----------------------------------------
+  // PLN ICON PLUS
+  // ----------------------------------------
   {
     type: "work",
     logo: `${import.meta.env.BASE_URL}IMG/COMPANY/pln-icon-plus.png`,
@@ -56,13 +134,51 @@ const journey = [
     description:
       "Provided technical support and operational data management by resolving data-related incidents, validating operational records, and supporting enterprise users across regional offices and units.",
     details: [
-      "Handled 400+ operational data incidents and technical issues.",
-      "Achieved an incident resolution rate above 95%.",
-      "Generated bulk SQL INSERT queries using Microsoft Excel, reducing manual processing time by 20%.",
-      "Maintained reporting data accuracy above 99% through SQL validation and verification.",
-      "Supported the migration of 100+ users to FRAOnline and the implementation of Role-Based Access Control (RBAC).",
+      {
+        type: "section",
+        title: "Key Contributions",
+      },
+      {
+        type: "achievement",
+        label: "400+ Incidents",
+        title: "Operational Data & Technical Support",
+        description:
+          "Handled more than 400 operational data incidents and technical issues.",
+      },
+      {
+        type: "achievement",
+        label: "95%+ Resolution",
+        title: "Incident Resolution",
+        description:
+          "Achieved an incident resolution rate above 95%.",
+      },
+      {
+        type: "achievement",
+        label: "20% Efficiency",
+        title: "SQL Process Improvement",
+        description:
+          "Generated bulk SQL INSERT queries using Microsoft Excel, reducing manual processing time by 20%.",
+      },
+      {
+        type: "achievement",
+        label: "99%+ Accuracy",
+        title: "Data Quality & Validation",
+        description:
+          "Maintained reporting data accuracy above 99% through SQL validation and verification.",
+      },
+      {
+        type: "achievement",
+        label: "100+ Users",
+        title: "FRAOnline & Access Management",
+        description:
+          "Supported the migration of more than 100 users to FRAOnline and the implementation of Role-Based Access Control (RBAC).",
+      },
     ],
   },
+
+  // ----------------------------------------
+  // CAREER BREAK
+  // ----------------------------------------
   {
     type: "career",
     logo: `${import.meta.env.BASE_URL}IMG/EDUCATION/career-break.png`,
@@ -73,12 +189,44 @@ const journey = [
     description:
       "A period focused on independent learning, technical skill development, and professional preparation for the next career opportunity.",
     details: [
-      "Strengthened SQL and database fundamentals",
-      "Practiced data analytics and technical problem-solving",
-      "Completed independent learning and development projects",
-      "Prepared for continued professional growth",
+      {
+        type: "section",
+        title: "Professional Development",
+      },
+      {
+        type: "achievement",
+        label: "SQL & Database",
+        title: "Strengthened Technical Fundamentals",
+        description:
+          "Strengthened SQL and database fundamentals through independent learning and practice.",
+      },
+      {
+        type: "achievement",
+        label: "Data Analytics",
+        title: "Analytical Skills Development",
+        description:
+          "Practiced data analytics and technical problem-solving.",
+      },
+      {
+        type: "achievement",
+        label: "Independent Projects",
+        title: "Practical Learning",
+        description:
+          "Completed independent learning and development projects.",
+      },
+      {
+        type: "achievement",
+        label: "Career Preparation",
+        title: "Professional Growth",
+        description:
+          "Prepared for continued professional growth and the next career opportunity.",
+      },
     ],
   },
+
+  // ----------------------------------------
+  // BANK RAYA
+  // ----------------------------------------
   {
     type: "work",
     logo: `${import.meta.env.BASE_URL}IMG/COMPANY/bank-raya.png`,
@@ -89,14 +237,52 @@ const journey = [
     description:
       "Supported digital banking operations through incident management, transaction monitoring, payment troubleshooting, SQL-based data validation, and coordination with engineering teams and external partners.",
     details: [
-      "Handled 150+ digital banking operational incidents.",
-      "Achieved a 96% incident resolution rate.",
-      "Supported payment operations across QRIS, BI-FAST, interbank transfers, e-wallets, and merchant settlements.",
-      "Performed transaction reconciliation and SQL-based data validation.",
-      "Collaborated with engineering teams and 9+ external banking and payment partners using Grafana, Jira, Confluence, and database tools.",
+      {
+        type: "section",
+        title: "Key Contributions",
+      },
+      {
+        type: "achievement",
+        label: "150+ Incidents",
+        title: "Digital Banking Incident Management",
+        description:
+          "Handled more than 150 digital banking operational incidents.",
+      },
+      {
+        type: "achievement",
+        label: "96% Resolution",
+        title: "Incident Resolution",
+        description:
+          "Achieved a 96% incident resolution rate.",
+      },
+      {
+        type: "achievement",
+        label: "Payment Operations",
+        title: "Digital Payment Ecosystem",
+        description:
+          "Supported payment operations across QRIS, BI-FAST, interbank transfers, e-wallets, and merchant settlements.",
+      },
+      {
+        type: "achievement",
+        label: "SQL & Reconciliation",
+        title: "Transaction Validation",
+        description:
+          "Performed transaction reconciliation and SQL-based data validation.",
+      },
+      {
+        type: "achievement",
+        label: "9+ Partners",
+        title: "Cross-functional Collaboration",
+        description:
+          "Collaborated with engineering teams and external banking and payment partners using Grafana, Jira, Confluence, and database tools.",
+      },
     ],
   },
 ];
+
+// ==========================================
+// JOURNEY COMPONENT
+// ==========================================
 
 export default function Journey() {
   const sectionRef = useRef(null);
@@ -216,15 +402,18 @@ export default function Journey() {
                   ease: "easeOut",
                 }}
               >
+                {/* TIMELINE MARKER */}
                 <div className="journey-marker">
                   <Icon size={20} />
                 </div>
 
+                {/* JOURNEY CARD */}
                 <div className="journey-card">
                   <span className="journey-period">
                     {item.period}
                   </span>
 
+                  {/* CARD HEADING */}
                   <div className="journey-card-heading">
                     {item.logo ? (
                       <img
@@ -264,12 +453,99 @@ export default function Journey() {
                     </div>
                   </div>
 
+                  {/* DESCRIPTION */}
                   <p>{item.description}</p>
 
-                  <ul>
-                    {item.details.map((detail) => (
-                      <li key={detail}>{detail}</li>
-                    ))}
+                  {/* DETAILS */}
+                  <ul className="journey-details">
+                    {item.details.map((detail, detailIndex) => {
+                      const key = `${item.title}-${detailIndex}`;
+
+                      // SECTION HEADING
+                      if (detail.type === "section") {
+                        return (
+                          <li
+                            className="journey-detail-section"
+                            key={key}
+                          >
+                            {detail.title}
+                          </li>
+                        );
+                      }
+
+                      // ACADEMIC INFORMATION
+                      if (detail.type === "meta") {
+                        return (
+                          <li
+                            className="journey-detail-meta"
+                            key={key}
+                          >
+                            <span>{detail.label}</span>
+                            <strong>{detail.value}</strong>
+                          </li>
+                        );
+                      }
+
+                      // ACADEMIC PROJECTS
+                      if (detail.type === "project") {
+                        return (
+                          <li
+                            className="journey-detail-project"
+                            key={key}
+                          >
+                            <div className="journey-detail-heading">
+                              <span className="journey-detail-tag">
+                                {detail.label}
+                              </span>
+
+                              <strong>{detail.title}</strong>
+                            </div>
+
+                            <p>{detail.description}</p>
+
+                            <span className="journey-detail-tech">
+                              {detail.technologies}
+                            </span>
+                          </li>
+                        );
+                      }
+
+                      // COMMUNITY ENGAGEMENT
+                      if (detail.type === "experience") {
+                        return (
+                          <li
+                            className="journey-detail-project"
+                            key={key}
+                          >
+                            <span className="journey-detail-tech">
+                              {detail.label}
+                            </span>
+
+                            <strong>{detail.title}</strong>
+                          </li>
+                        );
+                      }
+
+                      // WORK ACHIEVEMENTS & DEVELOPMENT
+                      if (detail.type === "achievement") {
+                        return (
+                          <li
+                            className="journey-detail-project"
+                            key={key}
+                          >
+                            <span className="journey-detail-tech">
+                              {detail.label}
+                            </span>
+
+                            <strong>{detail.title}</strong>
+
+                            <p>{detail.description}</p>
+                          </li>
+                        );
+                      }
+
+                      return null;
+                    })}
                   </ul>
                 </div>
               </motion.article>

@@ -8930,6 +8930,236 @@
 
 
 
+/* UTY - Education Details */
+.journey-card ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Academic Information */
+.journey-detail-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 13px;
+}
+
+.journey-detail-meta span {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.journey-detail-meta strong {
+  color: var(--text-primary);
+  text-align: right;
+  font-weight: 500;
+}
+
+/* Section Heading */
+.journey-detail-section {
+  margin-top: 12px;
+  margin-bottom: 2px;
+  color: var(--accent-color);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+/* Project & Engagement */
+.journey-detail-project {
+  padding: 13px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.journey-detail-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.journey-detail-heading strong,
+.journey-detail-project > strong {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.journey-detail-tag {
+  color: var(--accent-color);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(0, 200, 255, 0.09);
+}
+
+.journey-detail-project p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.journey-detail-tech {
+  color: var(--accent-color);
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.2px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .journey-detail-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .journey-detail-meta strong {
+    text-align: left;
+  }
+
+  .journey-detail-project {
+    padding: 12px;
+  }
+}
+
+
+/* JOURNEY DETAILS */
+.journey-details {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.journey-details > li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.journey-detail-section {
+  margin-top: 12px;
+  margin-bottom: 2px;
+  color: var(--accent-color);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.journey-detail-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 13px;
+}
+
+.journey-detail-meta span {
+  color: var(--text-secondary);
+}
+
+.journey-detail-meta strong {
+  color: var(--text-primary);
+  font-weight: 500;
+  text-align: right;
+}
+
+.journey-detail-project {
+  padding: 13px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: 0.25s ease;
+}
+
+.journey-detail-project:hover {
+  border-color: rgba(0, 200, 255, 0.25);
+  background: rgba(0, 200, 255, 0.045);
+  transform: translateY(-2px);
+}
+
+.journey-detail-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.journey-detail-heading strong,
+.journey-detail-project > strong {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.journey-detail-tag {
+  color: var(--accent-color);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(0, 200, 255, 0.09);
+}
+
+.journey-detail-project p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.journey-detail-tech {
+  color: var(--accent-color);
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.2px;
+}
+
+@media (max-width: 600px) {
+  .journey-detail-meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .journey-detail-meta strong {
+    text-align: left;
+  }
+
+  .journey-detail-project {
+    padding: 12px;
+  }
+}
+
+
+
+
+
 
 
 

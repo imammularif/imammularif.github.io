@@ -1,3 +1,4 @@
+
 import { useRef } from "react";
 import {
   motion,
@@ -7,7 +8,6 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { ArrowUpRight, Download } from "lucide-react";
-
 
 export default function Hero({ theme }) {
   const sectionRef = useRef(null);
@@ -53,10 +53,10 @@ export default function Hero({ theme }) {
     damping: 25,
   });
 
- const profileImage =
-  theme === "dark"
-    ? `${import.meta.env.BASE_URL}IMG/PROFILE/profile-dark.png`
-    : `${import.meta.env.BASE_URL}IMG/PROFILE/profile-light.jpeg`;
+  const profileImage =
+    theme === "dark"
+      ? `${import.meta.env.BASE_URL}IMG/PROFILE/profile-dark.png`
+      : `${import.meta.env.BASE_URL}IMG/PROFILE/profile-light.jpeg`;
 
   return (
     <section
@@ -119,6 +119,7 @@ export default function Hero({ theme }) {
 
           {/* SOCIAL LINKS */}
           <div className="hero-socials">
+            {/* GITHUB */}
             <a
               href="https://github.com/imammularif"
               target="_blank"
@@ -138,6 +139,7 @@ export default function Hero({ theme }) {
               </svg>
             </a>
 
+            {/* LINKEDIN */}
             <a
               href="https://linkedin.com/in/imammularif"
               target="_blank"
@@ -154,6 +156,26 @@ export default function Hero({ theme }) {
                 aria-hidden="true"
               >
                 <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
+              </svg>
+            </a>
+
+            {/* MEDIUM */}
+            <a
+              href="https://medium.com/@imammularif"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Medium"
+              title="Medium"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M4.37 7.2c.04-.4-.11-.8-.41-1.07L1 2.54V2h9.2l7.1 15.58L23.5 2h.5v20h-6.3l-.02-13.1-5.95 13.1h-.84L4.2 8.15v9.5c-.06.77.2 1.54.73 2.1l2.5 2.3v.55H.5v-.55L3 19.75c.52-.56.76-1.33.7-2.1V7.2h.67Z" />
               </svg>
             </a>
           </div>

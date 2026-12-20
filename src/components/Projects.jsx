@@ -1,11 +1,12 @@
 
-import { useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   motion,
+  AnimatePresence,
+  useReducedMotion,
   useScroll,
   useTransform,
   useSpring,
-  useReducedMotion,
 } from "framer-motion";
 
 import {
@@ -18,225 +19,10 @@ import {
   Network,
   Globe,
   Sparkles,
-  BadgeCheck,
 } from "lucide-react";
 
-// PROJECT DATA
-const projects = [
-  {
-    number: "01",
-    title: "Most Popular 1000 YouTube Videos",
-    subtitle: "YouTube Data Analytics & Visualization",
-    category: "Data Analytics",
-    image: "/IMG/PROJECT/project-01-youtube-analytics.png",
-    description:
-      "A data analytics project exploring 1,000 popular YouTube videos worldwide using MySQL and Google Looker Studio. It examines video performance, audience engagement, category distribution, and publication trends through SQL queries and interactive dashboard visualization.",
-    technologies: [
-      "SQL",
-      "MySQL",
-      "DBeaver",
-      "Google Looker Studio",
-      "Data Analytics",
-      "Content Analytics",
-    ],
-    status: "Completed",
-    github:
-      "https://github.com/imammularif/Most-popular-1000-youtube-videos",
-  },
-  {
-    number: "02",
-    title: "Data Preprocessing Pipeline",
-    subtitle: "Data Cleaning & Preparation",
-    category: "Data Processing & ETL",
-    image: "/IMG/PROJECT/project-02-data-preprocessing.png",
-    description:
-      "A Python-based ETL project focused on extracting, cleaning, transforming, and preparing raw datasets for analysis. It demonstrates modular data processing workflows using Pandas and NumPy, with support for structured storage through SQLite and CSV/Excel formats.",
-    technologies: [
-      "Python",
-      "Pandas",
-      "NumPy",
-      "Data Cleaning",
-      "Data Transformation",
-      "Feature Engineering",
-    ],
-    status: "Completed",
-    github:
-      "https://github.com/imammularif/Data-Preprocessing-Pipeline",
-  },
-  {
-    number: "03",
-    title: "PostgreSQL on Ubuntu",
-    subtitle: "Database & Linux Administration",
-    category: "Database Management",
-    image: "/IMG/PROJECT/project-03-postgresql-ubuntu.png",
-    description:
-      "Technical documentation covering PostgreSQL installation, configuration, database management, and basic administration in an Ubuntu environment, including user privileges, CRUD operations, and database backup and recovery.",
-    technologies: [
-      "PostgreSQL",
-      "Linux Ubuntu",
-      "Database Administration",
-      "Configuration",
-      "Access Control",
-    ],
-    status: "Documentation",
-    github:
-      "https://github.com/imammularif/DOCUMENTASI-UBUNTU-POSTGRESQL",
-  },
-  {
-    number: "04",
-    title: "Smart Attendance with Face Recognition",
-    subtitle: "Computer Vision & Attendance System",
-    category: "Academic Project",
-    image: "/IMG/PROJECT/project-04-face-recognition.png",
-    description:
-      "A Python-based smart attendance system using OpenCV and the LBPH face recognition algorithm. The application captures facial datasets, trains a recognition model, identifies registered users through a webcam, and generates attendance records in CSV and Excel formats.",
-    technologies: [
-      "Python",
-      "OpenCV",
-      "LBPH",
-      "Face Recognition",
-      "Computer Vision",
-    ],
-    status: "Academic Project",
-    github:
-      "https://github.com/imammularif/SMART-ABSENSI-WITH-FACE-RECOGNITION-LBPH-USING-PYTHON",
-  },
-  {
-    number: "05",
-    title: "TOPUPKU",
-    subtitle: "Digital Top-Up Platform",
-    category: "Full-Stack Development",
-    image: "/IMG/PROJECT/project-05-topupku.png",
-    description:
-      "A full-stack digital top-up platform built with Next.js and Supabase. The project includes authentication, PostgreSQL database management, file storage, email integration, and Midtrans sandbox payment integration. Real payment processing and product fulfillment are not yet available.",
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Supabase",
-      "PostgreSQL",
-      "Resend",
-      "Midtrans Sandbox",
-    ],
-    status: "Development Paused",
-    github: "https://github.com/imammularif/topupku",
-  },
-  {
-    number: "06",
-    title: "Basic SQL",
-    subtitle: "SQL Queries & Database Fundamentals",
-    category: "Database",
-    image: "/IMG/PROJECT/project-06-basic-sql.png",
-    description:
-      "A collection of SQL learning exercises and practical queries covering fundamental database operations, data retrieval, filtering, table relationships, and query-based data analysis.",
-    technologies: [
-      "SQL",
-      "PostgreSQL",
-      "MySQL",
-      "Database Fundamentals",
-      "JOIN",
-      "Query Practice",
-    ],
-    status: "Learning Project",
-    github: "https://github.com/imammularif/Basic-SQL",
-  },
-  {
-    number: "07",
-    title: "Lunar Exploration: Generative AI",
-    subtitle: "AI Image Generation & Manipulation",
-    category: "Generative AI",
-    image: "/IMG/PROJECT/project-07-lunar-exploration.png",
-    description:
-      "A Generative AI project demonstrating image generation and manipulation using Stable Diffusion and Segment Anything Model (SAM). It explores text-to-image generation, image-to-image refinement, automated object masking, inpainting, and outpainting to create and modify lunar exploration scenes.",
-    technologies: [
-      "Python",
-      "PyTorch",
-      "Stable Diffusion",
-      "Hugging Face Diffusers",
-      "Segment Anything Model (SAM)",
-      "Matplotlib",
-      "PIL",
-    ],
-    status: "Completed",
-    github:
-      "https://github.com/imammularif/Lunar-Exploration-Generative-AI",
-  },
-  {
-    number: "08",
-    title: "CNN Image Classification System",
-    subtitle: "Deep Learning & Image Recognition",
-    category: "Machine Learning",
-    image: "/IMG/PROJECT/project-08-cnn-classification.png",
-    description:
-      "An academic image classification project that explores Convolutional Neural Networks (CNN) for recognizing and classifying natural image categories using deep learning techniques.",
-    technologies: [
-      "Python",
-      "CNN",
-      "TensorFlow",
-      "Keras",
-      "Deep Learning",
-      "Computer Vision",
-    ],
-    status: "Academic Project",
-    github:
-      "https://github.com/imammularif/natural-image-classification",
-  },
-  {
-    number: "09",
-    title: "Student Assessment Website",
-    subtitle: "Web-Based Student Assessment & Management System",
-    category: "Web Development",
-    image: "/IMG/PROJECT/project-09-student-assessment.png",
-    description:
-      "A PHP and MySQL-based web application developed as part of a university internship project. The system provides role-based access management for administrators, teachers, and students. Administrators can create and manage user accounts and access permissions, while teachers can manage student assessment records, including adding, editing, deleting, and viewing grades. The application also supports generating and downloading assessment reports in PDF format.",
-    technologies: [
-      "PHP",
-      "MySQL",
-      "HTML",
-      "CSS",
-      "Role-Based Access Control",
-      "CRUD Operations",
-      "PDF Reporting",
-    ],
-    status: "Internship Project",
-    github:
-      "https://github.com/imammularif/WEBSITE-PENILAIAN-SISWA-SMK-N-1-GODEAN",
-  },
-  {
-    number: "10",
-    title: "To-Do List Web Application",
-    subtitle: "Task & Activity Management",
-    category: "Web Development",
-    image: "/IMG/PROJECT/project-10-todo-list.png",
-    description:
-      "A lightweight web-based task management application designed to organize daily activities. This project demonstrates fundamental frontend development and interactive task management functionality.",
-    technologies: [
-      "HTML5",
-      "Tailwind CSS",
-      "JavaScript",
-      "Frontend Development",
-      "Git",
-    ],
-    status: "Completed",
-    github: "https://github.com/imammularif/task-management-app",
-  },
-];
-
-// CATEGORY ICON MAPPING
-const categoryIcons = {
-  "Data Analytics": ChartNoAxesCombined,
-  "Data Processing & ETL": Workflow,
-  "Database Management": Database,
-  "Academic Project": GraduationCap,
-  "Full-Stack Development": CodeXml,
-  "Database": Database,
-  "Machine Learning": Network,
-  "Web Development": Globe,
-  "Generative AI": Sparkles,
-};
-
-// GITHUB ICON
+// GitHub icon menggunakan SVG sendiri agar tidak bergantung
+// pada export Github dari lucide-react.
 function GithubIcon() {
   return (
     <svg
@@ -252,10 +38,241 @@ function GithubIcon() {
   );
 }
 
-// PROJECTS COMPONENT
+const projects = [
+  {
+    number: "01",
+    title: "Most Popular 1000 YouTube Videos",
+    subtitle: "YouTube Data Analytics & Visualization",
+    category: "Data Analytics",
+    group: "Data Analytics & Processing",
+    year: "2025",
+    description:
+      "An analytical project exploring 1,000 of the most popular YouTube videos worldwide. Data was processed using MySQL and transformed into interactive visualizations with Google Looker Studio to identify content trends and performance patterns.",
+    technologies: [
+      "SQL",
+      "MySQL",
+      "DBeaver",
+      "Google Looker Studio",
+      "Data Analytics",
+      "Content Analytics",
+    ],
+    status: "Completed",
+    repo: "https://github.com/imammularif/Most-popular-1000-youtube-videos",
+  },
+  {
+    number: "02",
+    title: "Data Preprocessing Pipeline",
+    subtitle: "Data Cleaning & Preparation",
+    category: "Data Processing & ETL",
+    group: "Data Analytics & Processing",
+    year: "2026",
+    description:
+      "A Python-based ETL pipeline for extracting, cleaning, transforming, and preparing datasets. The project uses Pandas, NumPy, SQLite, CSV, and Excel to organize raw data into structured and analysis-ready datasets.",
+    technologies: [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Data Cleaning",
+      "Data Transformation",
+      "Feature Engineering",
+    ],
+    status: "Completed",
+    repo: "https://github.com/imammularif/Data-Preprocessing-Pipeline",
+  },
+  {
+    number: "03",
+    title: "PostgreSQL on Ubuntu",
+    subtitle: "Database & Linux Administration",
+    category: "Database Management",
+    group: "Database & SQL",
+    year: "2025",
+    description:
+      "Technical documentation covering PostgreSQL installation, configuration, management, and administration on Ubuntu Linux. Includes database users, privileges, CRUD operations, backup, and recovery.",
+    technologies: [
+      "PostgreSQL",
+      "Linux Ubuntu",
+      "Database Administration",
+      "Configuration",
+      "Access Control",
+    ],
+    status: "Documentation",
+    repo: "https://github.com/imammularif/DOCUMENTASI-UBUNTU-POSTGRESQL",
+  },
+  {
+    number: "04",
+    title: "Smart Attendance with Face Recognition",
+    subtitle: "Computer Vision & Attendance System",
+    category: "Academic Project",
+    group: "AI & Machine Learning",
+    year: "2023",
+    description:
+      "A face recognition-based attendance system developed using Python and OpenCV with the LBPH algorithm. The system captures faces through a webcam and records attendance into CSV and Excel files.",
+    technologies: [
+      "Python",
+      "OpenCV",
+      "LBPH",
+      "Face Recognition",
+      "Computer Vision",
+    ],
+    status: "Academic Project",
+    repo: "https://github.com/imammularif/SMART-ABSENSI-WITH-FACE-RECOGNITION-LBPH-USING-PYTHON",
+  },
+  {
+    number: "05",
+    title: "TOPUPKU",
+    subtitle: "Digital Top-Up Platform",
+    category: "Full-Stack Development",
+    group: "Full-Stack Development",
+    year: "2026",
+    description:
+      "A full-stack digital top-up platform built with Next.js and Supabase. The application includes authentication, PostgreSQL database integration, storage, email services, and Midtrans sandbox payment integration. Real payment processing and product fulfillment are not yet available.",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Resend",
+      "Midtrans Sandbox",
+    ],
+    status: "Development Paused",
+    repo: "https://github.com/imammularif/topupku",
+  },
+  {
+    number: "06",
+    title: "Basic SQL",
+    subtitle: "SQL Queries & Database Fundamentals",
+    category: "Database",
+    group: "Database & SQL",
+    year: "2025",
+    description:
+      "A collection of SQL learning exercises covering database fundamentals, query writing, data retrieval, filtering, and table relationships using common SQL operations.",
+    technologies: [
+      "SQL",
+      "PostgreSQL",
+      "MySQL",
+      "Database Fundamentals",
+      "JOIN",
+      "Query Practice",
+    ],
+    status: "Learning Project",
+    repo: "https://github.com/imammularif/Basic-SQL",
+  },
+  {
+    number: "07",
+    title: "Lunar Exploration: Generative AI",
+    subtitle: "AI Image Generation & Manipulation",
+    category: "Generative AI",
+    group: "AI & Machine Learning",
+    year: "2026",
+    description:
+      "An exploration of generative AI techniques using Stable Diffusion and Segment Anything Model. The project covers text-to-image generation, image refinement, masking, inpainting, and outpainting.",
+    technologies: [
+      "Python",
+      "PyTorch",
+      "Stable Diffusion",
+      "Hugging Face Diffusers",
+      "Segment Anything Model (SAM)",
+      "Matplotlib",
+      "PIL",
+    ],
+    status: "Completed",
+    repo: "https://github.com/imammularif/Lunar-Exploration-Generative-AI",
+  },
+  {
+    number: "08",
+    title: "CNN Image Classification System",
+    subtitle: "Deep Learning & Image Recognition",
+    category: "Machine Learning",
+    group: "AI & Machine Learning",
+    year: "2026",
+    description:
+      "An image classification system using Convolutional Neural Networks (CNN) to recognize and classify natural image categories through deep learning techniques.",
+    technologies: [
+      "Python",
+      "CNN",
+      "TensorFlow",
+      "Keras",
+      "Deep Learning",
+      "Computer Vision",
+    ],
+    status: "Academic Project",
+    repo: "https://github.com/imammularif/natural-image-classification",
+  },
+  {
+    number: "09",
+    title: "Student Assessment Website",
+    subtitle: "Web-Based Student Assessment & Management System",
+    category: "Web Development",
+    group: "Web Development",
+    year: "2022",
+    description:
+      "A web-based student assessment and management system developed during an internship. The application includes role-based access for administrators, teachers, and students, student assessment records, and PDF report generation.",
+    technologies: [
+      "PHP",
+      "MySQL",
+      "HTML",
+      "CSS",
+      "Role-Based Access Control",
+      "CRUD Operations",
+      "PDF Reporting",
+    ],
+    status: "Internship Project",
+    repo: "https://github.com/imammularif/WEBSITE-PENILAIAN-SISWA-SMK-N-1-GODEAN",
+  },
+  {
+    number: "10",
+    title: "To-Do List Web Application",
+    subtitle: "Task & Activity Management",
+    category: "Web Development",
+    group: "Web Development",
+    year: "2025",
+    description:
+      "A lightweight web-based task management application designed to organize daily activities and manage tasks through a simple and responsive interface.",
+    technologies: [
+      "HTML5",
+      "Tailwind CSS",
+      "JavaScript",
+      "Frontend Development",
+      "Git",
+    ],
+    status: "Completed",
+    repo: "https://github.com/imammularif/task-management-app",
+  },
+];
+
+const categoryIcons = {
+  "Data Analytics": ChartNoAxesCombined,
+  "Data Processing & ETL": Workflow,
+  "Database Management": Database,
+  "Academic Project": GraduationCap,
+  "Full-Stack Development": CodeXml,
+  Database: Database,
+  "Machine Learning": Network,
+  "Web Development": Globe,
+  "Generative AI": Sparkles,
+};
+
+const categories = [
+  "All Projects",
+  "Data Analytics & Processing",
+  "Database & SQL",
+  "AI & Machine Learning",
+  "Web Development",
+  "Full-Stack Development",
+];
+
 export default function Projects() {
   const sectionRef = useRef(null);
+
+  const [activeCategory, setActiveCategory] = useState("All Projects");
+
   const shouldReduceMotion = useReducedMotion();
+
+  // ==========================================
+  // ORIGINAL PARALLAX IMPLEMENTATION
+  // ==========================================
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -276,7 +293,7 @@ export default function Projects() {
     shouldReduceMotion ? [0, 0] : [40, -35]
   );
 
-  // PARALLAX PROJECT GRID
+  // PARALLAX PROJECT LIST
   const gridRaw = useTransform(
     scrollYProgress,
     [0, 1],
@@ -299,13 +316,27 @@ export default function Projects() {
     damping: 22,
   });
 
+  // ==========================================
+  // CATEGORY FILTER
+  // ==========================================
+
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === "All Projects") {
+      return projects;
+    }
+
+    return projects.filter(
+      (project) => project.group === activeCategory
+    );
+  }, [activeCategory]);
+
   return (
     <section
       className="projects-section"
       id="projects"
       ref={sectionRef}
     >
-      {/* PARALLAX BACKGROUND */}
+      {/* ORIGINAL PARALLAX BACKGROUND */}
       <motion.div
         className="projects-parallax-layer"
         style={{ y: backgroundY }}
@@ -313,155 +344,218 @@ export default function Projects() {
       />
 
       <div className="projects-container">
-        {/* SECTION HEADING */}
+
+        {/* HEADING */}
         <motion.div
           className="projects-heading"
           style={{ y: headingY }}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{
-            once: true,
-            amount: 0.2,
-          }}
+          initial={
+            shouldReduceMotion
+              ? false
+              : { opacity: 0, y: 30 }
+          }
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
           transition={{
-            opacity: {
-              duration: 0.65,
-              ease: "easeOut",
-            },
+            duration: 0.7,
+            ease: "easeOut",
           }}
         >
-          <span className="section-eyebrow">
-            SELECTED WORK
+          <span className="projects-eyebrow">
+            MY WORK
           </span>
 
-          <h2>
-            Featured <span>Projects.</span>
+          <h2 className="projects-title">
+            Featured <span>Projects</span>
           </h2>
 
-          <p>
-            A collection of practical and academic projects
-            demonstrating my capabilities in data analytics,
-            data processing, SQL and database management,
-            software development, machine learning, and
-            Generative AI.
+          <p className="projects-description">
+            A collection of projects exploring data analytics,
+            database management, software development,
+            and emerging technologies.
           </p>
         </motion.div>
 
-        {/* PROJECT GRID */}
+        {/* CATEGORY FILTERS */}
         <motion.div
-          className="projects-grid"
-          style={{ y: gridY }}
+          className="projects-filters"
+          initial={
+            shouldReduceMotion
+              ? false
+              : { opacity: 0, y: 20 }
+          }
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{
+            duration: 0.5,
+            ease: "easeOut",
+          }}
+          role="group"
+          aria-label="Filter projects by category"
         >
-          {projects.map((project, index) => {
-            const CategoryIcon =
-              categoryIcons[project.category];
+          {categories.map((category) => {
+            const isActive = activeCategory === category;
+
+            const count =
+              category === "All Projects"
+                ? projects.length
+                : projects.filter(
+                    (project) => project.group === category
+                  ).length;
 
             return (
-              <motion.article
-                className="project-card"
-                key={project.number}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{
-                  once: true,
-                  amount: 0.15,
-                }}
-                transition={{
-                  opacity: {
-                    duration: 0.55,
-                    delay: (index % 2) * 0.08,
-                    ease: "easeOut",
-                  },
-                }}
+              <button
+                key={category}
+                type="button"
+                className={`project-filter ${
+                  isActive ? "active" : ""
+                }`}
+                onClick={() => setActiveCategory(category)}
+                aria-pressed={isActive}
               >
-                <div className="project-image">
-                  <img
-                    src={project.image}
-                    alt={`${project.title} preview`}
-                    loading="lazy"
-                  />
-                </div>
-
-                <div className="project-card-top">
-                  <div className="project-identity">
-                    <span className="project-number">
-                      {project.number}
-                    </span>
-
-                    <span className="project-category">
-                      {CategoryIcon && (
-                        <CategoryIcon
-                          className="project-category-icon"
-                          size={14}
-                          strokeWidth={1.8}
-                          aria-hidden="true"
-                        />
-                      )}
-
-                      {project.category}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="project-card-content">
-                  <div className="project-title-wrapper">
-                    <h3>{project.title}</h3>
-
-                    <BadgeCheck
-                      className="project-verified-icon"
-                      size={18}
-                      strokeWidth={2.2}
-                      aria-label="Project"
-                    />
-                  </div>
-
-                  <span className="project-subtitle">
-                    {project.subtitle}
-                  </span>
-
-                  <p>{project.description}</p>
-
-                  <div className="project-technologies">
-                    {project.technologies.map((tech) => (
-                      <span key={tech}>{tech}</span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="project-card-bottom">
-                  <span className="project-status">
-                    <span className="status-indicator" />
-                    {project.status}
-                  </span>
-
-                  <div className="project-links">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${project.title} on GitHub`}
-                      title="View GitHub Repository"
-                    >
-                      <GithubIcon />
-                    </a>
-
-                    {project.demo && (
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View ${project.title} live demo`}
-                        title="View Live Demo"
-                      >
-                        <ArrowUpRight size={19} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </motion.article>
+                <span>{category}</span>
+                <span className="project-filter-count">
+                  {count}
+                </span>
+              </button>
             );
           })}
         </motion.div>
+
+        {/* PROJECT LIST WITH ORIGINAL PARALLAX */}
+        <motion.div
+          className="projects-list"
+          style={{ y: gridY }}
+        >
+          <AnimatePresence mode="wait">
+            <motion.div
+              className="projects-list-inner"
+              key={activeCategory}
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { opacity: 0, y: 12 }
+              }
+              animate={{ opacity: 1, y: 0 }}
+              exit={
+                shouldReduceMotion
+                  ? undefined
+                  : { opacity: 0, y: -8 }
+              }
+              transition={{
+                duration: 0.28,
+                ease: "easeOut",
+              }}
+            >
+              {filteredProjects.map((project, index) => {
+                const CategoryIcon =
+                  categoryIcons[project.category] || CodeXml;
+
+                return (
+                  <motion.article
+                    className="project-card"
+                    key={project.number}
+                    initial={
+                      shouldReduceMotion
+                        ? false
+                        : { opacity: 0, y: 18 }
+                    }
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.4,
+                      delay: shouldReduceMotion
+                        ? 0
+                        : index * 0.055,
+                      ease: "easeOut",
+                    }}
+                  >
+                    {/* PROJECT TOP META */}
+                    <div className="project-card-top">
+                      <div className="project-card-category">
+                        <span className="project-category-icon">
+                          <CategoryIcon size={16} />
+                        </span>
+
+                        <span>{project.category}</span>
+                      </div>
+
+                      <span className="project-year">
+                        {project.year}
+                      </span>
+                    </div>
+
+                    {/* PROJECT CONTENT */}
+                    <div className="project-card-content">
+                      <div className="project-card-heading">
+                        <h3 className="project-card-title">
+                          {project.title}
+                        </h3>
+
+                        <p className="project-card-subtitle">
+                          {project.subtitle}
+                        </p>
+                      </div>
+
+                      <p className="project-card-description">
+                        {project.description}
+                      </p>
+
+                      {/* TECHNOLOGIES */}
+                      <div className="project-tech-list">
+                        {project.technologies.map((tech) => (
+                          <span
+                            className="project-tech-tag"
+                            key={tech}
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* PROJECT FOOTER */}
+                    <div className="project-card-footer">
+                      <div className="project-status">
+                        <span className="project-status-dot" />
+                        <span>{project.status}</span>
+                      </div>
+
+                      <a
+                        className="project-repo-link"
+                        href={project.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${project.title} repository on GitHub`}
+                      >
+                        <GithubIcon />
+                        <span>View Repository</span>
+                        <ArrowUpRight size={16} />
+                      </a>
+                    </div>
+                  </motion.article>
+                );
+              })}
+            </motion.div>
+          </AnimatePresence>
+        </motion.div>
+
+        {/* PROJECT COUNT */}
+        <motion.div
+          className="projects-bottom"
+          initial={
+            shouldReduceMotion
+              ? false
+              : { opacity: 0 }
+          }
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <span>
+            Showing {filteredProjects.length} of {projects.length} projects
+          </span>
+        </motion.div>
+
       </div>
     </section>
   );

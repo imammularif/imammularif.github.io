@@ -42,12 +42,14 @@
   height: 750px;
   transform: translateX(-50%);
   border-radius: 50%;
+
   background: radial-gradient(
     ellipse,
     rgba(37, 99, 235, 0.16),
     rgba(34, 211, 238, 0.06) 45%,
     transparent 72%
   );
+
   filter: blur(50px);
   -webkit-filter: blur(50px);
   pointer-events: none;
@@ -141,6 +143,7 @@
   font-family: "Space Grotesk", sans-serif;
   font-size: clamp(42px, 6vw, 64px);
   line-height: 1.1;
+  overflow-wrap: break-word;
 }
 
 .projects-title span {
@@ -149,6 +152,7 @@
 
 .projects-description {
   max-width: 650px;
+  margin: 0;
   color: var(--text-secondary);
   font-size: 15px;
   line-height: 1.8;
@@ -159,11 +163,12 @@
 ======================================== */
 
 .projects-filters {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
   margin-bottom: 36px;
-  position: relative;
 }
 
 /* FILTER BUTTON */
@@ -175,7 +180,9 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
+
   min-height: 42px;
+  max-width: 100%;
   padding: 10px 16px;
   overflow: hidden;
 
@@ -188,6 +195,7 @@
   font: inherit;
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
 
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -238,6 +246,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
@@ -300,15 +310,11 @@
   pointer-events: none;
 }
 
-/* DARK ACTIVE FILTER */
-
 .app.theme-dark .project-filter.active {
   box-shadow:
     0 6px 22px rgba(37, 99, 235, 0.24),
     0 0 20px rgba(34, 211, 238, 0.14);
 }
-
-/* LIGHT ACTIVE FILTER */
 
 .app.theme-light .project-filter.active {
   color: #ffffff;
@@ -322,12 +328,15 @@
 
 .projects-list {
   width: 100%;
+  min-width: 0;
 }
 
 .projects-list-inner {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  width: 100%;
+  min-width: 0;
 }
 
 /* ========================================
@@ -337,8 +346,10 @@
 .project-card {
   position: relative;
   isolation: isolate;
+
   display: flex;
   flex-direction: column;
+
   width: 100%;
   min-width: 0;
   padding: 25px 28px;
@@ -370,7 +381,6 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-
   border-radius: inherit;
 
   background: radial-gradient(
@@ -445,7 +455,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+
   width: 100%;
+  min-width: 0;
   margin-bottom: 22px;
 }
 
@@ -453,6 +465,7 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
+
   min-width: 0;
 
   color: var(--accent-secondary);
@@ -463,6 +476,7 @@
 .project-category-icon {
   display: inline-flex;
   flex-shrink: 0;
+
   transition:
     transform 0.3s ease,
     filter 0.3s ease;
@@ -493,17 +507,26 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 14px;
+  gap: 18px;
+
+  width: 100%;
+  min-width: 0;
   margin-bottom: 5px;
 }
 
 .project-card-title {
+  flex: 1 1 auto;
+  min-width: 0;
+
   margin: 0;
+
   color: var(--text-primary);
   font-family: "Space Grotesk", sans-serif;
   font-size: clamp(19px, 2vw, 24px);
   font-weight: 700;
   line-height: 1.35;
+
+  overflow-wrap: anywhere;
 
   transition: color 0.3s ease;
 }
@@ -523,20 +546,30 @@
 }
 
 .project-card-subtitle {
+  flex: 0 1 34%;
+  min-width: 0;
+
   display: block;
-  margin-top: 5px;
+  margin: 3px 0 0;
+
   color: var(--accent-secondary);
   font-size: 13px;
   font-weight: 600;
   line-height: 1.6;
+
+  text-align: right;
+  overflow-wrap: anywhere;
 }
 
 .project-card-description {
   max-width: 100%;
   margin: 17px 0 20px;
+
   color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.8;
+
+  overflow-wrap: break-word;
 }
 
 /* ========================================
@@ -544,15 +577,21 @@
 ======================================== */
 
 .project-tech-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+
   width: 100%;
+  min-width: 0;
 }
 
 .project-tech-tag {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 36px;
   padding: 7px 10px;
 
   border: 1px solid var(--border-color);
@@ -564,6 +603,9 @@
   font-size: 11px;
   font-weight: 500;
   line-height: 1.4;
+  text-align: center;
+
+  overflow-wrap: anywhere;
 
   transition:
     color 0.25s ease,
@@ -584,6 +626,29 @@
     0 0 10px rgba(34, 211, 238, 0.07);
 }
 
+/* TABLET */
+
+@media (max-width: 900px) {
+  .project-tech-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .project-tech-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .project-tech-tag {
+    min-height: 34px;
+    padding: 7px 8px;
+    font-size: 10px;
+  }
+}
+
 /* ========================================
    CARD FOOTER
 ======================================== */
@@ -593,7 +658,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+
   width: 100%;
+  min-width: 0;
   margin-top: 23px;
   padding-top: 17px;
 
@@ -605,16 +672,21 @@
   align-items: center;
   gap: 9px;
 
+  min-width: 0;
+
   color: var(--text-secondary);
   font-size: 11px;
   font-weight: 600;
+  line-height: 1.5;
 }
 
 .project-status-dot {
   flex-shrink: 0;
+
   width: 7px;
   height: 7px;
   border-radius: 50%;
+
   background: #22c55e;
 
   box-shadow:
@@ -628,15 +700,20 @@
 
 .project-repo-link {
   position: relative;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
 
+  flex-shrink: 0;
+  min-height: 36px;
+
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 
   transition:
     color 0.25s ease,
@@ -660,8 +737,10 @@
 
 .projects-bottom {
   margin-top: 25px;
+
   color: var(--text-muted);
   font-size: 12px;
+  line-height: 1.6;
   text-align: right;
 }
 
@@ -676,6 +755,28 @@
 }
 
 /* ========================================
+   LARGE DESKTOP
+======================================== */
+
+@media (min-width: 1400px) {
+  .projects-container {
+    width: min(1200px, 100%);
+  }
+
+  .projects-heading {
+    margin-bottom: 60px;
+  }
+
+  .projects-list-inner {
+    gap: 22px;
+  }
+
+  .project-card {
+    padding: 29px 32px;
+  }
+}
+
+/* ========================================
    TABLET
 ======================================== */
 
@@ -684,8 +785,26 @@
     padding: 100px 22px;
   }
 
+  .projects-heading {
+    margin-bottom: 45px;
+  }
+
+  .projects-filters {
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
   .project-card {
     padding: 23px;
+  }
+
+  .project-card-heading {
+    gap: 14px;
+  }
+
+  .project-card-subtitle {
+    flex-basis: 36%;
+    font-size: 12px;
   }
 }
 
@@ -698,14 +817,85 @@
     padding: 85px 18px;
   }
 
+  .projects-container {
+    width: 100%;
+  }
+
+  /* HEADING */
+
+  .projects-heading {
+    margin-bottom: 35px;
+  }
+
+  .projects-eyebrow {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+  }
+
+  .projects-title {
+    margin: 15px 0;
+    font-size: clamp(34px, 9vw, 44px);
+    line-height: 1.15;
+  }
+
+  .projects-description {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  /* FILTERS */
+
   .projects-filters {
-    gap: 9px;
+    gap: 8px;
+    margin-bottom: 25px;
   }
 
   .project-filter {
-    padding: 9px 12px;
+    min-height: 38px;
+    gap: 7px;
+    padding: 8px 11px;
+    font-size: 10px;
+  }
+
+  .project-filter-count {
+    min-width: 17px;
+    height: 17px;
+    font-size: 9px;
+  }
+
+  /* PROJECT LIST */
+
+  .projects-list-inner {
+    gap: 14px;
+  }
+
+  /* CARD */
+
+  .project-card {
+    padding: 19px 17px;
+    border-radius: 16px;
+  }
+
+  .project-card-top {
+    gap: 10px;
+    margin-bottom: 17px;
+  }
+
+  .project-card-category {
+    gap: 7px;
+    font-size: 10px;
+  }
+
+  .project-category-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .project-year {
     font-size: 11px;
   }
+
+  /* CARD HEADING */
 
   .project-card-content {
     display: flex;
@@ -716,18 +906,131 @@
   .project-card-heading {
     width: 100%;
     flex-direction: column;
-    gap: 5px;
+    align-items: flex-start;
+    gap: 4px;
+    margin-bottom: 0;
+  }
+
+  .project-card-title {
+    width: 100%;
+    font-size: 19px;
+    line-height: 1.4;
   }
 
   .project-card-subtitle {
-    display: block;
+    flex: none;
     width: 100%;
-    margin: 5px 0 0;
+    margin: 3px 0 0;
+
+    font-size: 12px;
+    line-height: 1.6;
     text-align: left;
   }
 
+  /* DESCRIPTION */
+
+  .project-card-description {
+    margin: 14px 0 17px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  /* TECHNOLOGY */
+
+  .project-tech-list {
+    gap: 7px;
+  }
+
+  .project-tech-tag {
+    padding: 6px 9px;
+    border-radius: 7px;
+    font-size: 10px;
+  }
+
+  /* FOOTER */
+
   .project-card-footer {
+    align-items: flex-start;
     flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 19px;
+    padding-top: 14px;
+  }
+
+  .project-status {
+    font-size: 10px;
+  }
+
+  .project-repo-link {
+    gap: 7px;
+    min-height: 32px;
+    font-size: 11px;
+  }
+
+  .project-repo-link svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* PROJECT COUNT */
+
+  .projects-bottom {
+    margin-top: 20px;
+    font-size: 11px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+  .projects-section {
+    padding: 75px 14px;
+  }
+
+  .projects-title {
+    font-size: 33px;
+  }
+
+  .projects-description {
+    font-size: 12px;
+  }
+
+  .project-card {
+    padding: 17px 14px;
+  }
+
+  .project-card-title {
+    font-size: 17px;
+  }
+
+  .project-card-subtitle {
+    font-size: 11px;
+  }
+
+  .project-card-description {
+    font-size: 11.5px;
+  }
+
+  .project-filter {
+    padding: 8px 9px;
+    font-size: 9px;
+  }
+
+  .project-filter-count {
+    min-width: 16px;
+    height: 16px;
+    font-size: 8px;
+  }
+
+  .project-card-footer {
+    gap: 9px;
+  }
+
+  .project-repo-link {
+    gap: 5px;
+    font-size: 10px;
   }
 }
 

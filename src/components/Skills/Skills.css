@@ -21,21 +21,11 @@
 
 .app.theme-dark .skills-section {
   --skills-background:
-    radial-gradient(
-      circle at 85% 35%,
-      rgba(8, 145, 178, 0.12),
-      transparent 32%
-    ),
-    linear-gradient(
-      135deg,
-      #081326 0%,
-      #0a1b30 50%,
-      #091426 100%
-    );
+    radial-gradient(circle at 85% 35%, rgba(8, 145, 178, 0.12), transparent 32%),
+    linear-gradient(135deg, #081326 0%, #0a1b30 50%, #091426 100%);
 
   --skills-orb: rgba(8, 145, 178, 0.2);
   --skills-orb-secondary: rgba(37, 99, 235, 0.15);
-
   --skills-card-glow: rgba(37, 99, 235, 0.14);
   --skills-card-border-hover: rgba(59, 130, 246, 0.65);
 }
@@ -44,21 +34,11 @@
 
 .app.theme-light .skills-section {
   --skills-background:
-    radial-gradient(
-      circle at 85% 35%,
-      rgba(8, 145, 178, 0.09),
-      transparent 32%
-    ),
-    linear-gradient(
-      135deg,
-      #f0f8ff 0%,
-      #eaf4ff 50%,
-      #f5f9ff 100%
-    );
+    radial-gradient(circle at 85% 35%, rgba(8, 145, 178, 0.09), transparent 32%),
+    linear-gradient(135deg, #f0f8ff 0%, #eaf4ff 50%, #f5f9ff 100%);
 
   --skills-orb: rgba(8, 145, 178, 0.12);
   --skills-orb-secondary: rgba(59, 130, 246, 0.1);
-
   --skills-card-glow: rgba(59, 130, 246, 0.09);
   --skills-card-border-hover: rgba(37, 99, 235, 0.45);
 }
@@ -100,10 +80,8 @@
   z-index: 0;
   top: 35%;
   left: 50%;
-
   width: min(900px, 100%);
   height: 650px;
-
   transform: translateX(-50%);
   border-radius: 50%;
 
@@ -139,16 +117,8 @@
   will-change: transform;
 
   background:
-    radial-gradient(
-      circle at 18% 25%,
-      rgba(37, 99, 235, 0.055),
-      transparent 30%
-    ),
-    radial-gradient(
-      circle at 82% 70%,
-      rgba(34, 211, 238, 0.045),
-      transparent 32%
-    );
+    radial-gradient(circle at 18% 25%, rgba(37, 99, 235, 0.055), transparent 30%),
+    radial-gradient(circle at 82% 70%, rgba(34, 211, 238, 0.045), transparent 32%);
 }
 
 /* ========================================
@@ -173,7 +143,6 @@
 
 .skills-heading h2 {
   margin: 18px 0;
-
   font-family: "Space Grotesk", sans-serif;
   font-size: clamp(36px, 5vw, 58px);
   line-height: 1.15;
@@ -207,14 +176,12 @@
 .skill-card {
   position: relative;
   isolation: isolate;
-
   min-width: 0;
   padding: 28px;
   overflow: hidden;
 
   border: 1px solid var(--border-color);
   border-radius: 20px;
-
   background: var(--bg-card);
 
   backdrop-filter: blur(16px);
@@ -237,7 +204,6 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-
   border-radius: inherit;
 
   background: radial-gradient(
@@ -261,7 +227,6 @@
   top: 0;
   left: 10%;
   right: 10%;
-
   height: 1px;
 
   background: linear-gradient(
@@ -281,7 +246,6 @@
 
 .skill-card:hover {
   transform: translateY(-6px);
-
   border-color: var(--skills-card-border-hover);
 
   box-shadow:
@@ -316,7 +280,6 @@
 .skill-icon {
   position: relative;
   isolation: isolate;
-
   width: 44px;
   height: 44px;
 
@@ -326,7 +289,6 @@
 
   border: 1px solid rgba(96, 165, 250, 0.14);
   border-radius: 13px;
-
   background: rgba(96, 165, 250, 0.12);
   color: var(--accent);
 
@@ -362,9 +324,7 @@
 .skill-number {
   display: inline-block;
   margin-bottom: 5px;
-
   color: var(--accent-secondary);
-
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -376,28 +336,35 @@
 
 .skill-description {
   margin-bottom: 22px;
-
   color: var(--text-secondary);
-
   font-size: 13px;
   line-height: 1.8;
 }
 
 /* ========================================
-   SKILL TAGS
+   SKILL TAGS — ORDERED GRID
 ======================================== */
 
 .skill-tags {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 9px;
+  width: 100%;
+  min-width: 0;
 }
 
 .skill-tags span {
   position: relative;
   isolation: isolate;
 
-  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 8px 10px;
 
   border: 1px solid var(--border-color);
   border-radius: 9px;
@@ -405,8 +372,11 @@
   color: var(--text-secondary);
   background: rgba(148, 163, 184, 0.035);
 
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 500;
   line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
 
   transition:
     color 0.25s ease,
@@ -420,8 +390,7 @@
   border-color: var(--accent);
   background: rgba(96, 165, 250, 0.08);
 
-  box-shadow:
-    0 0 12px rgba(59, 130, 246, 0.09);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.09);
 }
 
 /* ========================================
@@ -436,12 +405,10 @@
   max-width: 100%;
   margin: 65px auto 75px;
   padding: 32px;
-
   overflow: hidden;
 
   border: 1px solid var(--border-color);
   border-radius: 20px;
-
   background: var(--bg-card);
 
   backdrop-filter: blur(16px);
@@ -464,7 +431,6 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-
   border-radius: inherit;
 
   background: radial-gradient(
@@ -487,7 +453,6 @@
   top: 0;
   left: 10%;
   right: 10%;
-
   height: 1px;
 
   background: linear-gradient(
@@ -578,22 +543,17 @@
 
 .skill-proficiency-track {
   position: relative;
-
   width: 100%;
   height: 8px;
-
   overflow: hidden;
   border-radius: 50px;
-
   background: var(--border-color);
 }
 
 .skill-proficiency-fill {
   position: relative;
-
   height: 100%;
   overflow: hidden;
-
   border-radius: inherit;
 
   background: linear-gradient(
@@ -614,7 +574,6 @@
   content: "";
   position: absolute;
   inset: 0;
-
   width: 45%;
 
   background: linear-gradient(
@@ -662,7 +621,6 @@
 
   border-radius: 50%;
   transform: translateY(-50%);
-
   background: #ffffff;
 
   box-shadow:
@@ -710,7 +668,6 @@
 
 .tools-heading h3 {
   margin: 16px 0;
-
   font-family: "Space Grotesk", sans-serif;
   font-size: clamp(28px, 4vw, 40px);
   line-height: 1.2;
@@ -726,19 +683,26 @@
   line-height: 1.8;
 }
 
-/* TOOLS LIST */
+/* TOOLS LIST — ORDERED GRID */
 
 .tools-list {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
+  width: 100%;
 }
 
 .tools-list span {
   position: relative;
   isolation: isolate;
 
-  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
   overflow: hidden;
 
   border: 1px solid var(--border-color);
@@ -750,7 +714,11 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
 
   transition:
     transform 0.25s ease,
@@ -773,12 +741,30 @@
 }
 
 /* ========================================
+   RESPONSIVE — LARGE DESKTOP
+======================================== */
+
+@media (min-width: 1400px) {
+  .skills-container {
+    width: min(1200px, 100%);
+  }
+
+  .skills-grid {
+    gap: 22px;
+  }
+}
+
+/* ========================================
    RESPONSIVE — TABLET
 ======================================== */
 
 @media (max-width: 1024px) {
   .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tools-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -818,6 +804,17 @@
 
   .skill-card {
     padding: 23px;
+  }
+
+  .skill-tags {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .skill-tags span {
+    min-height: 36px;
+    padding: 7px 8px;
+    font-size: 10px;
   }
 
   .skills-section::before {
@@ -867,12 +864,54 @@
   }
 
   .tools-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
   }
 
   .tools-list span {
-    padding: 10px 13px;
-    font-size: 12px;
+    min-height: 42px;
+    padding: 9px 8px;
+    font-size: 11px;
+  }
+}
+
+/* ========================================
+   RESPONSIVE — SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+  .skills-section {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .skill-card {
+    padding: 19px;
+  }
+
+  .skill-card-heading {
+    gap: 11px;
+  }
+
+  .skill-card-heading h3 {
+    font-size: 15px;
+  }
+
+  .skill-tags {
+    gap: 7px;
+  }
+
+  .skill-tags span {
+    padding: 7px 6px;
+    font-size: 9px;
+  }
+
+  .tools-list {
+    gap: 7px;
+  }
+
+  .tools-list span {
+    font-size: 10px;
   }
 }
 

@@ -1,3 +1,4 @@
+
 import "./Journey.css";
 
 import { useRef, useState } from "react";
@@ -225,6 +226,10 @@ const journeyGroups = [
   },
 ];
 
+/* ========================================
+   JOURNEY DETAILS
+======================================== */
+
 function JourneyDetails({ details }) {
   return (
     <ul className="journey-details">
@@ -256,14 +261,19 @@ function JourneyDetails({ details }) {
                 <strong>{detail.title}</strong>
               </div>
               <p>{detail.description}</p>
-              <span className="journey-detail-tech">{detail.technologies}</span>
+              <span className="journey-detail-tech">
+                {detail.technologies}
+              </span>
             </li>
           );
         }
 
         if (detail.type === "experience") {
           return (
-            <li className="journey-detail-project journey-detail-project-wide" key={key}>
+            <li
+              className="journey-detail-project journey-detail-project-wide"
+              key={key}
+            >
               <span className="journey-detail-tech">{detail.label}</span>
               <strong>{detail.title}</strong>
             </li>
@@ -273,7 +283,9 @@ function JourneyDetails({ details }) {
         if (detail.type === "achievement") {
           return (
             <li className="journey-detail-achievement" key={key}>
-              <span className="journey-achievement-label">{detail.label}</span>
+              <span className="journey-achievement-label">
+                {detail.label}
+              </span>
               <div>
                 <strong>{detail.title}</strong>
                 <p>{detail.description}</p>
@@ -288,13 +300,18 @@ function JourneyDetails({ details }) {
   );
 }
 
+/* ========================================
+   JOURNEY SECTION
+======================================== */
+
 export default function Journey() {
   const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
   const [activeGroup, setActiveGroup] = useState("work");
 
   const selectedGroup =
-    journeyGroups.find((group) => group.id === activeGroup) ?? journeyGroups[1];
+    journeyGroups.find((group) => group.id === activeGroup) ??
+    journeyGroups[1];
 
   const filteredJourney = journey.filter((item) =>
     selectedGroup.types.includes(item.type)
@@ -305,21 +322,24 @@ export default function Journey() {
     offset: ["start end", "end start"],
   });
 
-  // BACKGROUND PARALLAX — PRESERVED
+  /* BACKGROUND PARALLAX — PRESERVED */
+
   const backgroundRaw = useTransform(
     scrollYProgress,
     [0, 1],
     shouldReduceMotion ? [0, 0] : [100, -100]
   );
 
-  // HEADING PARALLAX — PRESERVED
+  /* HEADING PARALLAX — PRESERVED */
+
   const headingRaw = useTransform(
     scrollYProgress,
     [0, 1],
     shouldReduceMotion ? [0, 0] : [40, -35]
   );
 
-  // CONTENT PARALLAX — SAME MOVEMENT AS THE ORIGINAL TIMELINE
+  /* CONTENT PARALLAX — PRESERVED */
+
   const contentRaw = useTransform(
     scrollYProgress,
     [0, 1],
@@ -343,15 +363,21 @@ export default function Journey() {
   });
 
   return (
-    <section className="journey-section" id="journey" ref={sectionRef}>
+    <section
+      className="journey-section"
+      id="journey"
+      ref={sectionRef}
+    >
       {/* ORIGINAL AMBIENT PARALLAX BACKGROUND */}
+
       <motion.div
         className="journey-parallax-layer"
         style={{ y: backgroundY }}
         aria-hidden="true"
       />
 
-      {/* FILTER-AWARE BLUE GLOW — MOVES WITHOUT REPLACING THE ORIGINAL BACKGROUND */}
+      {/* DYNAMIC FILTER GLOW */}
+
       <motion.div
         className="journey-filter-glow"
         aria-hidden="true"
@@ -380,6 +406,7 @@ export default function Journey() {
 
       <div className="journey-container">
         {/* SECTION HEADING */}
+
         <motion.div
           className="journey-heading"
           style={{ y: headingY }}
@@ -389,45 +416,97 @@ export default function Journey() {
           transition={{ duration: 0.7, ease: "easeOut" }}
         >
           <span className="section-eyebrow">MY BACKGROUND</span>
+
           <h2>
             Career <span>Journey.</span>
           </h2>
+
           <p>
             My academic background and professional experiences that shaped my
             technical journey.
           </p>
         </motion.div>
 
-        {/* CATEGORY FILTER — MATCHES THE PROJECTS SECTION */}
+        {/* CATEGORY FILTER */}
+
         <motion.div
           className="journey-filters"
           style={{ y: contentY }}
           role="group"
           aria-label="Filter career journey by category"
         >
-          {journeyGroups.map((group) => (
-            <button
-              key={group.id}
-              type="button"
-              className={`journey-filter ${activeGroup === group.id ? "active" : ""}`}
-              onClick={() => setActiveGroup(group.id)}
-              aria-pressed={activeGroup === group.id}
-            >
-              {group.label}
-              <span>{group.count}</span>
-            </button>
-          ))}
+          {journeyGroups.map((group) => {
+            const isActive = activeGroup === group.id;
+
+            return (
+              <motion.button
+                key={group.id}
+                type="button"
+                className={`journey-filter ${isActive ? "active" : ""}`}
+                onClick={() => setActiveGroup(group.id)}
+                aria-pressed={isActive}
+                whileHover={
+                  shouldReduceMotion
+                    ? undefined
+                    : { y: -3, scale: 1.025 }
+                }
+                whileTap={
+                  shouldReduceMotion
+                    ? undefined
+                    : { scale: 0.97 }
+                }
+                transition={{
+                  type: "spring",
+                  stiffness: 400,
+                  damping: 24,
+                }}
+              >
+                {isActive && (
+                  <motion.span
+                    className="journey-filter-indicator"
+                    layoutId="journey-filter-indicator"
+                    transition={{
+                      type: "spring",
+                      stiffness: 380,
+                      damping: 32,
+                    }}
+                  />
+                )}
+
+                <span className="journey-filter-label">
+                  {group.label}
+                </span>
+
+                <span className="journey-filter-count">
+                  {group.count}
+                </span>
+              </motion.button>
+            );
+          })}
         </motion.div>
 
         {/* FILTERED JOURNEY CARDS */}
-        <motion.div className="journey-list" style={{ y: contentY }}>
+
+        <motion.div
+          className="journey-list"
+          style={{ y: contentY }}
+        >
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               className="journey-list-inner"
               key={activeGroup}
-              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -8 }}
+              initial={{
+                opacity: 0,
+                y: shouldReduceMotion ? 0 : 12,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              exit={{
+                opacity: 0,
+                y: shouldReduceMotion ? 0 : -8,
+              }}
               transition={{
                 duration: shouldReduceMotion ? 0 : 0.28,
                 ease: "easeOut",
@@ -442,7 +521,10 @@ export default function Journey() {
                     opacity: 0,
                     y: shouldReduceMotion ? 0 : 14,
                   }}
-                  animate={{ opacity: 1, y: 0 }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                  }}
                   transition={{
                     duration: shouldReduceMotion ? 0 : 0.35,
                     delay: shouldReduceMotion ? 0 : index * 0.08,
@@ -451,15 +533,22 @@ export default function Journey() {
                 >
                   <div className="journey-card-main">
                     <div className="journey-card-top">
-                      <span className="journey-card-type">{selectedGroup.label}</span>
-                      <span className="journey-period">{item.period}</span>
+                      <span className="journey-card-type">
+                        {selectedGroup.label}
+                      </span>
+
+                      <span className="journey-period">
+                        {item.period}
+                      </span>
                     </div>
 
                     <div className="journey-card-heading">
                       <div className="journey-card-title">
                         <div className="journey-title-row">
                           <h3>{item.title}</h3>
-                          {(item.type === "work" || item.type === "education") && (
+
+                          {(item.type === "work" ||
+                            item.type === "education") && (
                             <BadgeCheck
                               size={18}
                               className="journey-verified-icon"
@@ -474,14 +563,20 @@ export default function Journey() {
 
                         {item.location && (
                           <span className="journey-location">
-                            <MapPin size={13} aria-hidden="true" />
+                            <MapPin
+                              size={13}
+                              aria-hidden="true"
+                            />
                             {item.location}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <p className="journey-description">{item.description}</p>
+                    <p className="journey-description">
+                      {item.description}
+                    </p>
+
                     <JourneyDetails details={item.details} />
                   </div>
                 </motion.article>

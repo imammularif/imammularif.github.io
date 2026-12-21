@@ -1,6 +1,10 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
+/* ========================================
+   ROOT
+======================================== */
+
 :root {
   font-family: 'DM Sans', sans-serif;
   color: #f1f5f9;
@@ -17,7 +21,15 @@
   --accent-cyan: #22d3ee;
   --glass: rgba(255, 255, 255, 0.045);
   --glass-border: rgba(255, 255, 255, 0.09);
+
+  --theme-transition: 0.45s ease;
+  --glow-blue: rgba(59, 130, 246, 0.28);
+  --glow-cyan: rgba(34, 211, 238, 0.20);
 }
+
+/* ========================================
+   RESET
+======================================== */
 
 * {
   margin: 0;
@@ -64,35 +76,79 @@ button {
   --bg-primary: #050816;
   --bg-secondary: #0b1020;
   --bg-card: rgba(17, 25, 48, 0.72);
+
   --text-primary: #f5f7ff;
   --text-secondary: #a5b0c8;
   --text-muted: #75819b;
+
   --border-color: rgba(148, 163, 184, 0.16);
+
   --accent: #60a5fa;
   --accent-secondary: #22d3ee;
 
+  --glass: rgba(255, 255, 255, 0.045);
+  --glass-border: rgba(255, 255, 255, 0.09);
+
+  --glow-blue: rgba(59, 130, 246, 0.28);
+  --glow-cyan: rgba(34, 211, 238, 0.20);
+
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   color: var(--text-primary);
   background: var(--bg-primary);
+
   transition:
-    background 0.35s ease,
-    color 0.35s ease;
+    background-color var(--theme-transition),
+    color var(--theme-transition);
 }
 
+/* DARK THEME */
+
 .app.theme-dark {
+  --bg-primary: #050816;
+  --bg-secondary: #0b1020;
+  --bg-card: rgba(17, 25, 48, 0.72);
+
+  --text-primary: #f5f7ff;
+  --text-secondary: #a5b0c8;
+  --text-muted: #75819b;
+
+  --border-color: rgba(148, 163, 184, 0.16);
+
+  --accent: #60a5fa;
+  --accent-secondary: #22d3ee;
+
+  --glass: rgba(255, 255, 255, 0.045);
+  --glass-border: rgba(255, 255, 255, 0.09);
+
+  --glow-blue: rgba(59, 130, 246, 0.28);
+  --glow-cyan: rgba(34, 211, 238, 0.20);
+
   background: #050816;
 }
+
+/* LIGHT THEME */
 
 .app.theme-light {
   --bg-primary: #f7f9ff;
   --bg-secondary: #edf2fb;
   --bg-card: rgba(255, 255, 255, 0.82);
+
   --text-primary: #111827;
   --text-secondary: #475569;
   --text-muted: #64748b;
+
   --border-color: rgba(51, 65, 85, 0.14);
+
   --accent: #2563eb;
   --accent-secondary: #0891b2;
+
+  --glass: rgba(255, 255, 255, 0.58);
+  --glass-border: rgba(148, 163, 184, 0.20);
+
+  --glow-blue: rgba(59, 130, 246, 0.19);
+  --glow-cyan: rgba(8, 145, 178, 0.13);
 
   background:
     radial-gradient(
@@ -100,11 +156,64 @@ button {
       rgba(96, 165, 250, 0.12),
       transparent 35%
     ),
-    var(--bg-primary);
+    #f7f9ff;
 }
 
 /* ========================================
-   AMBIENT GLOW SYSTEM
+   GLOBAL THEME TRANSITIONS
+======================================== */
+
+.app,
+.app *,
+.app *::before,
+.app *::after {
+  transition-timing-function: ease;
+}
+
+/* Smooth transitions for theme-dependent properties */
+
+.app :where(
+  h1, h2, h3, h4, p, span, a, button,
+  section, article, div, svg
+) {
+  transition:
+    color 0.4s ease,
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* ========================================
+   GLOBAL INTERACTIVE HOVER GLOW
+======================================== */
+
+.app :where(button, a, [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Blue-cyan glow on hover */
+
+.app.theme-dark :where(button, a, [role="button"]):hover {
+  --interactive-glow: rgba(59, 130, 246, 0.22);
+}
+
+.app.theme-light :where(button, a, [role="button"]):hover {
+  --interactive-glow: rgba(37, 99, 235, 0.15);
+}
+
+/* Keyboard accessibility */
+
+.app :where(button, a, [role="button"]):focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 4px;
+
+  box-shadow:
+    0 0 0 4px var(--glow-blue),
+    0 0 16px var(--glow-cyan);
+}
+
+/* ========================================
+   AMBIENT GLOW ANIMATION
 ======================================== */
 
 @keyframes ambientFloat {
@@ -117,6 +226,10 @@ button {
   }
 }
 
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -125,5 +238,52 @@ button {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+/* ========================================
+   THEME VIEW TRANSITION
+======================================== */
+
+::view-transition-group(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease-in-out;
+}
+
+::view-transition-old(root) {
+  animation: themeFadeOut 0.35s ease-in-out both;
+}
+
+::view-transition-new(root) {
+  animation: themeFadeIn 0.45s ease-in-out both;
+}
+
+@keyframes themeFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes themeFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms;
   }
 }

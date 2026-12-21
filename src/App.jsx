@@ -24,9 +24,19 @@ function App() {
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((current) =>
-      current === "dark" ? "light" : "dark"
-    );
+    const updateTheme = () => {
+      setTheme((current) =>
+        current === "dark" ? "light" : "dark"
+      );
+    };
+
+    // Fallback untuk browser yang belum mendukung API
+    if (!document.startViewTransition) {
+      updateTheme();
+      return;
+    }
+
+    document.startViewTransition(updateTheme);
   };
 
   return (

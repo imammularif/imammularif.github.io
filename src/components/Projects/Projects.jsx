@@ -377,6 +377,7 @@ export default function Projects() {
           </p>
         </motion.div>
 
+
         {/* CATEGORY FILTERS */}
         <motion.div
           className="projects-filters"
@@ -405,7 +406,7 @@ export default function Projects() {
                   ).length;
 
             return (
-              <button
+              <motion.button
                 key={category}
                 type="button"
                 className={`project-filter ${
@@ -413,15 +414,47 @@ export default function Projects() {
                 }`}
                 onClick={() => setActiveCategory(category)}
                 aria-pressed={isActive}
+                whileHover={
+                  shouldReduceMotion
+                    ? undefined
+                    : { y: -3, scale: 1.025 }
+                }
+                whileTap={
+                  shouldReduceMotion
+                    ? undefined
+                    : { scale: 0.97 }
+                }
+                transition={{
+                  type: "spring",
+                  stiffness: 400,
+                  damping: 25,
+                }}
               >
-                <span>{category}</span>
+                {isActive && (
+                  <motion.span
+                    className="project-filter-indicator"
+                    layoutId="project-filter-indicator"
+                    transition={{
+                      type: "spring",
+                      stiffness: 380,
+                      damping: 32,
+                    }}
+                    aria-hidden="true"
+                  />
+                )}
+
+                <span className="project-filter-label">
+                  {category}
+                </span>
+
                 <span className="project-filter-count">
                   {count}
                 </span>
-              </button>
+              </motion.button>
             );
           })}
         </motion.div>
+
 
         {/* PROJECT LIST WITH ORIGINAL PARALLAX */}
         <motion.div

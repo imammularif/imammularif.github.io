@@ -14,7 +14,7 @@
 }
 
 /* ========================================
-   DARK & LIGHT BACKGROUND
+   DARK & LIGHT THEME
 ======================================== */
 
 .app.theme-dark .certificates-section {
@@ -31,8 +31,10 @@
       #0b172c 100%
     );
 
-  --certificates-glow: rgba(37, 99, 235, 0.16);
-  --certificates-glow-secondary: rgba(34, 211, 238, 0.09);
+  --certificates-glow: rgba(37, 99, 235, 0.17);
+  --certificates-glow-secondary: rgba(34, 211, 238, 0.10);
+  --certificates-card-glow: rgba(37, 99, 235, 0.10);
+  --certificates-hover-glow: rgba(34, 211, 238, 0.12);
 }
 
 .app.theme-light .certificates-section {
@@ -49,8 +51,10 @@
       #eaf2ff 100%
     );
 
-  --certificates-glow: rgba(59, 130, 246, 0.13);
-  --certificates-glow-secondary: rgba(8, 145, 178, 0.08);
+  --certificates-glow: rgba(59, 130, 246, 0.14);
+  --certificates-glow-secondary: rgba(8, 145, 178, 0.09);
+  --certificates-card-glow: rgba(59, 130, 246, 0.07);
+  --certificates-hover-glow: rgba(59, 130, 246, 0.10);
 }
 
 /* ========================================
@@ -65,21 +69,22 @@
   border-radius: 50%;
   pointer-events: none;
   filter: blur(100px);
+  will-change: transform;
 }
 
 .certificates-section::before {
-  width: 380px;
-  height: 380px;
-  top: 8%;
-  right: -180px;
+  width: 420px;
+  height: 420px;
+  top: 5%;
+  right: -190px;
   background: var(--certificates-glow);
 }
 
 .certificates-section::after {
-  width: 320px;
-  height: 320px;
-  bottom: 5%;
-  left: -160px;
+  width: 360px;
+  height: 360px;
+  bottom: 4%;
+  left: -180px;
   background: var(--certificates-glow-secondary);
 }
 
@@ -95,12 +100,12 @@
   background:
     radial-gradient(
       circle at 20% 35%,
-      rgba(59, 130, 246, 0.07),
+      rgba(59, 130, 246, 0.08),
       transparent 35%
     ),
     radial-gradient(
       circle at 80% 70%,
-      rgba(34, 211, 238, 0.05),
+      rgba(34, 211, 238, 0.06),
       transparent 32%
     );
   will-change: transform;
@@ -156,6 +161,9 @@
 ======================================== */
 
 .certificate-group {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-width: 0;
   margin-bottom: 20px;
   padding: 24px;
@@ -164,11 +172,50 @@
   background: var(--bg-card);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.045);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.045);
   transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* CARD INNER GLOW */
+
+.certificate-group::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      var(--certificates-card-glow),
+      transparent 55%
+    );
+  opacity: 0.65;
+  transition: opacity 0.35s ease;
+}
+
+/* CARD TOP HIGHLIGHT */
+
+.certificate-group::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  width: 84%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(96, 165, 250, 0.38),
+    transparent
+  );
+  opacity: 0.45;
 }
 
 .app.theme-dark .certificate-group {
@@ -184,7 +231,16 @@
 }
 
 .certificate-group:hover {
+  transform: translateY(-4px);
   border-color: rgba(96, 165, 250, 0.45);
+  box-shadow:
+    0 16px 38px rgba(37, 99, 235, 0.09),
+    0 0 28px var(--certificates-hover-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.certificate-group:hover::before {
+  opacity: 1;
 }
 
 /* ========================================
@@ -192,6 +248,8 @@
 ======================================== */
 
 .certificate-group-header {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -216,17 +274,22 @@
   border-radius: 13px;
   color: var(--accent-secondary);
   background: var(--bg-card);
-  box-shadow: 0 5px 18px rgba(37, 99, 235, 0.07);
+  box-shadow:
+    0 5px 18px rgba(37, 99, 235, 0.07);
   transition:
     transform 0.3s ease,
     border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
 
 .certificate-group:hover .certificate-icon {
   transform: translateY(-2px);
   border-color: var(--accent);
-  box-shadow: 0 7px 20px rgba(37, 99, 235, 0.12);
+  background: rgba(37, 99, 235, 0.07);
+  box-shadow:
+    0 7px 20px rgba(37, 99, 235, 0.13),
+    0 0 16px rgba(34, 211, 238, 0.08);
 }
 
 .certificate-group-header h3 {
@@ -241,17 +304,21 @@
 ======================================== */
 
 .certificate-items {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
 .certificate-item {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   min-width: 0;
+  overflow: hidden;
   padding: 14px 15px;
   border: 1px solid var(--border-color);
   border-radius: 13px;
@@ -268,11 +335,15 @@
   background: rgba(255, 255, 255, 0.45);
 }
 
+/* ITEM HOVER */
+
 .certificate-item:hover {
   transform: translateX(4px);
   border-color: rgba(96, 165, 250, 0.6);
   background: rgba(37, 99, 235, 0.055);
-  box-shadow: 0 7px 20px rgba(37, 99, 235, 0.07);
+  box-shadow:
+    0 7px 20px rgba(37, 99, 235, 0.07),
+    0 0 14px rgba(34, 211, 238, 0.045);
 }
 
 .certificate-item-info {
@@ -298,6 +369,8 @@
   font-size: 0.78rem;
   line-height: 1.5;
 }
+
+/* ARROW */
 
 .certificate-arrow {
   display: grid;
@@ -370,12 +443,19 @@
 
 @media (prefers-reduced-motion: reduce) {
   .certificate-group,
+  .certificate-group::before,
   .certificate-icon,
   .certificate-item,
   .certificate-item-info h4,
   .certificate-arrow,
   .certificates-parallax-layer {
     transition: none;
+    animation: none;
     will-change: auto;
+  }
+
+  .certificate-group:hover,
+  .certificate-item:hover {
+    transform: none;
   }
 }

@@ -8,8 +8,10 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-import { motion, useReducedMotion } from "framer-motion";
-
+import {
+  motion,
+  useReducedMotion,
+} from "framer-motion";
 
 /* =====================================================
    SOCIAL LINKS
@@ -36,7 +38,6 @@ const socialLinks = [
   },
 ];
 
-
 /* =====================================================
    FOOTER COMPONENT
 ===================================================== */
@@ -45,10 +46,14 @@ export default function Footer() {
   const shouldReduceMotion = useReducedMotion();
   const currentYear = new Date().getFullYear();
 
-  /* Reveal animation */
+  /* ========================================
+     REVEAL ANIMATION
+  ======================================== */
 
   const reveal = shouldReduceMotion
-    ? {}
+    ? {
+        initial: false,
+      }
     : {
         initial: { opacity: 0 },
         whileInView: { opacity: 1 },
@@ -62,11 +67,42 @@ export default function Footer() {
         },
       };
 
+  /* ========================================
+     SOCIAL LINK ANIMATION
+  ======================================== */
+
+  const socialAnimation = shouldReduceMotion
+    ? {
+        initial: false,
+        animate: { opacity: 1 },
+        transition: { duration: 0 },
+        whileHover: undefined,
+      }
+    : {
+        initial: { opacity: 0 },
+        whileInView: { opacity: 1 },
+        viewport: {
+          once: true,
+          amount: 0.5,
+        },
+        transition: {
+          duration: 0.8,
+          ease: "easeOut",
+        },
+        whileHover: {
+          y: -3,
+          scale: 1.04,
+        },
+      };
+
   return (
     <footer className="footer-section">
-      {/* Ambient background */}
+      {/* AMBIENT BACKGROUND */}
 
-      <div className="footer-ambient-glow" />
+      <div
+        className="footer-ambient-glow"
+        aria-hidden="true"
+      />
 
       <div className="footer-container">
 
@@ -76,7 +112,7 @@ export default function Footer() {
           className="footer-top"
           {...reveal}
         >
-          {/* Brand */}
+          {/* BRAND */}
 
           <a href="#home" className="footer-logo">
             <span className="logo-mark">
@@ -88,7 +124,7 @@ export default function Footer() {
             </span>
           </a>
 
-          {/* Description */}
+          {/* DESCRIPTION */}
 
           <p>
             Building reliable operations and practical
@@ -96,7 +132,7 @@ export default function Footer() {
             continuous improvement.
           </p>
 
-          {/* Social links */}
+          {/* SOCIAL LINKS */}
 
           <div
             className="footer-socials"
@@ -110,50 +146,17 @@ export default function Footer() {
                   key={social.name}
                   href={social.href}
                   className="footer-social-link"
-
                   target={
                     social.external ? "_blank" : undefined
                   }
-
                   rel={
                     social.external
                       ? "noopener noreferrer"
                       : undefined
                   }
-
                   aria-label={social.name}
                   title={social.name}
-
-                  initial={
-                    shouldReduceMotion
-                      ? false
-                      : { opacity: 0 }
-                  }
-
-                  whileInView={
-                    shouldReduceMotion
-                      ? {}
-                      : { opacity: 1 }
-                  }
-
-                  viewport={{
-                    once: true,
-                    amount: 0.5,
-                  }}
-
-                  transition={{
-                    duration: 0.8,
-                    ease: "easeOut",
-                  }}
-
-                  whileHover={
-                    shouldReduceMotion
-                      ? {}
-                      : {
-                          y: -3,
-                          scale: 1.04,
-                        }
-                  }
+                  {...socialAnimation}
                 >
                   <Icon
                     size={19}
@@ -173,30 +176,36 @@ export default function Footer() {
           </div>
         </motion.div>
 
-
         {/* FOOTER DIVIDER */}
 
         <motion.div
           className="footer-divider"
           {...reveal}
-          transition={{
-            duration: 0.9,
-            delay: 0.1,
-          }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : {
+                  duration: 0.9,
+                  delay: 0.1,
+                }
+          }
         >
           <span className="footer-divider-light" />
         </motion.div>
-
 
         {/* FOOTER BOTTOM */}
 
         <motion.div
           className="footer-bottom"
           {...reveal}
-          transition={{
-            duration: 0.9,
-            delay: 0.15,
-          }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : {
+                  duration: 0.9,
+                  delay: 0.15,
+                }
+          }
         >
           <span>
             © {currentYear} IMUL. All rights reserved.

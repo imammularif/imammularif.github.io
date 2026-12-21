@@ -60,6 +60,30 @@ export default function Hero({ theme }) {
       ? `${import.meta.env.BASE_URL}IMG/PROFILE/profile-dark.png`
       : `${import.meta.env.BASE_URL}IMG/PROFILE/profile-light.jpeg`;
 
+  const contentMotion = prefersReducedMotion
+    ? {
+        initial: false,
+        animate: { opacity: 1 },
+        transition: { duration: 0 },
+      }
+    : {
+        initial: { opacity: 0 },
+        animate: { opacity: 1 },
+        transition: { duration: 0.8 },
+      };
+
+  const visualMotion = prefersReducedMotion
+    ? {
+        initial: false,
+        animate: { opacity: 1, x: 0 },
+        transition: { duration: 0 },
+      }
+    : {
+        initial: { opacity: 0, x: 35 },
+        animate: { opacity: 1, x: 0 },
+        transition: { duration: 1, delay: 0.2 },
+      };
+
   return (
     <section
       className="hero-section"
@@ -67,14 +91,11 @@ export default function Hero({ theme }) {
       ref={sectionRef}
     >
       <div className="hero-container">
-
         {/* LEFT CONTENT */}
         <motion.div
           className="hero-content"
           style={{ y: smoothContentY }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
+          {...contentMotion}
         >
           <div className="hero-availability">
             <span className="availability-dot" />
@@ -94,7 +115,10 @@ export default function Hero({ theme }) {
           </h1>
 
           <p className="hero-description">
-            Hi, I'm <strong>Imammul Arif</strong> - an IT and Product Operations professional with experience in digital banking, payment operations, and technical support, specializing in SQL, data management, and operational problem-solving.
+            Hi, I'm <strong>Imammul Arif</strong> - an IT and Product
+            Operations professional with experience in digital banking,
+            payment operations, and technical support, specializing in SQL,
+            data management, and operational problem-solving.
           </p>
 
           <div className="hero-location">
@@ -103,7 +127,10 @@ export default function Hero({ theme }) {
           </div>
 
           <div className="hero-actions">
-            <a href="#projects" className="hero-primary-btn">
+            <a
+              href="#projects"
+              className="hero-primary-btn"
+            >
               Explore My Work
               <ArrowUpRight size={18} strokeWidth={2.2} />
             </a>
@@ -121,7 +148,6 @@ export default function Hero({ theme }) {
 
           {/* SOCIAL LINKS */}
           <div className="hero-socials">
-
             {/* GITHUB */}
             <a
               href="https://github.com/imammularif"
@@ -181,7 +207,6 @@ export default function Hero({ theme }) {
                 <path d="M4.37 7.2c.04-.4-.11-.8-.41-1.07L1 2.54V2h9.2l7.1 15.58L23.5 2h.5v20h-6.3l-.02-13.1-5.95 13.1h-.84L4.2 8.15v9.5c-.06.77.2 1.54.73 2.1l2.5 2.3v.55H.5v-.55L3 19.75c.52-.56.76-1.33.7-2.1V7.2h.67Z" />
               </svg>
             </a>
-
           </div>
         </motion.div>
 
@@ -192,12 +217,9 @@ export default function Hero({ theme }) {
             y: smoothVisualY,
             scale: smoothVisualScale,
           }}
-          initial={{ opacity: 0, x: 35 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
+          {...visualMotion}
         >
           <div className="hero-image-wrapper">
-
             {/* ORBIT RINGS */}
             <div className="hero-orbit hero-orbit-one" />
             <div className="hero-orbit hero-orbit-two" />
@@ -218,22 +240,24 @@ export default function Hero({ theme }) {
                 src={profileImage}
                 alt="Imammul Arif"
                 className="hero-profile-image"
-                onLoad={() => console.log("Profile image loaded:", profileImage)}
-                onError={() => console.error("Profile image failed:", profileImage)}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
               />
             </div>
 
             {/* GLOWING CORNER FRAME */}
-            <div className="hero-photo-frame" aria-hidden="true">
+            <div
+              className="hero-photo-frame"
+              aria-hidden="true"
+            >
               <span className="hero-frame-corner top-left" />
               <span className="hero-frame-corner top-right" />
               <span className="hero-frame-corner bottom-left" />
               <span className="hero-frame-corner bottom-right" />
             </div>
-
           </div>
         </motion.div>
-
       </div>
     </section>
   );

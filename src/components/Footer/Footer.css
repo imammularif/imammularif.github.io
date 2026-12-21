@@ -397,3 +397,22 @@
     transition: none;
   }
 }
+
+
+
+/* ========================================
+   REDUCED MOTION REFINEMENT
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-social-link:hover {
+    transform: none;
+  }
+
+  .footer-social-tooltip,
+  .footer-social-link:hover .footer-social-tooltip,
+  .footer-social-link:focus-visible .footer-social-tooltip {
+    transition: none;
+    transform: translate(-50%, 0);
+  }
+}

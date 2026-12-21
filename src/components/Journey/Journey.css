@@ -12,7 +12,7 @@
 }
 
 /* ========================================
-   BACKGROUND
+   ORIGINAL BACKGROUND
 ======================================== */
 
 .app.theme-dark .journey-section {
@@ -48,7 +48,7 @@
   left: -160px;
   width: 440px;
   height: 440px;
-  background: rgba(37, 99, 235, 0.15);
+  background: rgba(37, 99, 235, 0.17);
 }
 
 .journey-section::after {
@@ -56,19 +56,19 @@
   bottom: -180px;
   width: 400px;
   height: 400px;
-  background: rgba(8, 145, 178, 0.12);
+  background: rgba(8, 145, 178, 0.13);
 }
 
 .app.theme-light .journey-section::before {
-  background: rgba(59, 130, 246, 0.12);
+  background: rgba(59, 130, 246, 0.13);
 }
 
 .app.theme-light .journey-section::after {
-  background: rgba(8, 145, 178, 0.08);
+  background: rgba(8, 145, 178, 0.09);
 }
 
 /* ========================================
-   PARALLAX BACKGROUND
+   ORIGINAL PARALLAX BACKGROUND
 ======================================== */
 
 .journey-parallax-layer {
@@ -83,8 +83,8 @@
 
   background: radial-gradient(
     ellipse,
-    rgba(59, 130, 246, 0.12),
-    rgba(34, 211, 238, 0.045) 45%,
+    rgba(59, 130, 246, 0.14),
+    rgba(34, 211, 238, 0.05) 45%,
     transparent 72%
   );
 
@@ -96,8 +96,8 @@
 .app.theme-light .journey-parallax-layer {
   background: radial-gradient(
     ellipse,
-    rgba(37, 99, 235, 0.10),
-    rgba(8, 145, 178, 0.045) 45%,
+    rgba(37, 99, 235, 0.11),
+    rgba(8, 145, 178, 0.05) 45%,
     transparent 72%
   );
 }
@@ -121,8 +121,8 @@
 
   background: radial-gradient(
     ellipse,
-    rgba(37, 99, 235, 0.15),
-    rgba(34, 211, 238, 0.055) 45%,
+    rgba(37, 99, 235, 0.17),
+    rgba(34, 211, 238, 0.065) 45%,
     transparent 72%
   );
 
@@ -134,8 +134,8 @@
 .app.theme-light .journey-filter-glow {
   background: radial-gradient(
     ellipse,
-    rgba(59, 130, 246, 0.11),
-    rgba(8, 145, 178, 0.045) 45%,
+    rgba(59, 130, 246, 0.12),
+    rgba(8, 145, 178, 0.05) 45%,
     transparent 72%
   );
 }
@@ -190,9 +190,11 @@
 .journey-filters {
   position: relative;
   z-index: 2;
+
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+
   margin: -22px 0 30px;
 }
 
@@ -295,8 +297,8 @@
   border-color: var(--accent);
 
   box-shadow:
-    0 0 14px rgba(59, 130, 246, 0.12),
-    0 0 28px rgba(34, 211, 238, 0.045);
+    0 0 14px rgba(59, 130, 246, 0.14),
+    0 0 28px rgba(34, 211, 238, 0.055);
 }
 
 /* ACTIVE FILTER */
@@ -307,8 +309,8 @@
   background: transparent;
 
   box-shadow:
-    0 0 18px rgba(37, 99, 235, 0.20),
-    0 0 32px rgba(34, 211, 238, 0.07);
+    0 0 18px rgba(37, 99, 235, 0.22),
+    0 0 32px rgba(34, 211, 238, 0.08);
 }
 
 .journey-filter.active .journey-filter-count {
@@ -334,8 +336,8 @@
   );
 
   box-shadow:
-    0 4px 16px rgba(37, 99, 235, 0.28),
-    0 0 22px rgba(34, 211, 238, 0.18);
+    0 4px 16px rgba(37, 99, 235, 0.3),
+    0 0 22px rgba(34, 211, 238, 0.2);
 
   pointer-events: none;
 }
@@ -422,8 +424,8 @@
 
   background: radial-gradient(
     circle at 10% 0%,
-    rgba(37, 99, 235, 0.16),
-    rgba(34, 211, 238, 0.055) 35%,
+    rgba(37, 99, 235, 0.17),
+    rgba(34, 211, 238, 0.06) 35%,
     transparent 68%
   );
 
@@ -446,8 +448,8 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(59, 130, 246, 0.65),
-    rgba(34, 211, 238, 0.55),
+    rgba(59, 130, 246, 0.7),
+    rgba(34, 211, 238, 0.6),
     transparent
   );
 
@@ -472,8 +474,8 @@
   border-color: rgba(59, 130, 246, 0.65);
 
   box-shadow:
-    0 20px 48px rgba(37, 99, 235, 0.14),
-    0 0 22px rgba(59, 130, 246, 0.09),
+    0 20px 48px rgba(37, 99, 235, 0.15),
+    0 0 22px rgba(59, 130, 246, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.045);
 }
 
@@ -492,7 +494,7 @@
 
   box-shadow:
     0 20px 48px rgba(37, 99, 235, 0.12),
-    0 0 22px rgba(59, 130, 246, 0.065),
+    0 0 22px rgba(59, 130, 246, 0.07),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
@@ -649,7 +651,9 @@
   border-top: none;
 }
 
-/* METADATA */
+/* ========================================
+   METADATA
+======================================== */
 
 .journey-detail-meta {
   grid-column: 1 / -1;
@@ -681,6 +685,9 @@
 ======================================== */
 
 .journey-detail-achievement {
+  position: relative;
+  isolation: isolate;
+
   display: grid;
   grid-template-columns: minmax(100px, 0.38fr) minmax(0, 1fr);
   align-items: start;
@@ -689,19 +696,68 @@
   min-width: 0;
   padding: 12px 13px;
 
+  overflow: hidden;
+
   border: 1px solid var(--border-color);
   border-radius: 12px;
 
   background: rgba(255, 255, 255, 0.018);
 
   transition:
+    transform 0.3s ease,
     border-color 0.3s ease,
-    background 0.3s ease;
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* SUBTLE ACHIEVEMENT GLOW */
+
+.journey-detail-achievement::before,
+.journey-detail-project::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background: radial-gradient(
+    circle at 0% 0%,
+    rgba(59, 130, 246, 0.1),
+    transparent 70%
+  );
+
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.journey-detail-achievement:hover,
+.journey-detail-project:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(59, 130, 246, 0.4);
+
+  box-shadow:
+    0 8px 22px rgba(37, 99, 235, 0.07);
+}
+
+.journey-detail-achievement:hover::before,
+.journey-detail-project:hover::before {
+  opacity: 1;
 }
 
 .app.theme-light .journey-detail-achievement,
 .app.theme-light .journey-detail-project {
   background: rgba(255, 255, 255, 0.48);
+}
+
+.app.theme-light .journey-detail-achievement:hover,
+.app.theme-light .journey-detail-project:hover {
+  border-color: rgba(37, 99, 235, 0.35);
+
+  box-shadow:
+    0 8px 22px rgba(37, 99, 235, 0.06);
 }
 
 .journey-achievement-label {
@@ -734,8 +790,13 @@
 ======================================== */
 
 .journey-detail-project {
+  position: relative;
+  isolation: isolate;
+
   min-width: 0;
   padding: 13px 14px;
+
+  overflow: hidden;
 
   border: 1px solid var(--border-color);
   border-radius: 12px;
@@ -743,8 +804,10 @@
   background: rgba(255, 255, 255, 0.018);
 
   transition:
+    transform 0.3s ease,
     border-color 0.3s ease,
-    background 0.3s ease;
+    background 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .journey-detail-project-wide {
@@ -770,7 +833,7 @@
   color: var(--accent-secondary);
 
   border-radius: 6px;
-  background: rgba(59, 130, 246, 0.10);
+  background: rgba(59, 130, 246, 0.1);
 
   font-size: 0.69rem;
   font-weight: 700;
@@ -970,11 +1033,15 @@
   .journey-card::before,
   .journey-card::after,
   .journey-detail-achievement,
-  .journey-detail-project {
+  .journey-detail-achievement::before,
+  .journey-detail-project,
+  .journey-detail-project::before {
     transition: none !important;
   }
 
-  .journey-card:hover {
+  .journey-card:hover,
+  .journey-detail-achievement:hover,
+  .journey-detail-project:hover {
     transform: none;
   }
 

@@ -10,6 +10,7 @@ import {
   useInView,
   animate,
 } from "framer-motion";
+
 import {
   Database,
   ChartNoAxesCombined,
@@ -218,6 +219,7 @@ function SkillProficiencyRow({
   shouldReduceMotion,
 }) {
   const rowRef = useRef(null);
+
   const isInView = useInView(rowRef, {
     once: true,
     amount: 0.5,
@@ -301,6 +303,10 @@ function SkillProficiencyRow({
   );
 }
 
+/* ========================================
+   SKILLS SECTION
+======================================== */
+
 export default function Skills() {
   const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
@@ -309,6 +315,8 @@ export default function Skills() {
     target: sectionRef,
     offset: ["start end", "end start"],
   });
+
+  // PARALLAX VALUES
 
   const backgroundRaw = useTransform(
     scrollYProgress,
@@ -339,6 +347,8 @@ export default function Skills() {
     [0, 1],
     shouldReduceMotion ? [0, 0] : [65, -55]
   );
+
+  // SMOOTH SPRING MOVEMENT
 
   const backgroundY = useSpring(backgroundRaw, {
     stiffness: 45,
@@ -372,202 +382,8 @@ export default function Skills() {
       id="skills"
       ref={sectionRef}
     >
-      <style>{`
-        /* ========================================
-           OVERALL SKILL PROFICIENCY
-        ======================================== */
-
-        .skill-proficiency {
-          width: 100%;
-          max-width: 100%;
-          margin: 65px auto 75px;
-          padding: 32px;
-          border: 1px solid var(--border-color);
-          border-radius: 20px;
-          background: var(--bg-card);
-          position: relative;
-          overflow: hidden;
-          transition:
-            border-color 0.35s ease,
-            box-shadow 0.35s ease,
-            background 0.35s ease;
-        }
-
-        .skill-proficiency:hover {
-          border-color: rgba(96, 165, 250, 0.55);
-          box-shadow:
-            0 12px 35px rgba(37, 99, 235, 0.08),
-            0 0 18px rgba(59, 130, 246, 0.08);
-        }
-
-        .skill-proficiency-heading {
-          margin-bottom: 30px;
-        }
-
-        .skill-proficiency-heading h3 {
-          margin: 10px 0;
-        }
-
-        .skill-proficiency-heading p {
-          margin: 0;
-          color: var(--text-secondary);
-        }
-
-        .skill-proficiency-list {
-          display: flex;
-          flex-direction: column;
-          gap: 23px;
-        }
-
-        .skill-proficiency-item {
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-        }
-
-        .skill-proficiency-label {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 16px;
-        }
-
-        .skill-proficiency-label span:first-child {
-          color: var(--text-primary);
-          font-size: 0.92rem;
-          font-weight: 500;
-        }
-
-        .skill-proficiency-value {
-          color: var(--accent);
-          font-size: 0.9rem;
-          font-weight: 700;
-          font-variant-numeric: tabular-nums;
-        }
-
-        .skill-proficiency-track {
-          width: 100%;
-          height: 8px;
-          overflow: hidden;
-          position: relative;
-          border-radius: 50px;
-          background: var(--border-color);
-        }
-
-        .skill-proficiency-fill {
-          height: 100%;
-          position: relative;
-          overflow: hidden;
-          border-radius: inherit;
-          background: linear-gradient(
-            90deg,
-            #2563eb,
-            #60a5fa
-          );
-          box-shadow: 0 0 10px rgba(59, 130, 246, 0.25);
-        }
-
-        /* MOVING LIGHT */
-        .skill-proficiency-fill::after {
-          content: "";
-          position: absolute;
-          inset: 0;
-          width: 45%;
-          background: linear-gradient(
-            90deg,
-            transparent,
-            rgba(255, 255, 255, 0.8),
-            transparent
-          );
-          transform: skewX(-20deg);
-          animation: skillLightSweep 1.5s ease-in-out infinite;
-        }
-
-        @keyframes skillLightSweep {
-          0% {
-            left: -60%;
-            opacity: 0;
-          }
-
-          20% {
-            opacity: 1;
-          }
-
-          70% {
-            opacity: 1;
-          }
-
-          100% {
-            left: 130%;
-            opacity: 0;
-          }
-        }
-
-        /* GLOWING STAR AT BAR END */
-        .skill-proficiency-fill::before {
-          content: "";
-          position: absolute;
-          right: 0;
-          top: 50%;
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          transform: translateY(-50%);
-          background: #ffffff;
-          box-shadow:
-            0 0 5px #ffffff,
-            0 0 10px #60a5fa,
-            0 0 18px #3b82f6;
-          z-index: 2;
-          animation: skillStarTwinkle 1.8s ease-in-out infinite;
-        }
-
-        @keyframes skillStarTwinkle {
-          0%, 100% {
-            opacity: 0.65;
-            box-shadow:
-              0 0 4px #ffffff,
-              0 0 8px #60a5fa,
-              0 0 14px #3b82f6;
-          }
-
-          50% {
-            opacity: 1;
-            box-shadow:
-              0 0 7px #ffffff,
-              0 0 14px #60a5fa,
-              0 0 24px #3b82f6;
-          }
-        }
-
-        @media (max-width: 768px) {
-          .skill-proficiency {
-            padding: 24px 20px;
-            margin: 45px auto 55px;
-          }
-
-          .skill-proficiency-label span:first-child {
-            font-size: 0.82rem;
-          }
-
-          .skill-proficiency-list {
-            gap: 20px;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .skill-proficiency-fill::after,
-          .skill-proficiency-fill::before {
-            animation: none;
-          }
-
-          .skill-proficiency {
-            transition: none;
-          }
-        }
-      `}</style>
-
       {/* PARALLAX BACKGROUND */}
+
       <motion.div
         className="skills-parallax-layer"
         style={{ y: backgroundY }}
@@ -577,6 +393,7 @@ export default function Skills() {
       <div className="skills-container">
 
         {/* SECTION HEADING */}
+
         <motion.div
           className="skills-heading"
           style={{ y: headingY }}
@@ -602,6 +419,7 @@ export default function Skills() {
         </motion.div>
 
         {/* CORE COMPETENCIES */}
+
         <motion.div
           className="skills-grid"
           style={{ y: cardsY }}
@@ -621,20 +439,28 @@ export default function Skills() {
                 className="skill-card"
                 key={group.title}
                 variants={fadeUp}
-                whileHover={{
-                  y: -7,
-                  transition: {
-                    duration: 0.25,
-                  },
-                }}
+                whileHover={
+                  shouldReduceMotion
+                    ? undefined
+                    : {
+                        y: -7,
+                        transition: {
+                          duration: 0.25,
+                        },
+                      }
+                }
               >
                 <div className="skill-card-heading">
                   <motion.div
                     className="skill-icon"
-                    whileHover={{
-                      scale: 1.12,
-                      rotate: 8,
-                    }}
+                    whileHover={
+                      shouldReduceMotion
+                        ? undefined
+                        : {
+                            scale: 1.12,
+                            rotate: 8,
+                          }
+                    }
                     transition={{
                       duration: 0.25,
                     }}
@@ -659,7 +485,11 @@ export default function Skills() {
                   {group.skills.map((skill) => (
                     <motion.span
                       key={skill}
-                      whileHover={{ y: -3 }}
+                      whileHover={
+                        shouldReduceMotion
+                          ? undefined
+                          : { y: -3 }
+                      }
                       transition={{
                         duration: 0.2,
                       }}
@@ -674,6 +504,7 @@ export default function Skills() {
         </motion.div>
 
         {/* OVERALL SKILL PROFICIENCY */}
+
         <motion.div style={{ y: proficiencyY }}>
           <motion.div
             className="skill-proficiency"
@@ -723,6 +554,7 @@ export default function Skills() {
         </motion.div>
 
         {/* TOOLS & TECHNOLOGIES */}
+
         <motion.div
           className="tools-section"
           style={{ y: toolsY }}
@@ -764,10 +596,14 @@ export default function Skills() {
               <motion.span
                 key={tool}
                 variants={fadeUp}
-                whileHover={{
-                  y: -5,
-                  scale: 1.04,
-                }}
+                whileHover={
+                  shouldReduceMotion
+                    ? undefined
+                    : {
+                        y: -5,
+                        scale: 1.04,
+                      }
+                }
                 transition={{
                   duration: 0.2,
                 }}

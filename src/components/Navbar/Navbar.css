@@ -1626,3 +1626,165 @@
     animation: none;
   }
 }
+
+
+/* =====================================================
+   27. AMBIENT GLOW REFINEMENT
+===================================================== */
+
+/* Navbar ambient highlight */
+
+.nav-container {
+  position: relative;
+  isolation: isolate;
+}
+
+.nav-container::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: linear-gradient(
+    115deg,
+    rgba(37, 99, 235, 0.12),
+    transparent 35%,
+    transparent 70%,
+    rgba(6, 182, 212, 0.09)
+  );
+
+  opacity: 0.7;
+}
+
+.theme-light .nav-container::before {
+  opacity: 0.45;
+}
+
+/* Floating dock ambient glow */
+
+.floating-navigation-dock {
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.25),
+    0 0 25px rgba(59, 130, 246, 0.12),
+    0 0 45px rgba(6, 182, 212, 0.045);
+}
+
+.app.theme-light .floating-navigation-dock {
+  box-shadow:
+    0 12px 35px rgba(15, 23, 42, 0.12),
+    0 0 25px rgba(37, 99, 235, 0.08),
+    0 0 40px rgba(6, 182, 212, 0.035);
+}
+
+/* Ask Me active state */
+
+.floating-ask-button.chat-active {
+  border-color: rgba(96, 165, 250, 0.4);
+  background: rgba(37, 99, 235, 0.17);
+}
+
+.floating-ask-button.chat-active .floating-ask-icon {
+  border-color: rgba(96, 165, 250, 0.45);
+  background: linear-gradient(135deg, #2563eb, #0891b2);
+  color: #ffffff;
+
+  box-shadow:
+    0 0 12px rgba(37, 99, 235, 0.25),
+    0 0 20px rgba(6, 182, 212, 0.1);
+}
+
+.app.theme-light .floating-ask-button.chat-active {
+  background: rgba(37, 99, 235, 0.09);
+}
+
+/* Ask Me chat ambient refinement */
+
+.ask-chat-window {
+  isolation: isolate;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.42),
+    0 0 35px rgba(59, 130, 246, 0.12),
+    0 0 65px rgba(6, 182, 212, 0.045);
+}
+
+.ask-chat-window::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  pointer-events: none;
+  z-index: 2;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(96, 165, 250, 0.65),
+    rgba(6, 182, 212, 0.55),
+    transparent
+  );
+
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.2);
+}
+
+.ask-chat-light {
+  box-shadow:
+    0 24px 70px rgba(15, 23, 42, 0.18),
+    0 0 30px rgba(37, 99, 235, 0.08),
+    0 0 55px rgba(6, 182, 212, 0.035);
+}
+
+/* =====================================================
+   28. KEYBOARD ACCESSIBILITY
+===================================================== */
+
+.nav-logo:focus-visible,
+.nav-links a:focus-visible,
+.nav-cta:focus-visible,
+.nav-theme-toggle:focus-visible,
+.nav-toggle:focus-visible,
+.floating-action-button:focus-visible,
+.floating-ask-button:focus-visible,
+.ask-chat-close:focus-visible,
+.ask-topic-button:focus-visible,
+.ask-followup-actions button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 4px;
+}
+
+/* =====================================================
+   29. MOBILE SAFETY
+===================================================== */
+
+@media (max-width: 600px) {
+  .floating-navigation {
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .ask-chat-window {
+    bottom: calc(
+      88px + env(safe-area-inset-bottom, 0px)
+    );
+  }
+}
+
+/* =====================================================
+   30. REDUCED MOTION REFINEMENT
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-container *,
+  .floating-navigation *,
+  .ask-chat-window *,
+  .nav-links,
+  .nav-links a {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

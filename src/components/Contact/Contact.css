@@ -515,3 +515,35 @@
     transition: none;
   }
 }
+
+
+/* ========================================
+   CONTACT ACCESSIBILITY REFINEMENT
+======================================== */
+
+/* Keyboard Focus */
+.contact-link-card:focus-visible,
+.contact-primary-btn:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 5px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .contact-link-card:hover {
+    transform: none;
+  }
+
+  .contact-link-card:hover > svg {
+    transform: none;
+  }
+
+  .contact-primary-btn:hover {
+    transform: none;
+  }
+
+  .contact-primary-btn:hover svg {
+    transform: none;
+  }
+}
+

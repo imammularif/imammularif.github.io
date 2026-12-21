@@ -6,9 +6,6 @@ import {
   useTransform,
   useSpring,
   useReducedMotion,
-  useMotionValue,
-  useInView,
-  animate,
 } from "framer-motion";
 
 import {
@@ -212,7 +209,7 @@ const mobileFade = {
   visible: {
     opacity: 1,
     transition: {
-      duration: 0.55,
+      duration: 0.45,
       ease: "easeOut",
     },
   },
@@ -228,91 +225,18 @@ const mobileFadeContainer = {
 };
 
 /* ========================================
-   ANIMATED SKILL PROFICIENCY ROW
-   Smooth transform-based progress animation
+   STATIC SKILL PROFICIENCY ROW
+   No scroll animation / no transform
 ======================================== */
 
-function SkillProficiencyRow({
-  item,
-  index,
-  shouldReduceMotion,
-}) {
-  const rowRef = useRef(null);
-
-  const isInView = useInView(rowRef, {
-    once: true,
-    amount: 0.35,
-  });
-
-  // Numeric counter
-  const count = useMotionValue(
-    shouldReduceMotion ? item.score : 0
-  );
-
-  const displayedScore = useTransform(
-    count,
-    (value) => `${Math.round(value)}%`
-  );
-
-  // Progress value: 0 to 1
-  const fillProgress = useMotionValue(
-    shouldReduceMotion ? 1 : 0
-  );
-
-  useEffect(() => {
-    if (!isInView) return;
-
-    if (shouldReduceMotion) {
-      count.set(item.score);
-      fillProgress.set(1);
-      return;
-    }
-
-    const delay = index * 0.09;
-
-    // Animate percentage counter
-    const counterAnimation = animate(
-      count,
-      item.score,
-      {
-        duration: 1.25,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }
-    );
-
-    // Animate progress using transform value
-    const progressAnimation = animate(
-      fillProgress,
-      item.score / 100,
-      {
-        duration: 1.45,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }
-    );
-
-    return () => {
-      counterAnimation.stop();
-      progressAnimation.stop();
-    };
-  }, [
-    isInView,
-    shouldReduceMotion,
-    item.score,
-    index,
-    count,
-    fillProgress,
-  ]);
-
+function SkillProficiencyRow({ item }) {
   return (
-    <div className="skill-proficiency-item" ref={rowRef}>
+    <div className="skill-proficiency-item">
       <div className="skill-proficiency-label">
         <span>{item.title}</span>
-
-        <motion.span className="skill-proficiency-value">
-          {displayedScore}
-        </motion.span>
+        <span className="skill-proficiency-value">
+          {item.score}%
+        </span>
       </div>
 
       <div
@@ -323,12 +247,9 @@ function SkillProficiencyRow({
         aria-valuemin={0}
         aria-valuemax={100}
       >
-        <motion.div
+        <div
           className="skill-proficiency-fill"
-          style={{
-            scaleX: fillProgress,
-            transformOrigin: "left center",
-          }}
+          style={{ "--skill-progress": `${item.score}%` }}
         />
       </div>
     </div>
@@ -396,20 +317,17 @@ export default function Skills() {
     };
 
     setIsMobile(mediaQuery.matches);
-
     mediaQuery.addEventListener("change", handleViewportChange);
 
     return () => {
-      mediaQuery.removeEventListener(
-        "change",
-        handleViewportChange
-      );
+      mediaQuery.removeEventListener("change", handleViewportChange);
     };
   }, []);
 
   /* ========================================
      PARALLAX SCROLL
-  ======================================== */
+     Preserved for background and other sections
+======================================== */
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -434,12 +352,6 @@ export default function Skills() {
     shouldReduceMotion ? [0, 0] : [35, -35]
   );
 
-  const proficiencyRaw = useTransform(
-    scrollYProgress,
-    [0, 1],
-    shouldReduceMotion ? [0, 0] : [50, -50]
-  );
-
   const toolsRaw = useTransform(
     scrollYProgress,
     [0, 1],
@@ -448,7 +360,7 @@ export default function Skills() {
 
   /* ========================================
      DESKTOP SPRING MOVEMENT
-  ======================================== */
+======================================== */
 
   const backgroundY = useSpring(backgroundRaw, {
     stiffness: 45,
@@ -466,11 +378,6 @@ export default function Skills() {
     damping: 22,
   });
 
-  const proficiencyY = useSpring(proficiencyRaw, {
-    stiffness: 50,
-    damping: 22,
-  });
-
   const toolsY = useSpring(toolsRaw, {
     stiffness: 50,
     damping: 22,
@@ -478,7 +385,7 @@ export default function Skills() {
 
   /* ========================================
      RESPONSIVE ANIMATION SETTINGS
-  ======================================== */
+======================================== */
 
   const revealVariant = isMobile ? mobileFade : fadeUp;
 
@@ -503,9 +410,7 @@ export default function Skills() {
       id="skills"
       ref={sectionRef}
     >
-      {/* ========================================
-          PARALLAX BACKGROUND
-      ======================================== */}
+      {/* PARALLAX BACKGROUND */}
 
       <motion.div
         className="skills-parallax-layer"
@@ -514,9 +419,7 @@ export default function Skills() {
       />
 
       <div className="skills-container">
-        {/* ========================================
-            SECTION HEADING
-        ======================================== */}
+        {/* SECTION HEADING */}
 
         <motion.div
           className="skills-heading"
@@ -526,9 +429,7 @@ export default function Skills() {
           whileInView="visible"
           viewport={revealViewport}
         >
-          <span className="section-eyebrow">
-            MY EXPERTISE
-          </span>
+          <span className="section-eyebrow">MY EXPERTISE</span>
 
           <h2>
             Skills & <span>Competencies.</span>
@@ -542,9 +443,7 @@ export default function Skills() {
           </p>
         </motion.div>
 
-        {/* ========================================
-            CORE COMPETENCIES
-        ======================================== */}
+        {/* CORE COMPETENCIES */}
 
         <motion.div
           className="skills-grid"
@@ -623,66 +522,58 @@ export default function Skills() {
           })}
         </motion.div>
 
-        {/* ========================================
-            OVERALL SKILL PROFICIENCY
-        ======================================== */}
+        {/* OVERALL SKILL PROFICIENCY
+            Intentionally not parallax animated
+        */}
 
-        <motion.div style={parallaxStyle(proficiencyY)}>
-          <motion.div
-            className="skill-proficiency"
-            initial={
-              shouldReduceMotion
-                ? false
-                : isMobile
-                  ? { opacity: 0 }
-                  : { opacity: 0, y: 30 }
-            }
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.2,
-            }}
-            transition={{
-              duration: 0.7,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-          >
-            <div className="skill-proficiency-heading">
-              <span className="section-eyebrow">
-                SKILL OVERVIEW
-              </span>
+        <motion.div
+          className="skill-proficiency"
+          initial={
+            shouldReduceMotion
+              ? false
+              : isMobile
+                ? { opacity: 0 }
+                : { opacity: 0, y: 20 }
+          }
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+            amount: 0.15,
+          }}
+          transition={{
+            duration: 0.55,
+            ease: "easeOut",
+          }}
+        >
+          <div className="skill-proficiency-heading">
+            <span className="section-eyebrow">SKILL OVERVIEW</span>
 
-              <h3>
-                Overall Skill <span>Proficiency.</span>
-              </h3>
+            <h3>
+              Overall Skill <span>Proficiency.</span>
+            </h3>
 
-              <p>
-                A self-assessed overview of professional competencies
-                and technical capabilities based on practical
-                experience, project contributions, and continuous
-                learning.
-              </p>
-            </div>
+            <p>
+              A self-assessed overview of professional competencies
+              and technical capabilities based on practical
+              experience, project contributions, and continuous
+              learning.
+            </p>
+          </div>
 
-            <div className="skill-proficiency-list">
-              {proficiencyGroups.map((item, index) => (
-                <SkillProficiencyRow
-                  key={item.title}
-                  item={item}
-                  index={index}
-                  shouldReduceMotion={shouldReduceMotion}
-                />
-              ))}
-            </div>
-          </motion.div>
+          <div className="skill-proficiency-list">
+            {proficiencyGroups.map((item) => (
+              <SkillProficiencyRow
+                key={item.title}
+                item={item}
+              />
+            ))}
+          </div>
         </motion.div>
 
-        {/* ========================================
-            TOOLS & TECHNOLOGIES
-        ======================================== */}
+        {/* TOOLS & TECHNOLOGIES */}
 
         <motion.div
           className="tools-section"
@@ -696,9 +587,7 @@ export default function Skills() {
           }}
         >
           <div className="tools-heading">
-            <span className="section-eyebrow">
-              MY TECH STACK
-            </span>
+            <span className="section-eyebrow">MY TECH STACK</span>
 
             <h3>
               Tools & <span>Technologies.</span>
@@ -749,5 +638,3 @@ export default function Skills() {
     </section>
   );
 }
-
-

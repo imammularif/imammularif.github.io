@@ -1050,3 +1050,269 @@
     will-change: auto;
   }
 }
+
+
+
+
+/* ========================================
+   JOURNEY ACADEMIC SKILLS
+======================================== */
+
+.journey-detail-skills {
+  grid-column: 1 / -1;
+  list-style: none;
+  width: 100%;
+  min-width: 0;
+}
+
+.journey-skills-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.journey-skill-item {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  background: rgba(34, 211, 238, 0.035);
+  color: var(--text-primary);
+
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: left;
+  cursor: default;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* AMBIENT GLOW */
+
+.journey-skill-item::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(37, 99, 235, 0.09),
+      transparent 65%
+    );
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.3s ease;
+}
+
+/* HOVER */
+
+.journey-skill-item:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(59, 130, 246, 0.4);
+  background: rgba(34, 211, 238, 0.07);
+
+  box-shadow:
+    0 8px 22px rgba(37, 99, 235, 0.07);
+}
+
+.journey-skill-item:hover::before {
+  opacity: 1;
+}
+
+/* LIGHT THEME */
+
+.app.theme-light .journey-skill-item {
+  background: rgba(8, 145, 178, 0.035);
+}
+
+.app.theme-light .journey-skill-item::before {
+  background:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(37, 99, 235, 0.07),
+      transparent 65%
+    );
+}
+
+.app.theme-light .journey-skill-item:hover {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: rgba(8, 145, 178, 0.07);
+
+  box-shadow:
+    0 8px 22px rgba(37, 99, 235, 0.06);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .journey-skills-list {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .journey-skill-item {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 0.73rem;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-skill-item,
+  .journey-skill-item::before {
+    transition: none;
+  }
+
+  .journey-skill-item:hover {
+    transform: none;
+  }
+}
+
+/* ========================================
+   JOURNEY COMMUNITY ENGAGEMENT
+======================================== */
+
+.journey-detail-experience {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  grid-column: 1 / -1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  min-width: 0;
+  padding: 15px 17px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+
+  background: rgba(34, 211, 238, 0.035);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* AMBIENT GLOW */
+
+.journey-detail-experience::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(37, 99, 235, 0.09),
+      transparent 65%
+    );
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.3s ease;
+}
+
+/* HOVER */
+
+.journey-detail-experience:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(59, 130, 246, 0.4);
+  background: rgba(34, 211, 238, 0.07);
+
+  box-shadow:
+    0 8px 22px rgba(37, 99, 235, 0.07);
+}
+
+.journey-detail-experience:hover::before {
+  opacity: 1;
+}
+
+/* CONTENT */
+
+.journey-detail-experience .journey-detail-tech {
+  position: relative;
+  z-index: 1;
+}
+
+.journey-detail-experience strong {
+  position: relative;
+  z-index: 1;
+
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+/* LIGHT THEME */
+
+.app.theme-light .journey-detail-experience {
+  background: rgba(8, 145, 178, 0.035);
+}
+
+.app.theme-light .journey-detail-experience::before {
+  background:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(37, 99, 235, 0.07),
+      transparent 65%
+    );
+}
+
+.app.theme-light .journey-detail-experience:hover {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: rgba(8, 145, 178, 0.07);
+
+  box-shadow:
+    0 8px 22px rgba(37, 99, 235, 0.06);
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-detail-experience,
+  .journey-detail-experience::before {
+    transition: none;
+  }
+
+  .journey-detail-experience:hover {
+    transform: none;
+  }
+}
+
+

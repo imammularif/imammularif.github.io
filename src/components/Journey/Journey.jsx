@@ -49,6 +49,7 @@ const journey = [
       { type: "meta", label: "Degree", value: "Bachelor of Informatics (S.Kom.)" },
       { type: "meta", label: "GPA", value: "3.14 / 4.00" },
       { type: "meta", label: "Concentration", value: "Intelligent Systems" },
+
       { type: "section", title: "Academic Projects" },
       {
         type: "project",
@@ -64,12 +65,26 @@ const journey = [
         description: "Face recognition-based attendance system using computer vision.",
         technologies: "Python · OpenCV · LBPH",
       },
+
       { type: "section", title: "Community Engagement" },
       {
         type: "experience",
         label: "Committee Member · January 2023",
         title:
           "Introduction to Digital Marketing to Foster Entrepreneurial Mindset in Grogol Tourism Village Community",
+      },
+
+      { type: "section", title: "Skills & Knowledge Gained" },
+      {
+        type: "skills",
+        items: [
+          "Python (Programming Language)",
+          "MySQL",
+          "Relational Database Management Systems (RDBMS)",
+          "Figma (Software)",
+          "WordPress",
+          "User Interface & User Experience (UI/UX) Design",
+        ],
       },
     ],
   },
@@ -271,11 +286,28 @@ function JourneyDetails({ details }) {
         if (detail.type === "experience") {
           return (
             <li
-              className="journey-detail-project journey-detail-project-wide"
+              className="journey-detail-experience"
               key={key}
             >
               <span className="journey-detail-tech">{detail.label}</span>
               <strong>{detail.title}</strong>
+            </li>
+          );
+        }
+
+        if (detail.type === "skills") {
+          return (
+            <li className="journey-detail-skills" key={key}>
+              <div className="journey-skills-list">
+                {detail.items.map((skill, index) => (
+                  <span
+                    className="journey-skill-item"
+                    key={`${skill}-${index}`}
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </li>
           );
         }

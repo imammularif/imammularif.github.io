@@ -15,28 +15,205 @@
 }
 
 /* ========================================
-   ORIGINAL BACKGROUND + AMBIENT GLOW
+   BASE BACKGROUND
+   Radial glow dipindahkan ke animated layers.
 ======================================== */
 
 .app.theme-dark .projects-section {
-  background:
-    radial-gradient(circle at 100% 12%, rgba(37, 99, 235, 0.23), transparent 28%),
-    radial-gradient(circle at 0% 95%, rgba(34, 211, 238, 0.10), transparent 25%),
-    radial-gradient(circle at 12% 75%, rgba(34, 211, 238, 0.07), transparent 32%),
-    radial-gradient(circle at 90% 10%, rgba(37, 99, 235, 0.18), transparent 35%),
-    linear-gradient(145deg, #050816 0%, #0b1428 52%, #07101f 100%);
+  background: linear-gradient(
+    145deg,
+    #050816 0%,
+    #0b1428 52%,
+    #07101f 100%
+  );
 }
 
 .app.theme-light .projects-section {
   --projects-grid-color: rgba(37, 99, 235, 0.055);
   --projects-line-color: rgba(8, 145, 178, 0.48);
 
+  background: linear-gradient(
+    145deg,
+    #f7f9ff 0%,
+    #edf3ff 52%,
+    #f8faff 100%
+  );
+}
+
+/* ========================================
+   ANIMATED REAR GLOW
+======================================== */
+
+.projects-rear-glow {
+  position: absolute;
+  z-index: 0;
+  inset: -15% -10%;
+  width: 120%;
+  height: 130%;
+
   background:
-    radial-gradient(circle at 100% 12%, rgba(59, 130, 246, 0.16), transparent 28%),
-    radial-gradient(circle at 0% 95%, rgba(8, 145, 178, 0.09), transparent 25%),
-    radial-gradient(circle at 12% 75%, rgba(8, 145, 178, 0.06), transparent 32%),
-    radial-gradient(circle at 90% 10%, rgba(59, 130, 246, 0.12), transparent 35%),
-    linear-gradient(145deg, #f7f9ff 0%, #edf3ff 52%, #f8faff 100%);
+    radial-gradient(
+      ellipse at 100% 12%,
+      rgba(37, 99, 235, 0.23),
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at 0% 95%,
+      rgba(34, 211, 238, 0.10),
+      transparent 28%
+    ),
+    radial-gradient(
+      ellipse at 90% 10%,
+      rgba(37, 99, 235, 0.17),
+      transparent 36%
+    );
+
+  pointer-events: none;
+  will-change: transform;
+}
+
+.app.theme-light .projects-rear-glow {
+  background:
+    radial-gradient(
+      ellipse at 100% 12%,
+      rgba(59, 130, 246, 0.16),
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at 0% 95%,
+      rgba(8, 145, 178, 0.09),
+      transparent 28%
+    ),
+    radial-gradient(
+      ellipse at 90% 10%,
+      rgba(59, 130, 246, 0.12),
+      transparent 36%
+    );
+}
+
+/* ========================================
+   SECONDARY AMBIENT GLOW
+======================================== */
+
+.projects-secondary-glow {
+  position: absolute;
+  z-index: 0;
+  top: 12%;
+  left: -12%;
+
+  width: 125%;
+  height: 100%;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse at 12% 75%,
+      rgba(34, 211, 238, 0.075),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 72% 55%,
+      rgba(37, 99, 235, 0.08),
+      transparent 42%
+    );
+
+  filter: blur(55px);
+  -webkit-filter: blur(55px);
+
+  pointer-events: none;
+  will-change: transform;
+}
+
+.app.theme-light .projects-secondary-glow {
+  background:
+    radial-gradient(
+      ellipse at 12% 75%,
+      rgba(8, 145, 178, 0.065),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 72% 55%,
+      rgba(37, 99, 235, 0.065),
+      transparent 42%
+    );
+}
+
+/* ========================================
+   ORIGINAL PARALLAX BACKGROUND
+======================================== */
+
+.projects-parallax-layer {
+  position: absolute;
+  z-index: 0;
+  top: 8%;
+  left: 0;
+
+  width: 100%;
+  height: 750px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(37, 99, 235, 0.16),
+    rgba(34, 211, 238, 0.06) 45%,
+    transparent 72%
+  );
+
+  filter: blur(50px);
+  -webkit-filter: blur(50px);
+
+  pointer-events: none;
+  will-change: transform;
+}
+
+.app.theme-light .projects-parallax-layer {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(37, 99, 235, 0.11),
+    rgba(8, 145, 178, 0.05) 45%,
+    transparent 72%
+  );
+}
+
+/* ========================================
+   CATEGORY-RESPONSIVE GLOW
+======================================== */
+
+.projects-filter-glow {
+  position: absolute;
+  z-index: 0;
+  top: 5%;
+  left: 5%;
+
+  width: 90%;
+  height: 85%;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(37, 99, 235, 0.13) 0%,
+      rgba(34, 211, 238, 0.065) 38%,
+      transparent 72%
+    );
+
+  filter: blur(65px);
+  -webkit-filter: blur(65px);
+
+  pointer-events: none;
+  will-change: transform;
+}
+
+.app.theme-light .projects-filter-glow {
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(37, 99, 235, 0.09) 0%,
+      rgba(8, 145, 178, 0.05) 38%,
+      transparent 72%
+    );
 }
 
 /* ========================================
@@ -46,7 +223,7 @@
 .projects-section::before {
   content: "";
   position: absolute;
-  z-index: 0;
+  z-index: 1;
   inset: 0;
   pointer-events: none;
 
@@ -80,7 +257,7 @@
 .projects-section::after {
   content: "";
   position: absolute;
-  z-index: 0;
+  z-index: 1;
   inset: 0;
   pointer-events: none;
 
@@ -118,48 +295,12 @@
 }
 
 /* ========================================
-   PARALLAX BACKGROUND
-======================================== */
-
-.projects-parallax-layer {
-  position: absolute;
-  z-index: -1;
-  top: 8%;
-  left: 50%;
-  width: min(1000px, 95%);
-  height: 750px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-
-  background: radial-gradient(
-    ellipse,
-    rgba(37, 99, 235, 0.16),
-    rgba(34, 211, 238, 0.06) 45%,
-    transparent 72%
-  );
-
-  filter: blur(50px);
-  -webkit-filter: blur(50px);
-  pointer-events: none;
-  will-change: transform;
-}
-
-.app.theme-light .projects-parallax-layer {
-  background: radial-gradient(
-    ellipse,
-    rgba(37, 99, 235, 0.11),
-    rgba(8, 145, 178, 0.05) 45%,
-    transparent 72%
-  );
-}
-
-/* ========================================
    CONTAINER
 ======================================== */
 
 .projects-container {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: min(1160px, 100%);
   margin: 0 auto;
 }
@@ -215,8 +356,6 @@
   margin-bottom: 36px;
 }
 
-/* FILTER BUTTON */
-
 .project-filter {
   position: relative;
   isolation: isolate;
@@ -251,8 +390,6 @@
     box-shadow 0.35s ease;
 }
 
-/* SUBTLE LIGHT SWEEP */
-
 .project-filter::before {
   content: "";
   position: absolute;
@@ -277,8 +414,6 @@
 .project-filter:hover::before {
   left: 150%;
 }
-
-/* FILTER LABEL */
 
 .project-filter-label,
 .project-filter-count {
@@ -308,8 +443,6 @@
     color 0.3s ease;
 }
 
-/* HOVER */
-
 .project-filter:hover {
   color: var(--accent);
   border-color: var(--accent);
@@ -318,8 +451,6 @@
     0 5px 18px rgba(37, 99, 235, 0.12),
     0 0 14px rgba(34, 211, 238, 0.08);
 }
-
-/* ACTIVE FILTER */
 
 .project-filter.active {
   color: #ffffff;
@@ -330,8 +461,6 @@
     0 5px 20px rgba(37, 99, 235, 0.22),
     0 0 22px rgba(34, 211, 238, 0.12);
 }
-
-/* MOVING ACTIVE INDICATOR */
 
 .project-filter-indicator {
   position: absolute;
@@ -362,8 +491,7 @@
 
 .app.theme-light .project-filter.active {
   color: #ffffff;
-  box-shadow:
-    0 5px 16px rgba(37, 99, 235, 0.18);
+  box-shadow: 0 5px 16px rgba(37, 99, 235, 0.18);
 }
 
 /* ========================================
@@ -418,8 +546,6 @@
     background 0.35s ease;
 }
 
-/* CARD AMBIENT GLOW */
-
 .project-card::before {
   content: "";
   position: absolute;
@@ -437,8 +563,6 @@
   transition: opacity 0.4s ease;
   pointer-events: none;
 }
-
-/* CARD TOP LIGHT */
 
 .project-card::after {
   content: "";
@@ -472,8 +596,6 @@
     0 12px 35px rgba(51, 65, 85, 0.07),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
-
-/* CARD HOVER */
 
 .project-card:hover {
   transform: translateY(-5px);
@@ -688,29 +810,6 @@
     0 0 10px rgba(34, 211, 238, 0.07);
 }
 
-/* TABLET */
-
-@media (max-width: 900px) {
-  .project-tech-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-  .project-tech-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-  }
-
-  .project-tech-tag {
-    min-height: 34px;
-    padding: 7px 8px;
-    font-size: 10px;
-  }
-}
-
 /* ========================================
    CARD FOOTER
 ======================================== */
@@ -868,6 +967,10 @@
     flex-basis: 36%;
     font-size: 12px;
   }
+
+  .project-tech-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 /* ========================================
@@ -881,6 +984,35 @@
 
   .projects-container {
     width: 100%;
+  }
+
+  .projects-rear-glow {
+    inset: -8% -25%;
+    width: 150%;
+    height: 115%;
+  }
+
+  .projects-secondary-glow {
+    top: 8%;
+    left: -25%;
+    width: 150%;
+    height: 85%;
+    filter: blur(45px);
+    -webkit-filter: blur(45px);
+  }
+
+  .projects-parallax-layer {
+    top: 8%;
+    height: 500px;
+  }
+
+  .projects-filter-glow {
+    top: 8%;
+    left: -12%;
+    width: 124%;
+    height: 75%;
+    filter: blur(50px);
+    -webkit-filter: blur(50px);
   }
 
   /* HEADING */
@@ -936,6 +1068,15 @@
   .project-card {
     padding: 19px 17px;
     border-radius: 16px;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+
+  .project-card:hover::before,
+  .project-card:hover::after {
+    opacity: 0.7;
   }
 
   .project-card-top {
@@ -1004,14 +1145,20 @@
   /* TECHNOLOGY */
 
   .project-tech-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 7px;
     margin-top: 15px;
   }
 
   .project-tech-tag {
+    min-height: 34px;
     padding: 6px 9px;
     border-radius: 7px;
     font-size: 10px;
+  }
+
+  .project-tech-tag:hover {
+    transform: none;
   }
 
   /* FOOTER */
@@ -1034,6 +1181,10 @@
     font-size: 11px;
   }
 
+  .project-repo-link:hover {
+    transform: none;
+  }
+
   .project-repo-link svg {
     width: 15px;
     height: 15px;
@@ -1044,6 +1195,16 @@
   .projects-bottom {
     margin-top: 20px;
     font-size: 11px;
+  }
+
+  /* FILTER HOVER */
+
+  .project-filter:hover {
+    box-shadow: none;
+  }
+
+  .project-filter:hover::before {
+    left: -120%;
   }
 }
 
@@ -1062,6 +1223,12 @@
 
   .projects-description {
     font-size: 12px;
+  }
+
+  .projects-filter-glow {
+    width: 140%;
+    filter: blur(45px);
+    -webkit-filter: blur(45px);
   }
 
   .project-card {
@@ -1127,7 +1294,10 @@
     transform: none;
   }
 
-  .projects-parallax-layer {
+  .projects-rear-glow,
+  .projects-secondary-glow,
+  .projects-parallax-layer,
+  .projects-filter-glow {
     will-change: auto;
   }
 

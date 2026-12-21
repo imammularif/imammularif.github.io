@@ -1,6 +1,7 @@
+
 import "./Projects.css";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   motion,
   AnimatePresence,
@@ -22,8 +23,6 @@ import {
   Sparkles,
 } from "lucide-react";
 
-// GitHub icon menggunakan SVG sendiri agar tidak bergantung
-// pada export Github dari lucide-react.
 function GithubIcon() {
   return (
     <svg
@@ -50,12 +49,8 @@ const projects = [
     description:
       "An analytical project exploring 1,000 of the most popular YouTube videos worldwide. Data was processed using MySQL and transformed into interactive visualizations with Google Looker Studio to identify content trends and performance patterns.",
     technologies: [
-      "SQL",
-      "MySQL",
-      "DBeaver",
-      "Google Looker Studio",
-      "Data Analytics",
-      "Content Analytics",
+      "SQL", "MySQL", "DBeaver", "Google Looker Studio",
+      "Data Analytics", "Content Analytics",
     ],
     status: "Completed",
     repo: "https://github.com/imammularif/Most-popular-1000-youtube-videos",
@@ -70,12 +65,8 @@ const projects = [
     description:
       "A Python-based ETL pipeline for extracting, cleaning, transforming, and preparing datasets. The project uses Pandas, NumPy, SQLite, CSV, and Excel to organize raw data into structured and analysis-ready datasets.",
     technologies: [
-      "Python",
-      "Pandas",
-      "NumPy",
-      "Data Cleaning",
-      "Data Transformation",
-      "Feature Engineering",
+      "Python", "Pandas", "NumPy", "Data Cleaning",
+      "Data Transformation", "Feature Engineering",
     ],
     status: "Completed",
     repo: "https://github.com/imammularif/Data-Preprocessing-Pipeline",
@@ -90,11 +81,8 @@ const projects = [
     description:
       "Technical documentation covering PostgreSQL installation, configuration, management, and administration on Ubuntu Linux. Includes database users, privileges, CRUD operations, backup, and recovery.",
     technologies: [
-      "PostgreSQL",
-      "Linux Ubuntu",
-      "Database Administration",
-      "Configuration",
-      "Access Control",
+      "PostgreSQL", "Linux Ubuntu", "Database Administration",
+      "Configuration", "Access Control",
     ],
     status: "Documentation",
     repo: "https://github.com/imammularif/DOCUMENTASI-UBUNTU-POSTGRESQL",
@@ -109,10 +97,7 @@ const projects = [
     description:
       "A face recognition-based attendance system developed using Python and OpenCV with the LBPH algorithm. The system captures faces through a webcam and records attendance into CSV and Excel files.",
     technologies: [
-      "Python",
-      "OpenCV",
-      "LBPH",
-      "Face Recognition",
+      "Python", "OpenCV", "LBPH", "Face Recognition",
       "Computer Vision",
     ],
     status: "Academic Project",
@@ -128,14 +113,8 @@ const projects = [
     description:
       "A full-stack digital top-up platform built with Next.js and Supabase. The application includes authentication, PostgreSQL database integration, storage, email services, and Midtrans sandbox payment integration. Real payment processing and product fulfillment are not yet available.",
     technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Supabase",
-      "PostgreSQL",
-      "Resend",
-      "Midtrans Sandbox",
+      "Next.js", "React", "TypeScript", "Tailwind CSS",
+      "Supabase", "PostgreSQL", "Resend", "Midtrans Sandbox",
     ],
     status: "Development Paused",
     repo: "https://github.com/imammularif/topupku",
@@ -150,12 +129,8 @@ const projects = [
     description:
       "A collection of SQL learning exercises covering database fundamentals, query writing, data retrieval, filtering, and table relationships using common SQL operations.",
     technologies: [
-      "SQL",
-      "PostgreSQL",
-      "MySQL",
-      "Database Fundamentals",
-      "JOIN",
-      "Query Practice",
+      "SQL", "PostgreSQL", "MySQL", "Database Fundamentals",
+      "JOIN", "Query Practice",
     ],
     status: "Learning Project",
     repo: "https://github.com/imammularif/Basic-SQL",
@@ -170,13 +145,9 @@ const projects = [
     description:
       "An exploration of generative AI techniques using Stable Diffusion and Segment Anything Model. The project covers text-to-image generation, image refinement, masking, inpainting, and outpainting.",
     technologies: [
-      "Python",
-      "PyTorch",
-      "Stable Diffusion",
-      "Hugging Face Diffusers",
-      "Segment Anything Model (SAM)",
-      "Matplotlib",
-      "PIL",
+      "Python", "PyTorch", "Stable Diffusion",
+      "Hugging Face Diffusers", "Segment Anything Model (SAM)",
+      "Matplotlib", "PIL",
     ],
     status: "Completed",
     repo: "https://github.com/imammularif/Lunar-Exploration-Generative-AI",
@@ -191,12 +162,8 @@ const projects = [
     description:
       "An image classification system using Convolutional Neural Networks (CNN) to recognize and classify natural image categories through deep learning techniques.",
     technologies: [
-      "Python",
-      "CNN",
-      "TensorFlow",
-      "Keras",
-      "Deep Learning",
-      "Computer Vision",
+      "Python", "CNN", "TensorFlow", "Keras",
+      "Deep Learning", "Computer Vision",
     ],
     status: "Academic Project",
     repo: "https://github.com/imammularif/natural-image-classification",
@@ -211,13 +178,8 @@ const projects = [
     description:
       "A web-based student assessment and management system developed during an internship. The application includes role-based access for administrators, teachers, and students, student assessment records, and PDF report generation.",
     technologies: [
-      "PHP",
-      "MySQL",
-      "HTML",
-      "CSS",
-      "Role-Based Access Control",
-      "CRUD Operations",
-      "PDF Reporting",
+      "PHP", "MySQL", "HTML", "CSS",
+      "Role-Based Access Control", "CRUD Operations", "PDF Reporting",
     ],
     status: "Internship Project",
     repo: "https://github.com/imammularif/WEBSITE-PENILAIAN-SISWA-SMK-N-1-GODEAN",
@@ -232,11 +194,8 @@ const projects = [
     description:
       "A lightweight web-based task management application designed to organize daily activities and manage tasks through a simple and responsive interface.",
     technologies: [
-      "HTML5",
-      "Tailwind CSS",
-      "JavaScript",
-      "Frontend Development",
-      "Git",
+      "HTML5", "Tailwind CSS", "JavaScript",
+      "Frontend Development", "Git",
     ],
     status: "Completed",
     repo: "https://github.com/imammularif/task-management-app",
@@ -264,41 +223,60 @@ const categories = [
   "Full-Stack Development",
 ];
 
+const glowPositions = [
+  { x: "0%", y: "0%" },
+  { x: "18%", y: "8%" },
+  { x: "-16%", y: "18%" },
+  { x: "20%", y: "28%" },
+  { x: "-20%", y: "38%" },
+  { x: "10%", y: "20%" },
+];
+
 export default function Projects() {
   const sectionRef = useRef(null);
 
   const [activeCategory, setActiveCategory] = useState("All Projects");
+  const [isMobile, setIsMobile] = useState(false);
 
   const shouldReduceMotion = useReducedMotion();
 
-  // ==========================================
-  // ORIGINAL PARALLAX IMPLEMENTATION
-  // ==========================================
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 600px)");
 
+    const updateViewport = () => setIsMobile(mediaQuery.matches);
+
+    updateViewport();
+    mediaQuery.addEventListener("change", updateViewport);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updateViewport);
+    };
+  }, []);
+
+  const disableMotion = shouldReduceMotion || isMobile;
+
+  // ORIGINAL PARALLAX
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
   });
 
-  // PARALLAX BACKGROUND
   const backgroundRaw = useTransform(
     scrollYProgress,
     [0, 1],
-    shouldReduceMotion ? [0, 0] : [100, -100]
+    disableMotion ? [0, 0] : [100, -100]
   );
 
-  // PARALLAX HEADING
   const headingRaw = useTransform(
     scrollYProgress,
     [0, 1],
-    shouldReduceMotion ? [0, 0] : [40, -35]
+    disableMotion ? [0, 0] : [40, -35]
   );
 
-  // PARALLAX PROJECT LIST
   const gridRaw = useTransform(
     scrollYProgress,
     [0, 1],
-    shouldReduceMotion ? [0, 0] : [55, -55]
+    disableMotion ? [0, 0] : [55, -55]
   );
 
   const backgroundY = useSpring(backgroundRaw, {
@@ -317,19 +295,17 @@ export default function Projects() {
     damping: 22,
   });
 
-  // ==========================================
-  // CATEGORY FILTER
-  // ==========================================
-
   const filteredProjects = useMemo(() => {
-    if (activeCategory === "All Projects") {
-      return projects;
-    }
+    if (activeCategory === "All Projects") return projects;
 
     return projects.filter(
       (project) => project.group === activeCategory
     );
   }, [activeCategory]);
+
+  const activeCategoryIndex = categories.indexOf(activeCategory);
+  const activeGlowPosition =
+    glowPositions[activeCategoryIndex] || glowPositions[0];
 
   return (
     <section
@@ -337,15 +313,70 @@ export default function Projects() {
       id="projects"
       ref={sectionRef}
     >
-      {/* ORIGINAL PARALLAX BACKGROUND */}
+      {/* CONTINUOUS REAR AMBIENT GLOW */}
+      <motion.div
+        className="projects-rear-glow"
+        animate={
+          shouldReduceMotion
+            ? { x: "0%", y: "0%", scale: 1 }
+            : {
+                x: ["0%", "2%", "-1.5%", "0%"],
+                y: ["0%", "-2%", "1.5%", "0%"],
+                scale: [1, 1.06, 0.98, 1],
+              }
+        }
+        transition={{
+          duration: 26,
+          repeat: shouldReduceMotion ? 0 : Infinity,
+          ease: "easeInOut",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* SECOND CONTINUOUS GLOW */}
+      <motion.div
+        className="projects-secondary-glow"
+        animate={
+          shouldReduceMotion
+            ? { x: "0%", y: "0%" }
+            : {
+                x: ["0%", "-3%", "2%", "0%"],
+                y: ["0%", "2%", "-2%", "0%"],
+              }
+        }
+        transition={{
+          duration: 32,
+          repeat: shouldReduceMotion ? 0 : Infinity,
+          ease: "easeInOut",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* ORIGINAL SCROLL PARALLAX */}
       <motion.div
         className="projects-parallax-layer"
         style={{ y: backgroundY }}
         aria-hidden="true"
       />
 
-      <div className="projects-container">
+      {/* CATEGORY-RESPONSIVE GLOW */}
+      <motion.div
+        className="projects-filter-glow"
+        animate={{
+          x: activeGlowPosition.x,
+          y: activeGlowPosition.y,
+          scale: activeCategory === "All Projects" ? 1 : 1.08,
+        }}
+        transition={{
+          type: "spring",
+          stiffness: 28,
+          damping: 22,
+          mass: 1.5,
+        }}
+        aria-hidden="true"
+      />
 
+      <div className="projects-container">
         {/* HEADING */}
         <motion.div
           className="projects-heading"
@@ -353,18 +384,15 @@ export default function Projects() {
           initial={
             shouldReduceMotion
               ? false
-              : { opacity: 0, y: 30 }
+              : isMobile
+                ? { opacity: 0 }
+                : { opacity: 0, y: 30 }
           }
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{
-            duration: 0.7,
-            ease: "easeOut",
-          }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
         >
-          <span className="projects-eyebrow">
-            MY WORK
-          </span>
+          <span className="projects-eyebrow">MY WORK</span>
 
           <h2 className="projects-title">
             Featured <span>Projects</span>
@@ -377,21 +405,19 @@ export default function Projects() {
           </p>
         </motion.div>
 
-
         {/* CATEGORY FILTERS */}
         <motion.div
           className="projects-filters"
           initial={
             shouldReduceMotion
               ? false
-              : { opacity: 0, y: 20 }
+              : isMobile
+                ? { opacity: 0 }
+                : { opacity: 0, y: 20 }
           }
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{
-            duration: 0.5,
-            ease: "easeOut",
-          }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           role="group"
           aria-label="Filter projects by category"
         >
@@ -409,20 +435,14 @@ export default function Projects() {
               <motion.button
                 key={category}
                 type="button"
-                className={`project-filter ${
-                  isActive ? "active" : ""
-                }`}
+                className={`project-filter ${isActive ? "active" : ""}`}
                 onClick={() => setActiveCategory(category)}
                 aria-pressed={isActive}
                 whileHover={
-                  shouldReduceMotion
-                    ? undefined
-                    : { y: -3, scale: 1.025 }
+                  disableMotion ? undefined : { y: -3, scale: 1.025 }
                 }
                 whileTap={
-                  shouldReduceMotion
-                    ? undefined
-                    : { scale: 0.97 }
+                  disableMotion ? undefined : { scale: 0.97 }
                 }
                 transition={{
                   type: "spring",
@@ -436,8 +456,8 @@ export default function Projects() {
                     layoutId="project-filter-indicator"
                     transition={{
                       type: "spring",
-                      stiffness: 380,
-                      damping: 32,
+                      stiffness: 300,
+                      damping: 35,
                     }}
                     aria-hidden="true"
                   />
@@ -455,30 +475,36 @@ export default function Projects() {
           })}
         </motion.div>
 
-
-        {/* PROJECT LIST WITH ORIGINAL PARALLAX */}
+        {/* PROJECT LIST */}
         <motion.div
           className="projects-list"
           style={{ y: gridY }}
         >
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               className="projects-list-inner"
               key={activeCategory}
               initial={
                 shouldReduceMotion
                   ? false
-                  : { opacity: 0, y: 12 }
+                  : isMobile
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: 12 }
               }
               animate={{ opacity: 1, y: 0 }}
               exit={
                 shouldReduceMotion
                   ? undefined
-                  : { opacity: 0, y: -8 }
+                  : isMobile
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: -8 }
               }
               transition={{
-                duration: 0.28,
-                ease: "easeOut",
+                opacity: {
+                  duration: isMobile ? 0.22 : 0.28,
+                  ease: "easeOut",
+                },
+                y: { duration: 0.28, ease: "easeOut" },
               }}
             >
               {filteredProjects.map((project, index) => {
@@ -492,24 +518,28 @@ export default function Projects() {
                     initial={
                       shouldReduceMotion
                         ? false
-                        : { opacity: 0, y: 18 }
+                        : isMobile
+                          ? { opacity: 0 }
+                          : { opacity: 0, y: 18 }
                     }
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
-                      duration: 0.4,
-                      delay: shouldReduceMotion
-                        ? 0
-                        : index * 0.055,
-                      ease: "easeOut",
+                      opacity: {
+                        duration: isMobile ? 0.25 : 0.4,
+                        ease: "easeOut",
+                      },
+                      y: { duration: 0.4, ease: "easeOut" },
+                      delay:
+                        shouldReduceMotion || isMobile
+                          ? 0
+                          : index * 0.055,
                     }}
                   >
-                    {/* PROJECT TOP META */}
                     <div className="project-card-top">
                       <div className="project-card-category">
                         <span className="project-category-icon">
                           <CategoryIcon size={16} />
                         </span>
-
                         <span>{project.category}</span>
                       </div>
 
@@ -518,7 +548,6 @@ export default function Projects() {
                       </span>
                     </div>
 
-                    {/* PROJECT CONTENT */}
                     <div className="project-card-content">
                       <div className="project-card-heading">
                         <h3 className="project-card-title">
@@ -534,7 +563,6 @@ export default function Projects() {
                         {project.description}
                       </p>
 
-                      {/* TECHNOLOGIES */}
                       <div className="project-tech-list">
                         {project.technologies.map((tech) => (
                           <span
@@ -547,7 +575,6 @@ export default function Projects() {
                       </div>
                     </div>
 
-                    {/* PROJECT FOOTER */}
                     <div className="project-card-footer">
                       <div className="project-status">
                         <span className="project-status-dot" />
@@ -576,11 +603,7 @@ export default function Projects() {
         {/* PROJECT COUNT */}
         <motion.div
           className="projects-bottom"
-          initial={
-            shouldReduceMotion
-              ? false
-              : { opacity: 0 }
-          }
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
@@ -589,7 +612,6 @@ export default function Projects() {
             Showing {filteredProjects.length} of {projects.length} projects
           </span>
         </motion.div>
-
       </div>
     </section>
   );

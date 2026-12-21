@@ -1280,7 +1280,6 @@
   }
 
   .journey-section::before {
-    /* Blueprint grid remains visible on mobile */
     background-size: 42px 42px;
   }
 
@@ -1340,7 +1339,6 @@
   }
 }
 
-
 /* ========================================
    JOURNEY — CONTENT DIVIDERS
 ======================================== */
@@ -1397,7 +1395,9 @@
   border-color: var(--border-color);
 }
 
-/* MOBILE */
+/* ========================================
+   MOBILE — CONTENT DIVIDERS
+======================================== */
 
 @media (max-width: 600px) {
   .journey-card-heading {
@@ -1420,5 +1420,75 @@
 
   .journey-detail-meta {
     padding: 9px 0;
+  }
+}
+
+/* ========================================
+   MOBILE — SMOOTH FILTER TRANSITIONS
+======================================== */
+
+@media (max-width: 600px) {
+  /* Prevent card hover movement */
+
+  .journey-card,
+  .journey-card:hover {
+    transform: none !important;
+
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      background 0.3s ease;
+  }
+
+  /* Keep detail items stable */
+
+  .journey-detail-achievement,
+  .journey-detail-project,
+  .journey-detail-experience,
+  .journey-skill-item {
+    transform: none !important;
+  }
+
+  .journey-detail-achievement:hover,
+  .journey-detail-project:hover,
+  .journey-detail-experience:hover,
+  .journey-skill-item:hover {
+    transform: none !important;
+  }
+
+  /* Keep the filter buttons stable */
+
+  .journey-filter,
+  .journey-filter:hover,
+  .journey-filter:active {
+    transform: none !important;
+  }
+
+  /* Avoid unnecessary transform compositing */
+
+  .journey-card,
+  .journey-list-inner {
+    will-change: opacity;
+  }
+
+  /* Preserve glow and border feedback */
+
+  .journey-card:hover::before,
+  .journey-card:hover::after {
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   TOUCH DEVICE — NO HOVER JUMP
+======================================== */
+
+@media (hover: none) {
+  .journey-card:hover,
+  .journey-detail-achievement:hover,
+  .journey-detail-project:hover,
+  .journey-detail-experience:hover,
+  .journey-skill-item:hover {
+    transform: none;
   }
 }

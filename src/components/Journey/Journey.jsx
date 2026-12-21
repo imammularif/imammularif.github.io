@@ -1,7 +1,7 @@
 
 import "./Journey.css";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import {
   motion,
   AnimatePresence,
@@ -275,7 +275,9 @@ function JourneyDetails({ details }) {
                 <span className="journey-detail-tag">{detail.label}</span>
                 <strong>{detail.title}</strong>
               </div>
+
               <p>{detail.description}</p>
+
               <span className="journey-detail-tech">
                 {detail.technologies}
               </span>
@@ -285,10 +287,7 @@ function JourneyDetails({ details }) {
 
         if (detail.type === "experience") {
           return (
-            <li
-              className="journey-detail-experience"
-              key={key}
-            >
+            <li className="journey-detail-experience" key={key}>
               <span className="journey-detail-tech">{detail.label}</span>
               <strong>{detail.title}</strong>
             </li>
@@ -318,6 +317,7 @@ function JourneyDetails({ details }) {
               <span className="journey-achievement-label">
                 {detail.label}
               </span>
+
               <div>
                 <strong>{detail.title}</strong>
                 <p>{detail.description}</p>
@@ -339,7 +339,33 @@ function JourneyDetails({ details }) {
 export default function Journey() {
   const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
+
   const [activeGroup, setActiveGroup] = useState("work");
+
+  /* ========================================
+     RESPONSIVE MOTION DETECTION
+  ======================================== */
+
+  const [isMobile, setIsMobile] = useState(() => {
+    return (
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 600px)").matches
+    );
+  });
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 600px)");
+
+    const handleChange = (event) => {
+      setIsMobile(event.matches);
+    };
+
+    mediaQuery.addEventListener("change", handleChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleChange);
+    };
+  }, []);
 
   const selectedGroup =
     journeyGroups.find((group) => group.id === activeGroup) ??
@@ -354,28 +380,34 @@ export default function Journey() {
     offset: ["start end", "end start"],
   });
 
-  /* BACKGROUND PARALLAX — PRESERVED */
+  /* ========================================
+     BACKGROUND PARALLAX — PRESERVED
+  ======================================== */
 
   const backgroundRaw = useTransform(
     scrollYProgress,
     [0, 1],
-    shouldReduceMotion ? [0, 0] : [100, -100]
+    shouldReduceMotion || isMobile ? [0, 0] : [100, -100]
   );
 
-  /* HEADING PARALLAX — PRESERVED */
+  /* ========================================
+     HEADING PARALLAX — PRESERVED
+  ======================================== */
 
   const headingRaw = useTransform(
     scrollYProgress,
     [0, 1],
-    shouldReduceMotion ? [0, 0] : [40, -35]
+    shouldReduceMotion || isMobile ? [0, 0] : [40, -35]
   );
 
-  /* CONTENT PARALLAX — PRESERVED */
+  /* ========================================
+     CONTENT PARALLAX — PRESERVED
+  ======================================== */
 
   const contentRaw = useTransform(
     scrollYProgress,
     [0, 1],
-    shouldReduceMotion ? [0, 0] : [55, -45]
+    shouldReduceMotion || isMobile ? [0, 0] : [55, -45]
   );
 
   const backgroundY = useSpring(backgroundRaw, {
@@ -393,6 +425,32 @@ export default function Journey() {
     stiffness: 50,
     damping: 22,
   });
+
+  /* ========================================
+     FILTER GLOW POSITION
+  ======================================== */
+
+  const filterGlowAnimation = isMobile
+    ? {
+        x: 0,
+        y: 35,
+        opacity: 0.68,
+      }
+    : {
+        x:
+          activeGroup === "education"
+            ? -230
+            : activeGroup === "career"
+              ? 230
+              : 0,
+        y:
+          activeGroup === "education"
+            ? -35
+            : activeGroup === "career"
+              ? 105
+              : 35,
+        opacity: activeGroup === "work" ? 0.78 : 0.68,
+      };
 
   return (
     <section
@@ -413,21 +471,7 @@ export default function Journey() {
       <motion.div
         className="journey-filter-glow"
         aria-hidden="true"
-        animate={{
-          x:
-            activeGroup === "education"
-              ? -230
-              : activeGroup === "career"
-                ? 230
-                : 0,
-          y:
-            activeGroup === "education"
-              ? -35
-              : activeGroup === "career"
-                ? 105
-                : 35,
-          opacity: activeGroup === "work" ? 0.78 : 0.68,
-        }}
+        animate={filterGlowAnimation}
         transition={{
           type: "spring",
           stiffness: shouldReduceMotion ? 500 : 48,
@@ -445,7 +489,10 @@ export default function Journey() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.7,
+            ease: "easeOut",
+          }}
         >
           <span className="section-eyebrow">MY BACKGROUND</span>
 
@@ -463,7 +510,6 @@ export default function Journey() {
 
         <motion.div
           className="journey-filters"
-          style={{ y: contentY }}
           role="group"
           aria-label="Filter career journey by category"
         >
@@ -478,12 +524,12 @@ export default function Journey() {
                 onClick={() => setActiveGroup(group.id)}
                 aria-pressed={isActive}
                 whileHover={
-                  shouldReduceMotion
+                  shouldReduceMotion || isMobile
                     ? undefined
                     : { y: -3, scale: 1.025 }
                 }
                 whileTap={
-                  shouldReduceMotion
+                  shouldReduceMotion || isMobile
                     ? undefined
                     : { scale: 0.97 }
                 }
@@ -529,7 +575,7 @@ export default function Journey() {
               key={activeGroup}
               initial={{
                 opacity: 0,
-                y: shouldReduceMotion ? 0 : 12,
+                y: isMobile || shouldReduceMotion ? 0 : 12,
               }}
               animate={{
                 opacity: 1,
@@ -537,10 +583,11 @@ export default function Journey() {
               }}
               exit={{
                 opacity: 0,
-                y: shouldReduceMotion ? 0 : -8,
+                y: isMobile || shouldReduceMotion ? 0 : -8,
               }}
               transition={{
-                duration: shouldReduceMotion ? 0 : 0.28,
+                duration:
+                  isMobile || shouldReduceMotion ? 0.22 : 0.28,
                 ease: "easeOut",
               }}
             >
@@ -548,18 +595,22 @@ export default function Journey() {
                 <motion.article
                   className="journey-card"
                   key={item.title}
-                  layout
+                  layout={!isMobile}
                   initial={{
                     opacity: 0,
-                    y: shouldReduceMotion ? 0 : 14,
+                    y: isMobile || shouldReduceMotion ? 0 : 14,
                   }}
                   animate={{
                     opacity: 1,
                     y: 0,
                   }}
                   transition={{
-                    duration: shouldReduceMotion ? 0 : 0.35,
-                    delay: shouldReduceMotion ? 0 : index * 0.08,
+                    duration:
+                      isMobile || shouldReduceMotion ? 0.22 : 0.35,
+                    delay:
+                      isMobile || shouldReduceMotion
+                        ? 0
+                        : index * 0.08,
                     ease: "easeOut",
                   }}
                 >

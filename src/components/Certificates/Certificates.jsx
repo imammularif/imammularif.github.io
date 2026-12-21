@@ -9,6 +9,7 @@ import {
   useSpring,
   useReducedMotion,
 } from "framer-motion";
+
 import {
   ChartNoAxesCombined,
   Brain,
@@ -83,7 +84,6 @@ export default function Certificates() {
   const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
 
-  // Detect mobile viewport
   const [isMobile, setIsMobile] = useState(() => {
     if (typeof window === "undefined") return false;
     return window.matchMedia("(max-width: 768px)").matches;
@@ -110,21 +110,19 @@ export default function Certificates() {
     offset: ["start end", "end start"],
   });
 
-  // BACKGROUND PARALLAX — DESKTOP ONLY
+  // DESKTOP PARALLAX
   const backgroundRaw = useTransform(
     scrollYProgress,
     [0, 1],
     shouldReduceMotion ? [0, 0] : [95, -95]
   );
 
-  // HEADING PARALLAX — DESKTOP ONLY
   const headingRaw = useTransform(
     scrollYProgress,
     [0, 1],
     shouldReduceMotion ? [0, 0] : [40, -35]
   );
 
-  // CERTIFICATE GRID PARALLAX — DESKTOP ONLY
   const gridRaw = useTransform(
     scrollYProgress,
     [0, 1],
@@ -147,7 +145,7 @@ export default function Certificates() {
     damping: 22,
   });
 
-  // Mobile uses opacity only. Desktop retains original movement.
+  // MOBILE FADE ONLY
   const mobileFade = {
     hidden: {
       opacity: 0,
@@ -155,12 +153,13 @@ export default function Certificates() {
     visible: {
       opacity: 1,
       transition: {
-        duration: 0.8,
-        ease: "linear",
+        duration: 0.6,
+        ease: "easeOut",
       },
     },
   };
 
+  // DESKTOP ORIGINAL REVEAL
   const desktopFade = {
     hidden: {
       opacity: 0,
@@ -241,12 +240,13 @@ export default function Certificates() {
                 whileInView="visible"
                 viewport={{
                   once: true,
-                  amount: isMobile ? 0.06 : 0.12,
+                  amount: isMobile ? 0.01 : 0.12,
+                  margin: isMobile ? "0px 0px -40px 0px" : "0px",
                 }}
                 transition={
                   isMobile
                     ? {
-                        duration: 0.55,
+                        duration: 0.6,
                         ease: "easeOut",
                       }
                     : {

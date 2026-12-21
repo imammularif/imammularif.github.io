@@ -624,11 +624,9 @@
   }
 }
 
-
-
 /* ========================================
-   MOBILE — STABLE FADE ONLY
-   Disable movement and transform animations
+   MOBILE — SMOOTH REVEAL
+   Framer Motion controls opacity
 ======================================== */
 
 @media (max-width: 768px) {
@@ -645,9 +643,15 @@
     transform: none !important;
 
     transition:
-      opacity 0.55s ease,
       border-color 0.3s ease,
       box-shadow 0.3s ease !important;
+
+    will-change: auto;
+  }
+
+  /* CARD INNER GLOW */
+  .certificates-mobile-mode .certificate-group::before {
+    transition: none;
   }
 
   /* CARD ICONS */
@@ -656,9 +660,9 @@
     transform: none !important;
 
     transition:
-      background 0.3s ease,
       border-color 0.3s ease,
-      box-shadow 0.3s ease !important;
+      box-shadow 0.3s ease,
+      background 0.3s ease !important;
   }
 
   /* CERTIFICATE ITEMS */
@@ -672,18 +676,22 @@
       box-shadow 0.3s ease !important;
   }
 
-  /* ITEM ARROWS */
+  /* ARROWS */
   .certificates-mobile-mode .certificate-arrow,
   .certificates-mobile-mode .certificate-item:hover .certificate-arrow {
     transform: none !important;
-
-    transition:
-      color 0.3s ease !important;
+    transition: color 0.3s ease !important;
   }
 
-  .certificates-mobile-mode .certificate-group,
-  .certificates-mobile-mode .certificate-item {
-    will-change: auto;
+  /* LIGHT STREAK */
+  .certificates-mobile-mode .certificates-parallax-layer::after {
+    animation: none;
+  }
+
+  /* LIGHTER CARD RENDERING */
+  .certificates-mobile-mode .certificate-group {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
 
@@ -691,30 +699,5 @@
   .certificates-mobile-mode .certificate-group,
   .certificates-mobile-mode .certificate-item {
     transform: none !important;
-  }
-}
-
-
-/* ========================================
-   MOBILE — SMOOTH FADE PERFORMANCE
-======================================== */
-
-@media (max-width: 768px) {
-  .certificates-mobile-mode .certificate-group {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-
-    transition:
-      opacity 0.8s linear,
-      border-color 0.3s ease,
-      box-shadow 0.3s ease !important;
-  }
-
-  .certificates-mobile-mode .certificate-group::before {
-    transition: none;
-  }
-
-  .certificates-mobile-mode .certificates-parallax-layer::after {
-    animation: none;
   }
 }

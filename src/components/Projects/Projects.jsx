@@ -1,3 +1,4 @@
+import "./Projects.css";
 
 import { useMemo, useRef, useState } from "react";
 import {

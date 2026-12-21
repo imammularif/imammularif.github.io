@@ -1,0 +1,181 @@
+
+/* ========================================
+   MARQUEE SECTION
+======================================== */
+
+.marquee-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 29px 0;
+  overflow: hidden;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(37, 99, 235, 0.035),
+      transparent 35%,
+      rgba(34, 211, 238, 0.035)
+    ),
+    var(--glass);
+}
+
+/* ========================================
+   MARQUEE CONTAINER
+======================================== */
+
+.marquee-container {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+}
+
+/* ========================================
+   MARQUEE TRACK
+======================================== */
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: techMarquee 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 36px;
+  padding-right: 36px;
+}
+
+/* ========================================
+   MARQUEE ITEMS
+======================================== */
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 36px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.marquee-item:hover {
+  color: var(--text-primary);
+}
+
+.marquee-separator {
+  color: var(--accent);
+  font-size: 13px;
+  opacity: 0.85;
+  text-shadow: 0 0 10px var(--accent);
+}
+
+/* ========================================
+   ANIMATION
+======================================== */
+
+@keyframes techMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+  .marquee-section {
+    padding: 26px 0;
+  }
+
+  .marquee-item {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .marquee-section {
+    padding: 23px 0;
+  }
+
+  .marquee-group {
+    gap: 24px;
+    padding-right: 24px;
+  }
+
+  .marquee-item {
+    gap: 24px;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+  }
+
+  .marquee-separator {
+    font-size: 10px;
+  }
+
+  .marquee-track {
+    animation-duration: 32s;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+  .marquee-section {
+    padding: 20px 0;
+  }
+
+  .marquee-item {
+    font-size: 11px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  .marquee-container {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}

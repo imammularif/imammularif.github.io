@@ -1,7 +1,7 @@
+
 import "./Certificates.css";
 
-
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import {
   motion,
   useScroll,
@@ -83,26 +83,48 @@ export default function Certificates() {
   const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
 
+  // Detect mobile viewport
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return window.matchMedia("(max-width: 768px)").matches;
+  });
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 768px)");
+
+    const handleViewportChange = (event) => {
+      setIsMobile(event.matches);
+    };
+
+    setIsMobile(mediaQuery.matches);
+
+    mediaQuery.addEventListener("change", handleViewportChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleViewportChange);
+    };
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
   });
 
-  // BACKGROUND PARALLAX
+  // BACKGROUND PARALLAX — DESKTOP ONLY
   const backgroundRaw = useTransform(
     scrollYProgress,
     [0, 1],
     shouldReduceMotion ? [0, 0] : [95, -95]
   );
 
-  // HEADING PARALLAX
+  // HEADING PARALLAX — DESKTOP ONLY
   const headingRaw = useTransform(
     scrollYProgress,
     [0, 1],
     shouldReduceMotion ? [0, 0] : [40, -35]
   );
 
-  // CERTIFICATE GRID PARALLAX
+  // CERTIFICATE GRID PARALLAX — DESKTOP ONLY
   const gridRaw = useTransform(
     scrollYProgress,
     [0, 1],
@@ -125,16 +147,53 @@ export default function Certificates() {
     damping: 22,
   });
 
+  // Mobile uses opacity only. Desktop retains original movement.
+  const mobileFade = {
+    hidden: {
+      opacity: 0,
+    },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: 0.55,
+        ease: "easeOut",
+      },
+    },
+  };
+
+  const desktopFade = {
+    hidden: {
+      opacity: 0,
+      y: shouldReduceMotion ? 0 : 30,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        ease: "easeOut",
+      },
+    },
+  };
+
+  const revealVariant = isMobile ? mobileFade : desktopFade;
+
+  const parallaxStyle = (desktopValue) => ({
+    y: isMobile || shouldReduceMotion ? 0 : desktopValue,
+  });
+
   return (
     <section
-      className="certificates-section"
+      className={`certificates-section ${
+        isMobile ? "certificates-mobile-mode" : ""
+      }`}
       id="certificates"
       ref={sectionRef}
     >
       {/* PARALLAX BACKGROUND */}
       <motion.div
         className="certificates-parallax-layer"
-        style={{ y: backgroundY }}
+        style={parallaxStyle(backgroundY)}
         aria-hidden="true"
       />
 
@@ -142,11 +201,14 @@ export default function Certificates() {
         {/* SECTION HEADING */}
         <motion.div
           className="certificates-heading"
-          style={{ y: headingY }}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          style={parallaxStyle(headingY)}
+          variants={mobileFade}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: true,
+            amount: 0.15,
+          }}
         >
           <p className="section-label">CREDENTIALS</p>
 
@@ -165,7 +227,7 @@ export default function Certificates() {
         {/* CERTIFICATE GRID */}
         <motion.div
           className="certificates-grid"
-          style={{ y: gridY }}
+          style={parallaxStyle(gridY)}
         >
           {certificateGroups.map((group, index) => {
             const Icon = group.icon;
@@ -174,23 +236,25 @@ export default function Certificates() {
               <motion.article
                 className="certificate-group"
                 key={group.number}
-                initial={{
-                  opacity: 0,
-                  y: shouldReduceMotion ? 0 : 30,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
+                variants={revealVariant}
+                initial="hidden"
+                whileInView="visible"
                 viewport={{
                   once: true,
-                  amount: 0.12,
+                  amount: isMobile ? 0.06 : 0.12,
                 }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.08,
-                  ease: "easeOut",
-                }}
+                transition={
+                  isMobile
+                    ? {
+                        duration: 0.55,
+                        ease: "easeOut",
+                      }
+                    : {
+                        duration: 0.6,
+                        delay: index * 0.08,
+                        ease: "easeOut",
+                      }
+                }
               >
                 <div className="certificate-group-header">
                   <span className="certificate-index">

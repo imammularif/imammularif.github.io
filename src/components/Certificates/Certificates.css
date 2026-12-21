@@ -623,3 +623,74 @@
     transform: none;
   }
 }
+
+
+
+/* ========================================
+   MOBILE — STABLE FADE ONLY
+   Disable movement and transform animations
+======================================== */
+
+@media (max-width: 768px) {
+  .certificates-mobile-mode .certificates-grid,
+  .certificates-mobile-mode .certificates-heading,
+  .certificates-mobile-mode .certificates-parallax-layer {
+    transform: none;
+    will-change: auto;
+  }
+
+  /* CERTIFICATE CARDS */
+  .certificates-mobile-mode .certificate-group,
+  .certificates-mobile-mode .certificate-group:hover {
+    transform: none !important;
+
+    transition:
+      opacity 0.55s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease !important;
+  }
+
+  /* CARD ICONS */
+  .certificates-mobile-mode .certificate-icon,
+  .certificates-mobile-mode .certificate-group:hover .certificate-icon {
+    transform: none !important;
+
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease !important;
+  }
+
+  /* CERTIFICATE ITEMS */
+  .certificates-mobile-mode .certificate-item,
+  .certificates-mobile-mode .certificate-item:hover {
+    transform: none !important;
+
+    transition:
+      border-color 0.3s ease,
+      background 0.3s ease,
+      box-shadow 0.3s ease !important;
+  }
+
+  /* ITEM ARROWS */
+  .certificates-mobile-mode .certificate-arrow,
+  .certificates-mobile-mode .certificate-item:hover .certificate-arrow {
+    transform: none !important;
+
+    transition:
+      color 0.3s ease !important;
+  }
+
+  .certificates-mobile-mode .certificate-group,
+  .certificates-mobile-mode .certificate-item {
+    will-change: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .certificates-mobile-mode .certificate-group,
+  .certificates-mobile-mode .certificate-item {
+    transform: none !important;
+  }
+}
+

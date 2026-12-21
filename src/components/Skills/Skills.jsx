@@ -174,7 +174,7 @@ const tools = [
 ];
 
 /* ========================================
-   ANIMATION VARIANTS
+   DESKTOP ANIMATION VARIANTS
 ======================================== */
 
 const fadeUp = {
@@ -197,6 +197,32 @@ const staggerContainer = {
   visible: {
     transition: {
       staggerChildren: 0.12,
+    },
+  },
+};
+
+/* ========================================
+   MOBILE FADE-ONLY VARIANTS
+======================================== */
+
+const mobileFade = {
+  hidden: {
+    opacity: 0,
+  },
+  visible: {
+    opacity: 1,
+    transition: {
+      duration: 0.55,
+      ease: "easeOut",
+    },
+  },
+};
+
+const mobileFadeContainer = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0,
     },
   },
 };
@@ -335,12 +361,43 @@ export default function Skills() {
   const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
 
+  /* ========================================
+     DETECT MOBILE VIEWPORT
+  ======================================== */
+
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window === "undefined") return false;
+
+    return window.matchMedia("(max-width: 768px)").matches;
+  });
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 768px)");
+
+    const handleViewportChange = (event) => {
+      setIsMobile(event.matches);
+    };
+
+    setIsMobile(mediaQuery.matches);
+
+    mediaQuery.addEventListener("change", handleViewportChange);
+
+    return () => {
+      mediaQuery.removeEventListener(
+        "change",
+        handleViewportChange
+      );
+    };
+  }, []);
+
+  /* ========================================
+     PARALLAX SCROLL
+  ======================================== */
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
   });
-
-  /* PARALLAX VALUES */
 
   const backgroundRaw = useTransform(
     scrollYProgress,
@@ -372,7 +429,9 @@ export default function Skills() {
     shouldReduceMotion ? [0, 0] : [65, -55]
   );
 
-  /* SMOOTH SPRING MOVEMENT */
+  /* ========================================
+     DESKTOP SPRING MOVEMENT
+  ======================================== */
 
   const backgroundY = useSpring(backgroundRaw, {
     stiffness: 45,
@@ -400,33 +459,55 @@ export default function Skills() {
     damping: 22,
   });
 
+  /* ========================================
+     RESPONSIVE ANIMATION SETTINGS
+  ======================================== */
+
+  const revealVariant = isMobile ? mobileFade : fadeUp;
+
+  const containerVariant = isMobile
+    ? mobileFadeContainer
+    : staggerContainer;
+
+  const revealViewport = {
+    once: isMobile,
+    amount: isMobile ? 0.08 : 0.2,
+  };
+
+  const parallaxStyle = (desktopValue) => ({
+    y: isMobile ? 0 : desktopValue,
+  });
+
   return (
     <section
-      className="skills-section"
+      className={`skills-section ${
+        isMobile ? "skills-mobile-mode" : ""
+      }`}
       id="skills"
       ref={sectionRef}
     >
-      {/* PARALLAX BACKGROUND */}
+      {/* ========================================
+          PARALLAX BACKGROUND
+      ======================================== */}
 
       <motion.div
         className="skills-parallax-layer"
-        style={{ y: backgroundY }}
+        style={parallaxStyle(backgroundY)}
         aria-hidden="true"
       />
 
       <div className="skills-container">
-        {/* SECTION HEADING */}
+        {/* ========================================
+            SECTION HEADING
+        ======================================== */}
 
         <motion.div
           className="skills-heading"
-          style={{ y: headingY }}
-          variants={fadeUp}
+          style={parallaxStyle(headingY)}
+          variants={revealVariant}
           initial="hidden"
           whileInView="visible"
-          viewport={{
-            once: false,
-            amount: 0.2,
-          }}
+          viewport={revealViewport}
         >
           <span className="section-eyebrow">
             MY EXPERTISE
@@ -444,17 +525,19 @@ export default function Skills() {
           </p>
         </motion.div>
 
-        {/* CORE COMPETENCIES */}
+        {/* ========================================
+            CORE COMPETENCIES
+        ======================================== */}
 
         <motion.div
           className="skills-grid"
-          style={{ y: cardsY }}
-          variants={staggerContainer}
+          style={parallaxStyle(cardsY)}
+          variants={containerVariant}
           initial="hidden"
           whileInView="visible"
           viewport={{
-            once: false,
-            amount: 0.1,
+            once: isMobile,
+            amount: isMobile ? 0.03 : 0.1,
           }}
         >
           {skillGroups.map((group, index) => {
@@ -464,9 +547,9 @@ export default function Skills() {
               <motion.article
                 className="skill-card"
                 key={group.title}
-                variants={fadeUp}
+                variants={revealVariant}
                 whileHover={
-                  shouldReduceMotion
+                  isMobile || shouldReduceMotion
                     ? undefined
                     : {
                         y: -7,
@@ -478,7 +561,7 @@ export default function Skills() {
                   <motion.div
                     className="skill-icon"
                     whileHover={
-                      shouldReduceMotion
+                      isMobile || shouldReduceMotion
                         ? undefined
                         : {
                             scale: 1.12,
@@ -508,7 +591,7 @@ export default function Skills() {
                     <motion.span
                       key={skill}
                       whileHover={
-                        shouldReduceMotion
+                        isMobile || shouldReduceMotion
                           ? undefined
                           : { y: -3 }
                       }
@@ -523,15 +606,19 @@ export default function Skills() {
           })}
         </motion.div>
 
-        {/* OVERALL SKILL PROFICIENCY */}
+        {/* ========================================
+            OVERALL SKILL PROFICIENCY
+        ======================================== */}
 
-        <motion.div style={{ y: proficiencyY }}>
+        <motion.div style={parallaxStyle(proficiencyY)}>
           <motion.div
             className="skill-proficiency"
             initial={
               shouldReduceMotion
                 ? false
-                : { opacity: 0, y: 30 }
+                : isMobile
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: 30 }
             }
             whileInView={{
               opacity: 1,
@@ -576,17 +663,19 @@ export default function Skills() {
           </motion.div>
         </motion.div>
 
-        {/* TOOLS & TECHNOLOGIES */}
+        {/* ========================================
+            TOOLS & TECHNOLOGIES
+        ======================================== */}
 
         <motion.div
           className="tools-section"
-          style={{ y: toolsY }}
-          variants={fadeUp}
+          style={parallaxStyle(toolsY)}
+          variants={revealVariant}
           initial="hidden"
           whileInView="visible"
           viewport={{
-            once: false,
-            amount: 0.15,
+            once: isMobile,
+            amount: isMobile ? 0.08 : 0.15,
           }}
         >
           <div className="tools-heading">
@@ -607,21 +696,21 @@ export default function Skills() {
 
           <motion.div
             className="tools-list"
-            variants={staggerContainer}
+            variants={containerVariant}
             initial="hidden"
             whileInView="visible"
             viewport={{
-              once: false,
-              amount: 0.2,
+              once: isMobile,
+              amount: isMobile ? 0.05 : 0.2,
             }}
           >
             {tools.map((tool) => (
               <motion.span
                 className="tool-item"
                 key={tool.name}
-                variants={fadeUp}
+                variants={revealVariant}
                 whileHover={
-                  shouldReduceMotion
+                  isMobile || shouldReduceMotion
                     ? undefined
                     : {
                         y: -5,
@@ -643,5 +732,3 @@ export default function Skills() {
     </section>
   );
 }
-
-

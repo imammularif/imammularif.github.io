@@ -1213,3 +1213,96 @@
     invert(27%) sepia(92%) saturate(1800%)
     hue-rotate(205deg) brightness(95%) !important;
 }
+
+
+
+/* ========================================
+   MOBILE — STABLE FADE ONLY
+   Disable movement and transform animations
+======================================== */
+
+@media (max-width: 768px) {
+  /* Prevent card hover movement on touch devices */
+
+  .skills-mobile-mode .skill-card,
+  .skills-mobile-mode .skill-card:hover {
+    transform: none !important;
+    transition:
+      opacity 0.55s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease !important;
+  }
+
+  /* Keep skill icons stationary */
+
+  .skills-mobile-mode .skill-icon,
+  .skills-mobile-mode .skill-card:hover .skill-icon {
+    transform: none !important;
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease !important;
+  }
+
+  /* Remove tag hover movement */
+
+  .skills-mobile-mode .skill-tags span,
+  .skills-mobile-mode .skill-tags span:hover {
+    transform: none !important;
+    transition:
+      color 0.25s ease,
+      border-color 0.25s ease,
+      background 0.25s ease,
+      box-shadow 0.25s ease !important;
+  }
+
+  /* Keep tool items stable */
+
+  .skills-mobile-mode .tool-item,
+  .skills-mobile-mode .tool-item:hover {
+    transform: none !important;
+    transition:
+      color 0.25s ease,
+      border-color 0.25s ease,
+      background 0.25s ease,
+      box-shadow 0.25s ease !important;
+  }
+
+  .skills-mobile-mode .tool-icon-wrapper,
+  .skills-mobile-mode .tool-item:hover .tool-icon-wrapper {
+    transform: none !important;
+  }
+
+  .skills-mobile-mode .tool-brand-icon,
+  .skills-mobile-mode .tool-item:hover .tool-brand-icon {
+    transform: none !important;
+  }
+
+  /* Prevent accidental transform from nested motion elements */
+
+  .skills-mobile-mode .skills-heading,
+  .skills-mobile-mode .skills-grid,
+  .skills-mobile-mode .skill-proficiency,
+  .skills-mobile-mode .tools-section,
+  .skills-mobile-mode .tools-list {
+    transform: none;
+  }
+
+  /* Disable unnecessary GPU transform hints */
+
+  .skills-mobile-mode .skills-parallax-layer {
+    will-change: auto;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE — EXTRA STABILITY
+======================================== */
+
+@media (max-width: 380px) {
+  .skills-mobile-mode .skill-card,
+  .skills-mobile-mode .tool-item {
+    transform: none !important;
+  }
+}
+

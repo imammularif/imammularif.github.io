@@ -155,8 +155,8 @@ export default function Certificates() {
     visible: {
       opacity: 1,
       transition: {
-        duration: 0.55,
-        ease: "easeOut",
+        duration: 0.8,
+        ease: "linear",
       },
     },
   };

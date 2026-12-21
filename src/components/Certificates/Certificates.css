@@ -694,3 +694,27 @@
   }
 }
 
+
+/* ========================================
+   MOBILE — SMOOTH FADE PERFORMANCE
+======================================== */
+
+@media (max-width: 768px) {
+  .certificates-mobile-mode .certificate-group {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    transition:
+      opacity 0.8s linear,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease !important;
+  }
+
+  .certificates-mobile-mode .certificate-group::before {
+    transition: none;
+  }
+
+  .certificates-mobile-mode .certificates-parallax-layer::after {
+    animation: none;
+  }
+}

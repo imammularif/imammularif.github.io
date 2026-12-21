@@ -11,6 +11,9 @@
   color: var(--text-primary);
   background: var(--certificates-background);
   transition: background 0.4s ease;
+
+  --certificates-grid-color: rgba(96, 165, 250, 0.055);
+  --certificates-meteor-color: rgba(34, 211, 238, 0.65);
 }
 
 /* ========================================
@@ -55,6 +58,9 @@
   --certificates-glow-secondary: rgba(8, 145, 178, 0.09);
   --certificates-card-glow: rgba(59, 130, 246, 0.07);
   --certificates-hover-glow: rgba(59, 130, 246, 0.10);
+
+  --certificates-grid-color: rgba(37, 99, 235, 0.055);
+  --certificates-meteor-color: rgba(8, 145, 178, 0.48);
 }
 
 /* ========================================
@@ -97,6 +103,7 @@
   inset: -10%;
   z-index: 0;
   pointer-events: none;
+
   background:
     radial-gradient(
       circle at 20% 35%,
@@ -108,7 +115,112 @@
       rgba(34, 211, 238, 0.06),
       transparent 32%
     );
+
   will-change: transform;
+}
+
+/* ========================================
+   BLUEPRINT GRID
+======================================== */
+
+.certificates-parallax-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      var(--certificates-grid-color) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      var(--certificates-grid-color) 1px,
+      transparent 1px
+    );
+
+  background-size: 48px 48px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 15%,
+    black 85%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 15%,
+    black 85%,
+    transparent 100%
+  );
+
+  opacity: 0.85;
+}
+
+/* ========================================
+   MOVING METEOR / LIGHT STREAKS
+======================================== */
+
+.certificates-parallax-layer::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+
+  background:
+    linear-gradient(
+      115deg,
+      transparent 0%,
+      transparent 44%,
+      var(--certificates-meteor-color) 49.8%,
+      rgba(96, 165, 250, 0.12) 50%,
+      transparent 50.5%,
+      transparent 100%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 0%,
+      transparent 72%,
+      var(--certificates-meteor-color) 73%,
+      rgba(34, 211, 238, 0.10) 73.2%,
+      transparent 73.6%,
+      transparent 100%
+    );
+
+  background-size:
+    700px 700px,
+    950px 950px;
+
+  background-repeat: no-repeat;
+
+  opacity: 0;
+  animation: certificatesMeteorSweep 16s linear infinite;
+}
+
+@keyframes certificatesMeteorSweep {
+  0% {
+    transform: translate3d(-12%, -10%, 0);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.55;
+  }
+
+  55% {
+    opacity: 0.35;
+  }
+
+  85% {
+    opacity: 0.15;
+  }
+
+  100% {
+    transform: translate3d(12%, 10%, 0);
+    opacity: 0;
+  }
 }
 
 /* ========================================
@@ -167,13 +279,18 @@
   min-width: 0;
   margin-bottom: 20px;
   padding: 24px;
+
   border: 1px solid var(--border-color);
   border-radius: 20px;
+
   background: var(--bg-card);
+
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+
   box-shadow:
     0 10px 30px rgba(0, 0, 0, 0.045);
+
   transition:
     transform 0.35s ease,
     border-color 0.35s ease,
@@ -187,14 +304,17 @@
   position: absolute;
   inset: 0;
   z-index: -1;
+
   border-radius: inherit;
   pointer-events: none;
+
   background:
     radial-gradient(
       circle at 10% 0%,
       var(--certificates-card-glow),
       transparent 55%
     );
+
   opacity: 0.65;
   transition: opacity 0.35s ease;
 }
@@ -206,15 +326,19 @@
   position: absolute;
   top: 0;
   left: 8%;
+
   width: 84%;
   height: 1px;
+
   pointer-events: none;
+
   background: linear-gradient(
     90deg,
     transparent,
     rgba(96, 165, 250, 0.38),
     transparent
   );
+
   opacity: 0.45;
 }
 
@@ -232,7 +356,9 @@
 
 .certificate-group:hover {
   transform: translateY(-4px);
+
   border-color: rgba(96, 165, 250, 0.45);
+
   box-shadow:
     0 16px 38px rgba(37, 99, 235, 0.09),
     0 0 28px var(--certificates-hover-glow),
@@ -250,10 +376,15 @@
 .certificate-group-header {
   position: relative;
   z-index: 1;
+
   display: flex;
   align-items: center;
   gap: 12px;
+
   margin-bottom: 20px;
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid var(--border-color);
 }
 
 .certificate-index {
@@ -267,15 +398,20 @@
 .certificate-icon {
   width: 42px;
   height: 42px;
+
   display: grid;
   place-items: center;
   flex-shrink: 0;
+
   border: 1px solid var(--border-color);
   border-radius: 13px;
+
   color: var(--accent-secondary);
   background: var(--bg-card);
+
   box-shadow:
     0 5px 18px rgba(37, 99, 235, 0.07);
+
   transition:
     transform 0.3s ease,
     border-color 0.3s ease,
@@ -285,8 +421,10 @@
 
 .certificate-group:hover .certificate-icon {
   transform: translateY(-2px);
+
   border-color: var(--accent);
   background: rgba(37, 99, 235, 0.07);
+
   box-shadow:
     0 7px 20px rgba(37, 99, 235, 0.13),
     0 0 16px rgba(34, 211, 238, 0.08);
@@ -306,6 +444,7 @@
 .certificate-items {
   position: relative;
   z-index: 1;
+
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -313,17 +452,24 @@
 
 .certificate-item {
   position: relative;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+
   min-width: 0;
   overflow: hidden;
+
   padding: 14px 15px;
+
   border: 1px solid var(--border-color);
   border-radius: 13px;
+
   background: rgba(255, 255, 255, 0.015);
+
   text-decoration: none;
+
   transition:
     transform 0.3s ease,
     border-color 0.3s ease,
@@ -339,15 +485,20 @@
 
 .certificate-item:hover {
   transform: translateX(4px);
+
   border-color: rgba(96, 165, 250, 0.6);
   background: rgba(37, 99, 235, 0.055);
+
   box-shadow:
     0 7px 20px rgba(37, 99, 235, 0.07),
     0 0 14px rgba(34, 211, 238, 0.045);
 }
 
+/* ITEM INFORMATION */
+
 .certificate-item-info {
   min-width: 0;
+  flex: 1;
 }
 
 .certificate-item-info h4 {
@@ -356,6 +507,9 @@
   font-size: 0.9rem;
   line-height: 1.5;
   font-weight: 600;
+
+  padding-bottom: 8px;
+
   transition: color 0.25s ease;
 }
 
@@ -364,19 +518,27 @@
 }
 
 .certificate-item-info p {
-  margin-top: 5px;
+  margin-top: 8px;
+  padding-top: 8px;
+
+  border-top: 1px solid var(--border-color);
+
   color: var(--text-muted);
   font-size: 0.78rem;
   line-height: 1.5;
 }
 
-/* ARROW */
+/* ========================================
+   ARROW
+======================================== */
 
 .certificate-arrow {
   display: grid;
   place-items: center;
   flex-shrink: 0;
+
   color: var(--accent-secondary);
+
   transition:
     transform 0.3s ease,
     color 0.3s ease;
@@ -414,6 +576,7 @@
 
   .certificate-group-header {
     gap: 10px;
+    padding-bottom: 14px;
   }
 
   .certificate-item {
@@ -448,7 +611,8 @@
   .certificate-item,
   .certificate-item-info h4,
   .certificate-arrow,
-  .certificates-parallax-layer {
+  .certificates-parallax-layer,
+  .certificates-parallax-layer::after {
     transition: none;
     animation: none;
     will-change: auto;

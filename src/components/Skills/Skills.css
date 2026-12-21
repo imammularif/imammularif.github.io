@@ -1,6 +1,6 @@
 
 /* ========================================
-   SKILLS SECTION — DEEP BLUE + AMBIENT GLOW
+   SKILLS SECTION — BLUEPRINT + PARALLAX
 ======================================== */
 
 .skills-section {
@@ -17,8 +17,6 @@
    THEME COLORS
 ======================================== */
 
-/* DARK MODE */
-
 .app.theme-dark .skills-section {
   --skills-background:
     radial-gradient(circle at 85% 35%, rgba(8, 145, 178, 0.12), transparent 32%),
@@ -28,9 +26,12 @@
   --skills-orb-secondary: rgba(37, 99, 235, 0.15);
   --skills-card-glow: rgba(37, 99, 235, 0.14);
   --skills-card-border-hover: rgba(59, 130, 246, 0.65);
-}
 
-/* LIGHT MODE */
+  --skills-grid-color: rgba(96, 165, 250, 0.055);
+  --skills-line-color: rgba(34, 211, 238, 0.65);
+  --skills-panel-background: rgba(96, 165, 250, 0.035);
+  --skills-divider: rgba(96, 165, 250, 0.18);
+}
 
 .app.theme-light .skills-section {
   --skills-background:
@@ -41,72 +42,93 @@
   --skills-orb-secondary: rgba(59, 130, 246, 0.1);
   --skills-card-glow: rgba(59, 130, 246, 0.09);
   --skills-card-border-hover: rgba(37, 99, 235, 0.45);
+
+  --skills-grid-color: rgba(37, 99, 235, 0.055);
+  --skills-line-color: rgba(8, 145, 178, 0.48);
+  --skills-panel-background: rgba(59, 130, 246, 0.035);
+  --skills-divider: rgba(37, 99, 235, 0.16);
+}
+
+/* ========================================
+   BLUEPRINT GRID
+======================================== */
+
+.skills-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(var(--skills-grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--skills-grid-color) 1px, transparent 1px);
+
+  background-size: 48px 48px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 10%,
+    black 88%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 10%,
+    black 88%,
+    transparent 100%
+  );
+}
+
+/* ========================================
+   MOVING LIGHT STREAKS
+======================================== */
+
+.skills-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(59, 130, 246, 0.025) 30%,
+      var(--skills-line-color) 50%,
+      rgba(59, 130, 246, 0.025) 70%,
+      transparent
+    ),
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(96, 165, 250, 0.5) 50%,
+      transparent
+    );
+
+  background-repeat: no-repeat;
+  background-size: 180% 1px, 150% 1px;
+  background-position: -100% 30%, 100% 76%;
+
+  animation: skillsBlueprintSweep 14s linear infinite;
+}
+
+@keyframes skillsBlueprintSweep {
+  0% {
+    background-position: -100% 30%, 100% 76%;
+  }
+
+  100% {
+    background-position: 100% 30%, -150% 76%;
+  }
 }
 
 /* ========================================
    AMBIENT BACKGROUND GLOW
-======================================== */
-
-.skills-section::before,
-.skills-section::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  border-radius: 50%;
-  filter: blur(110px);
-  pointer-events: none;
-}
-
-.skills-section::before {
-  width: 430px;
-  height: 430px;
-  top: 8%;
-  right: -220px;
-  background: var(--skills-orb);
-}
-
-.skills-section::after {
-  width: 340px;
-  height: 340px;
-  left: -180px;
-  bottom: -8%;
-  background: var(--skills-orb-secondary);
-}
-
-/* ADDITIONAL CENTER GLOW */
-
-.skills-ambient-glow {
-  position: absolute;
-  z-index: 0;
-  top: 35%;
-  left: 50%;
-  width: min(900px, 100%);
-  height: 650px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-
-  background: radial-gradient(
-    ellipse,
-    rgba(37, 99, 235, 0.075),
-    rgba(34, 211, 238, 0.035) 42%,
-    transparent 72%
-  );
-
-  filter: blur(75px);
-  pointer-events: none;
-}
-
-.app.theme-light .skills-ambient-glow {
-  background: radial-gradient(
-    ellipse,
-    rgba(59, 130, 246, 0.055),
-    rgba(8, 145, 178, 0.025) 42%,
-    transparent 72%
-  );
-}
-
-/* ========================================
-   PARALLAX BACKGROUND
 ======================================== */
 
 .skills-parallax-layer {
@@ -119,6 +141,31 @@
   background:
     radial-gradient(circle at 18% 25%, rgba(37, 99, 235, 0.055), transparent 30%),
     radial-gradient(circle at 82% 70%, rgba(34, 211, 238, 0.045), transparent 32%);
+}
+
+.skills-parallax-layer::before,
+.skills-parallax-layer::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+}
+
+.skills-parallax-layer::before {
+  width: 430px;
+  height: 430px;
+  top: 8%;
+  right: -220px;
+  background: var(--skills-orb);
+}
+
+.skills-parallax-layer::after {
+  width: 340px;
+  height: 340px;
+  left: -180px;
+  bottom: -8%;
+  background: var(--skills-orb-secondary);
 }
 
 /* ========================================
@@ -176,8 +223,10 @@
 .skill-card {
   position: relative;
   isolation: isolate;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  padding: 28px;
+  padding: 27px;
   overflow: hidden;
 
   border: 1px solid var(--border-color);
@@ -197,14 +246,13 @@
     box-shadow 0.35s ease;
 }
 
-/* CARD INNER GLOW */
-
 .skill-card::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
   border-radius: inherit;
+  pointer-events: none;
 
   background: radial-gradient(
     circle at 0% 0%,
@@ -213,12 +261,9 @@
     transparent 70%
   );
 
-  opacity: 0.45;
+  opacity: 0.5;
   transition: opacity 0.4s ease;
-  pointer-events: none;
 }
-
-/* CARD TOP EDGE */
 
 .skill-card::after {
   content: "";
@@ -241,8 +286,6 @@
   transition: opacity 0.35s ease;
   pointer-events: none;
 }
-
-/* CARD HOVER */
 
 .skill-card:hover {
   transform: translateY(-6px);
@@ -270,55 +313,22 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-bottom: 24px;
+
+  margin-bottom: 15px;
+  padding-bottom: 17px;
+
+  border-bottom: 1px solid var(--skills-divider);
 }
 
-/* ========================================
-   SKILL ICON
-======================================== */
-
-.skill-icon {
-  position: relative;
-  isolation: isolate;
-  width: 44px;
-  height: 44px;
-
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-
-  border: 1px solid rgba(96, 165, 250, 0.14);
-  border-radius: 13px;
-  background: rgba(96, 165, 250, 0.12);
-  color: var(--accent);
-
-  box-shadow: 0 0 0 rgba(59, 130, 246, 0);
-
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.3s ease;
+.skill-card-heading > div {
+  min-width: 0;
 }
-
-.skill-card:hover .skill-icon {
-  background: rgba(96, 165, 250, 0.2);
-  border-color: rgba(96, 165, 250, 0.35);
-
-  box-shadow:
-    0 0 16px rgba(59, 130, 246, 0.15),
-    0 0 25px rgba(34, 211, 238, 0.07);
-}
-
-/* ========================================
-   CARD TITLE & NUMBER
-======================================== */
 
 .skill-card-heading h3 {
   margin: 0;
   color: var(--text-primary);
-  font-size: 17px;
-  line-height: 1.4;
+  font-size: 16px;
+  line-height: 1.45;
 }
 
 .skill-number {
@@ -331,26 +341,109 @@
 }
 
 /* ========================================
-   SKILL DESCRIPTION
+   SKILL ICON
 ======================================== */
 
-.skill-description {
-  margin-bottom: 22px;
-  color: var(--text-secondary);
-  font-size: 13px;
-  line-height: 1.8;
+.skill-icon {
+  position: relative;
+  isolation: isolate;
+  width: 46px;
+  height: 46px;
+
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  border-radius: 13px;
+  background: rgba(96, 165, 250, 0.12);
+  color: var(--accent);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.skill-card:hover .skill-icon {
+  background: rgba(96, 165, 250, 0.2);
+  border-color: rgba(96, 165, 250, 0.4);
+
+  box-shadow:
+    0 0 16px rgba(59, 130, 246, 0.15),
+    0 0 25px rgba(34, 211, 238, 0.07);
 }
 
 /* ========================================
-   SKILL TAGS — ORDERED GRID
+   SKILL DESCRIPTION
+   DIVIDER BETWEEN DESCRIPTION & SKILLS
+======================================== */
+
+.skill-description {
+  position: relative;
+
+  margin: 0;
+  padding: 0 0 18px;
+
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.85;
+
+  border-bottom: 1px solid var(--skills-divider);
+}
+
+/* ========================================
+   SKILL TAG PANEL
 ======================================== */
 
 .skill-tags {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 9px;
+
   width: 100%;
   min-width: 0;
+
+  margin-top: 18px;
+  padding: 14px;
+
+  border: 1px solid var(--skills-divider);
+  border-radius: 13px;
+
+  background: var(--skills-panel-background);
+}
+
+.skill-tags::before {
+  content: "CORE SKILLS";
+  grid-column: 1 / -1;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 3px;
+
+  color: var(--accent-secondary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.skill-tags::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  right: 14px;
+
+  width: 30px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--skills-line-color)
+  );
 }
 
 .skill-tags span {
@@ -363,18 +456,18 @@
 
   width: 100%;
   min-width: 0;
-  min-height: 38px;
-  padding: 8px 10px;
+  min-height: 37px;
+  padding: 8px 9px;
 
   border: 1px solid var(--border-color);
-  border-radius: 9px;
+  border-radius: 8px;
 
   color: var(--text-secondary);
-  background: rgba(148, 163, 184, 0.035);
+  background: var(--bg-card);
 
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.45;
   text-align: center;
   overflow-wrap: anywhere;
 
@@ -388,7 +481,7 @@
 .skill-tags span:hover {
   color: var(--accent);
   border-color: var(--accent);
-  background: rgba(96, 165, 250, 0.08);
+  background: rgba(96, 165, 250, 0.09);
 
   box-shadow: 0 0 12px rgba(59, 130, 246, 0.09);
 }
@@ -402,7 +495,6 @@
   isolation: isolate;
 
   width: 100%;
-  max-width: 100%;
   margin: 65px auto 75px;
   padding: 32px;
   overflow: hidden;
@@ -424,8 +516,6 @@
     background 0.35s ease;
 }
 
-/* PROFICIENCY INNER GLOW */
-
 .skill-proficiency::before {
   content: "";
   position: absolute;
@@ -443,8 +533,6 @@
   opacity: 0.65;
   pointer-events: none;
 }
-
-/* PROFICIENCY TOP EDGE */
 
 .skill-proficiency::after {
   content: "";
@@ -474,8 +562,6 @@
     0 16px 40px rgba(37, 99, 235, 0.10),
     0 0 22px rgba(59, 130, 246, 0.075);
 }
-
-/* PROFICIENCY CONTENT */
 
 .skill-proficiency-heading,
 .skill-proficiency-list {
@@ -568,8 +654,6 @@
     0 0 18px rgba(34, 211, 238, 0.10);
 }
 
-/* MOVING LIGHT */
-
 .skill-proficiency-fill::after {
   content: "";
   position: absolute;
@@ -607,8 +691,6 @@
   }
 }
 
-/* GLOWING STAR AT BAR END */
-
 .skill-proficiency-fill::before {
   content: "";
   position: absolute;
@@ -632,10 +714,8 @@
 }
 
 @keyframes skillStarTwinkle {
-  0%,
-  100% {
+  0%, 100% {
     opacity: 0.65;
-
     box-shadow:
       0 0 4px #ffffff,
       0 0 8px #60a5fa,
@@ -644,7 +724,6 @@
 
   50% {
     opacity: 1;
-
     box-shadow:
       0 0 7px #ffffff,
       0 0 14px #60a5fa,
@@ -683,42 +762,43 @@
   line-height: 1.8;
 }
 
-/* TOOLS LIST — ORDERED GRID */
+/* ========================================
+   TOOLS GRID
+======================================== */
 
 .tools-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: 13px;
   width: 100%;
 }
 
-.tools-list span {
+/* ========================================
+   INDIVIDUAL TOOL ITEM
+======================================== */
+
+.tool-item {
   position: relative;
   isolation: isolate;
 
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  gap: 12px;
 
   min-width: 0;
-  min-height: 46px;
-  padding: 10px 12px;
+  min-height: 62px;
+  padding: 13px 16px;
   overflow: hidden;
 
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 13px;
 
   color: var(--text-secondary);
   background: var(--bg-card);
 
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
-  text-align: center;
-  overflow-wrap: anywhere;
 
   transition:
     transform 0.25s ease,
@@ -728,16 +808,129 @@
     box-shadow 0.25s ease;
 }
 
-/* TOOL HOVER */
+.tool-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 1px;
 
-.tools-list span:hover {
-  color: var(--accent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--skills-line-color),
+    transparent
+  );
+
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tool-item:hover {
+  color: var(--text-primary);
   border-color: var(--skills-card-border-hover);
   background: rgba(96, 165, 250, 0.08);
 
   box-shadow:
     0 8px 20px rgba(37, 99, 235, 0.09),
     0 0 14px rgba(34, 211, 238, 0.045);
+}
+
+.tool-item:hover::before {
+  opacity: 1;
+}
+
+/* ========================================
+   BRAND ICON WRAPPER
+======================================== */
+
+.tool-icon-wrapper {
+  position: relative;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+
+  border-radius: 9px;
+  background: rgba(96, 165, 250, 0.07);
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tool-item:hover .tool-icon-wrapper {
+  transform: scale(1.08);
+
+  background: rgba(96, 165, 250, 0.13);
+
+  box-shadow:
+    0 0 12px rgba(59, 130, 246, 0.12);
+}
+
+/* ========================================
+   ACTUAL BRAND LOGO
+======================================== */
+
+.tool-brand-icon {
+  display: block;
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.tool-item:hover .tool-brand-icon {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 5px rgba(96, 165, 250, 0.25));
+}
+
+/* ========================================
+   FALLBACK ICON
+======================================== */
+
+.tool-icon-fallback {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  color: var(--accent);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* ========================================
+   TOOL NAME
+======================================== */
+
+.tool-name {
+  display: block;
+  min-width: 0;
+
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+
+  text-align: left;
+  overflow-wrap: anywhere;
+
+  transition: color 0.25s ease;
+}
+
+.tool-item:hover .tool-name {
+  color: var(--text-primary);
 }
 
 /* ========================================
@@ -751,6 +944,15 @@
 
   .skills-grid {
     gap: 22px;
+  }
+
+  .tools-list {
+    gap: 15px;
+  }
+
+  .tool-item {
+    min-height: 66px;
+    padding: 14px 18px;
   }
 }
 
@@ -769,6 +971,10 @@
 }
 
 @media (max-width: 768px) {
+  .skills-section {
+    padding: 90px 24px;
+  }
+
   .skill-proficiency {
     padding: 24px 20px;
     margin: 45px auto 55px;
@@ -780,11 +986,6 @@
 
   .skill-proficiency-list {
     gap: 20px;
-  }
-
-  .skills-ambient-glow {
-    width: 120%;
-    height: 500px;
   }
 }
 
@@ -806,9 +1007,19 @@
     padding: 23px;
   }
 
+  .skill-card-heading {
+    gap: 12px;
+    padding-bottom: 15px;
+  }
+
+  .skill-description {
+    padding-bottom: 16px;
+  }
+
   .skill-tags {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+    padding: 13px;
+    margin-top: 16px;
   }
 
   .skill-tags span {
@@ -817,23 +1028,16 @@
     font-size: 10px;
   }
 
-  .skills-section::before {
+  .skills-parallax-layer::before {
     width: 280px;
     height: 280px;
     right: -150px;
   }
 
-  .skills-section::after {
+  .skills-parallax-layer::after {
     width: 240px;
     height: 240px;
     left: -130px;
-  }
-
-  .skills-ambient-glow {
-    top: 30%;
-    width: 140%;
-    height: 420px;
-    filter: blur(60px);
   }
 
   .skill-proficiency {
@@ -868,10 +1072,24 @@
     gap: 9px;
   }
 
-  .tools-list span {
-    min-height: 42px;
-    padding: 9px 8px;
-    font-size: 11px;
+  .tool-item {
+    min-height: 55px;
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .tool-icon-wrapper {
+    width: 28px;
+    height: 28px;
+  }
+
+  .tool-brand-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tool-name {
+    font-size: 10.5px;
   }
 }
 
@@ -891,14 +1109,21 @@
 
   .skill-card-heading {
     gap: 11px;
+    padding-bottom: 14px;
   }
 
   .skill-card-heading h3 {
     font-size: 15px;
   }
 
+  .skill-description {
+    padding-bottom: 14px;
+  }
+
   .skill-tags {
     gap: 7px;
+    padding: 11px;
+    margin-top: 14px;
   }
 
   .skill-tags span {
@@ -910,8 +1135,23 @@
     gap: 7px;
   }
 
-  .tools-list span {
-    font-size: 10px;
+  .tool-item {
+    gap: 7px;
+    padding: 9px 8px;
+  }
+
+  .tool-icon-wrapper {
+    width: 25px;
+    height: 25px;
+  }
+
+  .tool-brand-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .tool-name {
+    font-size: 9.5px;
   }
 }
 
@@ -920,6 +1160,10 @@
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  .skills-section::after {
+    animation: none !important;
+  }
+
   .skills-parallax-layer {
     will-change: auto;
   }
@@ -927,18 +1171,45 @@
   .skill-card,
   .skill-icon,
   .skill-tags span,
-  .tools-list span,
+  .tool-item,
+  .tool-icon-wrapper,
+  .tool-brand-icon,
   .skill-proficiency {
     transition: none !important;
   }
 
   .skill-card:hover,
-  .tools-list span:hover {
+  .tool-item:hover {
     transform: none;
   }
 
   .skill-proficiency-fill::after,
   .skill-proficiency-fill::before {
-    animation: none;
+    animation: none !important;
   }
+}
+
+
+
+/* ========================================
+   GITHUB ICON — THEME ADAPTIVE
+======================================== */
+
+/* DARK MODE */
+.app.theme-dark .github-brand-icon {
+  filter: none;
+}
+
+/* LIGHT MODE */
+.app.theme-light .github-brand-icon {
+  filter: brightness(0) saturate(100%) !important;
+}
+
+/* LIGHT MODE HOVER */
+.app.theme-light
+.tool-item:hover
+.github-brand-icon {
+  filter: brightness(0) saturate(100%)
+    invert(27%) sepia(92%) saturate(1800%)
+    hue-rotate(205deg) brightness(95%) !important;
 }

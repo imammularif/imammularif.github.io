@@ -1,5 +1,5 @@
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import {
   motion,
   useScroll,
@@ -23,6 +23,10 @@ import {
 } from "lucide-react";
 
 import "./Skills.css";
+
+/* ========================================
+   CORE SKILL GROUPS
+======================================== */
 
 const skillGroups = [
   {
@@ -135,55 +139,43 @@ const skillGroups = [
   },
 ];
 
+/* ========================================
+   PROFICIENCY DATA
+======================================== */
+
 const proficiencyGroups = [
-  {
-    title: "Application Support & Incident Management",
-    score: 85,
-  },
-  {
-    title: "Digital Banking & Payment Operations",
-    score: 80,
-  },
-  {
-    title: "Database & SQL",
-    score: 75,
-  },
-  {
-    title: "Data Analytics & Processing",
-    score: 75,
-  },
-  {
-    title: "Product & Technical Collaboration",
-    score: 78,
-  },
-  {
-    title: "Data Quality & Validation",
-    score: 82,
-  },
-  {
-    title: "Technical Documentation & Process Improvement",
-    score: 80,
-  },
-  {
-    title: "Web Development & Prototyping",
-    score: 70,
-  },
+  { title: "Application Support & Incident Management", score: 85 },
+  { title: "Digital Banking & Payment Operations", score: 80 },
+  { title: "Database & SQL", score: 75 },
+  { title: "Data Analytics & Processing", score: 75 },
+  { title: "Product & Technical Collaboration", score: 78 },
+  { title: "Data Quality & Validation", score: 82 },
+  { title: "Technical Documentation & Process Improvement", score: 80 },
+  { title: "Web Development & Prototyping", score: 70 },
 ];
 
+/* ========================================
+   TOOLS & TECHNOLOGIES
+======================================== */
+
 const tools = [
-  "PostgreSQL",
-  "Microsoft SQL Server",
-  "MySQL",
-  "DBeaver",
-  "Grafana",
-  "Jira",
-  "Confluence",
-  "Python",
-  "Microsoft Excel",
-  "Google Looker Studio",
-  "Figma",
-  "Git & GitHub",
+  { name: "PostgreSQL", slug: "postgresql", color: "4169E1" },
+  { name: "Microsoft SQL Server", slug: "microsoftsqlserver", color: "CC2927" },
+  { name: "MySQL", slug: "mysql", color: "4479A1" },
+  { name: "DBeaver", slug: "dbeaver", color: "382923" },
+  { name: "Grafana", slug: "grafana", color: "F46800" },
+  { name: "Jira", slug: "jira", color: "2684FF" },
+  { name: "Confluence", slug: "confluence", color: "1868DB" },
+  { name: "Python", slug: "python", color: "3776AB" },
+  { name: "Microsoft Excel", slug: "microsoftexcel", color: "217346" },
+  { name: "Google Looker Studio", slug: "looker", color: "4285F4" },
+  { name: "Figma", slug: "figma", color: "F24E1E" },
+  { name: "Git & GitHub", slug: "github", color: "FFFFFF" },
 ];
+
+/* ========================================
+   ANIMATION VARIANTS
+======================================== */
 
 const fadeUp = {
   hidden: {
@@ -258,10 +250,7 @@ function SkillProficiencyRow({
   ]);
 
   return (
-    <div
-      className="skill-proficiency-item"
-      ref={rowRef}
-    >
+    <div className="skill-proficiency-item" ref={rowRef}>
       <div className="skill-proficiency-label">
         <span>{item.title}</span>
 
@@ -304,6 +293,41 @@ function SkillProficiencyRow({
 }
 
 /* ========================================
+   TOOLS BRAND ICON
+======================================== */
+
+function ToolBrandIcon({ tool }) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  const iconUrl = `https://cdn.simpleicons.org/${tool.slug}/${tool.color}`;
+  const isGitHub = tool.slug === "github";
+
+  return (
+    <span
+      className={`tool-icon-wrapper ${
+        isGitHub ? "github-icon-wrapper" : ""
+      }`}
+    >
+      {!imageFailed ? (
+        <img
+          src={iconUrl}
+          alt=""
+          className={`tool-brand-icon ${
+            isGitHub ? "github-brand-icon" : ""
+          }`}
+          loading="lazy"
+          onError={() => setImageFailed(true)}
+        />
+      ) : (
+        <span className="tool-icon-fallback">
+          {tool.name.charAt(0)}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/* ========================================
    SKILLS SECTION
 ======================================== */
 
@@ -316,7 +340,7 @@ export default function Skills() {
     offset: ["start end", "end start"],
   });
 
-  // PARALLAX VALUES
+  /* PARALLAX VALUES */
 
   const backgroundRaw = useTransform(
     scrollYProgress,
@@ -348,7 +372,7 @@ export default function Skills() {
     shouldReduceMotion ? [0, 0] : [65, -55]
   );
 
-  // SMOOTH SPRING MOVEMENT
+  /* SMOOTH SPRING MOVEMENT */
 
   const backgroundY = useSpring(backgroundRaw, {
     stiffness: 45,
@@ -391,7 +415,6 @@ export default function Skills() {
       />
 
       <div className="skills-container">
-
         {/* SECTION HEADING */}
 
         <motion.div
@@ -414,7 +437,10 @@ export default function Skills() {
           </h2>
 
           <p>
-            Professional competencies and technical capabilities developed through hands-on experience in digital banking, telecommunications, product operations, data management, and continuous learning.
+            Professional competencies and technical capabilities
+            developed through hands-on experience in digital banking,
+            telecommunications, product operations, data management,
+            and continuous learning.
           </p>
         </motion.div>
 
@@ -444,9 +470,7 @@ export default function Skills() {
                     ? undefined
                     : {
                         y: -7,
-                        transition: {
-                          duration: 0.25,
-                        },
+                        transition: { duration: 0.25 },
                       }
                 }
               >
@@ -461,9 +485,7 @@ export default function Skills() {
                             rotate: 8,
                           }
                     }
-                    transition={{
-                      duration: 0.25,
-                    }}
+                    transition={{ duration: 0.25 }}
                   >
                     <Icon size={22} />
                   </motion.div>
@@ -490,9 +512,7 @@ export default function Skills() {
                           ? undefined
                           : { y: -3 }
                       }
-                      transition={{
-                        duration: 0.2,
-                      }}
+                      transition={{ duration: 0.2 }}
                     >
                       {skill}
                     </motion.span>
@@ -536,7 +556,10 @@ export default function Skills() {
               </h3>
 
               <p>
-                A self-assessed overview of professional competencies and technical capabilities based on practical experience, project contributions, and continuous learning.
+                A self-assessed overview of professional competencies
+                and technical capabilities based on practical
+                experience, project contributions, and continuous
+                learning.
               </p>
             </div>
 
@@ -594,7 +617,8 @@ export default function Skills() {
           >
             {tools.map((tool) => (
               <motion.span
-                key={tool}
+                className="tool-item"
+                key={tool.name}
                 variants={fadeUp}
                 whileHover={
                   shouldReduceMotion
@@ -604,16 +628,17 @@ export default function Skills() {
                         scale: 1.04,
                       }
                 }
-                transition={{
-                  duration: 0.2,
-                }}
+                transition={{ duration: 0.2 }}
               >
-                {tool}
+                <ToolBrandIcon tool={tool} />
+
+                <span className="tool-name">
+                  {tool.name}
+                </span>
               </motion.span>
             ))}
           </motion.div>
         </motion.div>
-
       </div>
     </section>
   );

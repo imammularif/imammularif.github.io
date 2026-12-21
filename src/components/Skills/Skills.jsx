@@ -229,6 +229,7 @@ const mobileFadeContainer = {
 
 /* ========================================
    ANIMATED SKILL PROFICIENCY ROW
+   Smooth transform-based progress animation
 ======================================== */
 
 function SkillProficiencyRow({
@@ -240,9 +241,10 @@ function SkillProficiencyRow({
 
   const isInView = useInView(rowRef, {
     once: true,
-    amount: 0.5,
+    amount: 0.35,
   });
 
+  // Numeric counter
   const count = useMotionValue(
     shouldReduceMotion ? item.score : 0
   );
@@ -252,27 +254,55 @@ function SkillProficiencyRow({
     (value) => `${Math.round(value)}%`
   );
 
+  // Progress value: 0 to 1
+  const fillProgress = useMotionValue(
+    shouldReduceMotion ? 1 : 0
+  );
+
   useEffect(() => {
     if (!isInView) return;
 
     if (shouldReduceMotion) {
       count.set(item.score);
+      fillProgress.set(1);
       return;
     }
 
-    const controls = animate(count, item.score, {
-      duration: 1.2,
-      delay: index * 0.12,
-      ease: [0.22, 1, 0.36, 1],
-    });
+    const delay = index * 0.09;
 
-    return () => controls.stop();
+    // Animate percentage counter
+    const counterAnimation = animate(
+      count,
+      item.score,
+      {
+        duration: 1.25,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      }
+    );
+
+    // Animate progress using transform value
+    const progressAnimation = animate(
+      fillProgress,
+      item.score / 100,
+      {
+        duration: 1.45,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      }
+    );
+
+    return () => {
+      counterAnimation.stop();
+      progressAnimation.stop();
+    };
   }, [
     isInView,
     shouldReduceMotion,
     item.score,
     index,
     count,
+    fillProgress,
   ]);
 
   return (
@@ -295,22 +325,9 @@ function SkillProficiencyRow({
       >
         <motion.div
           className="skill-proficiency-fill"
-          initial={{
-            width: shouldReduceMotion
-              ? `${item.score}%`
-              : "0%",
-          }}
-          whileInView={{
-            width: `${item.score}%`,
-          }}
-          viewport={{
-            once: true,
-            amount: 0.5,
-          }}
-          transition={{
-            duration: 1.2,
-            delay: index * 0.12,
-            ease: [0.22, 1, 0.36, 1],
+          style={{
+            scaleX: fillProgress,
+            transformOrigin: "left center",
           }}
         />
       </div>
@@ -732,3 +749,5 @@ export default function Skills() {
     </section>
   );
 }
+
+

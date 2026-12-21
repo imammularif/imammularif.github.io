@@ -1,4 +1,5 @@
-# Imammul Arif - Personal Portfolio
+
+# Imammul Arif — Personal Portfolio
 
 A modern, responsive, and interactive personal portfolio website built to showcase my professional profile, career journey, technical expertise, selected projects, certifications, and achievements.
 
@@ -6,15 +7,15 @@ This project represents the latest evolution of my personal portfolio, building 
 
 ## Development Status
 
-**Completed - Final Release**
+**Completed — Final Release**
 
 The core portfolio development and major visual refinements have been completed.
 
 The final release features a refined visual identity, responsive layouts, dark and light themes, smooth animations, interactive components, and an integrated portfolio assistant.
 
-The website has undergone desktop and mobile testing, including iPhone, to review usability, responsive behavior, and interaction consistency. Minor responsive refinements may be addressed in future updates.
+The website has undergone desktop and mobile testing, including iPhone, to review usability, responsive behavior, and interaction consistency.
 
-Future updates may include new projects, additional professional experience, and content improvements.
+Future improvements may include minor refinements, additional projects, professional experience updates, and content enhancements.
 
 ## Live Website
 
@@ -50,7 +51,7 @@ Future updates may include new projects, additional professional experience, and
 - Animated statistics and counters.
 - Career and education journey, covering academic background, professional experience, and career development.
 - Technical skills and competencies showcase.
-- Overall Skill Proficiency indicators with animated percentage counters and progress bars.
+- Interactive Skill Proficiency indicators with animated percentage counters and progress bars.
 - Technology stack showcase.
 - Featured projects and portfolio showcases.
 - Certifications and achievements.
@@ -58,15 +59,15 @@ Future updates may include new projects, additional professional experience, and
 - Social media links with interactive hover effects.
 - Live WIB clock.
 
-### Ask Me - Interactive Portfolio Assistant
+### Ask Me — Interactive Portfolio Assistant
 
 - Guided topics and predefined responses.
 - Typewriter text animation for assistant messages.
-- Topic and follow-up interaction.
+- Topic-based and follow-up interactions.
 - Animated online status indicator.
 - Subtle interaction sounds for clicks and assistant responses.
 - Dedicated closing sound and automatic chat dismissal.
-- Options displayed after assistant messages finish typing.
+- Follow-up options displayed after assistant messages finish typing.
 
 ## Project Structure
 
@@ -78,10 +79,6 @@ imammularif.github.io/
 │
 ├── public/
 │   ├── IMG/
-│   │   ├── EDUCATION/
-│   │   │   ├── uty.png
-│   │   │   └── career-break.png
-│   │   │
 │   │   └── PROFILE/
 │   │       ├── profile-dark.png
 │   │       └── profile-light.jpeg
@@ -91,10 +88,6 @@ imammularif.github.io/
 │
 ├── src/
 │   ├── assets/
-│   │   ├── hero.png
-│   │   ├── react.svg
-│   │   └── vite.svg
-│   │
 │   ├── components/
 │   │   ├── Navbar/
 │   │   ├── Hero/
@@ -195,9 +188,9 @@ All major development milestones for this release have been completed.
 
 This repository represents the latest stage of my personal portfolio development:
 
-- **Portfolio 1.0** - My first personal portfolio website, introducing my professional profile and technical background.
-- **Portfolio 2.0** - A redesigned version with improved visual presentation, structure, and content organization.
-- **Personal Portfolio (React)** - The latest iteration, rebuilt with React and modern frontend technologies to provide a more refined design, interactive experience, and professional presentation.
+- **Portfolio 1.0** — My first personal portfolio website, introducing my professional profile and technical background.
+- **Portfolio 2.0** — A redesigned version with improved visual presentation, structure, and content organization.
+- **Personal Portfolio (React)** — The latest iteration, rebuilt with React and modern frontend technologies to provide a more refined design, interactive experience, and professional presentation.
 
 Each version represents a step forward in improving how I communicate my professional background, technical capabilities, and development journey.
 

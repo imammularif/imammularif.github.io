@@ -8,10 +8,10 @@ import About from "./components/About/About";
 import Skills from "./components/Skills/Skills";
 import Projects from "./components/Projects/Projects";
 import Journey from "./components/Journey/Journey";
-import Certificates from "./components/Certificates";
-import Beyond from "./components/Beyond";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
+import Certificates from "./components/Certificates/Certificates";
+import Beyond from "./components/Beyond/Beyond";
+import Contact from "./components/Contact/Contact";
+import Footer from "./components/Footer/Footer";
 
 function App() {
   const [theme, setTheme] = useState(() => {

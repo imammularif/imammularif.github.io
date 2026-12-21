@@ -1,3 +1,4 @@
+import "./Beyond.css";
 
 import { useRef } from "react";
 import {

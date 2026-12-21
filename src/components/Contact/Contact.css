@@ -1,0 +1,251 @@
+
+/* ========================================
+   CONTACT SECTION
+======================================== */
+
+.contact-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 110px 24px;
+  color: var(--text-primary);
+}
+
+/* PARALLAX BACKGROUND */
+.contact-parallax-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* CONTAINER */
+.contact-container {
+  position: relative;
+  z-index: 1;
+  width: min(1160px, 100%);
+  margin: 0 auto;
+}
+
+/* MAIN CONTENT */
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  align-items: center;
+  gap: 55px;
+  padding: 55px;
+  border: 1px solid var(--border-color);
+  border-radius: 26px;
+  background: var(--bg-card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* HEADING */
+.contact-heading {
+  max-width: 620px;
+}
+
+.contact-heading h2 {
+  margin: 12px 0 20px;
+  color: var(--text-primary);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.2;
+}
+
+.contact-heading h2 span {
+  color: var(--accent-secondary);
+}
+
+.contact-heading p {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.85;
+}
+
+/* LOCATION */
+.contact-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* CONTACT LINKS */
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.contact-link-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  color: var(--text-primary);
+  text-decoration: none;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: rgba(148, 163, 184, 0.04);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.contact-link-card:hover {
+  transform: translateX(4px);
+  border-color: rgba(96, 165, 250, 0.5);
+}
+
+/* LINK ICON */
+.contact-link-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  color: var(--accent-secondary);
+  border-radius: 12px;
+  background: rgba(96, 165, 250, 0.1);
+}
+
+/* LINK INFORMATION */
+.contact-link-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-link-info strong {
+  color: var(--text-primary);
+  font-size: 0.88rem;
+}
+
+.contact-link-info span {
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+/* PRIMARY BUTTON */
+.contact-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 13px 22px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--accent);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.contact-primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.22);
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+  .contact-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 35px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-section {
+    padding: 80px 20px;
+  }
+
+  .contact-content {
+    padding: 25px 20px;
+    border-radius: 20px;
+  }
+
+  .contact-link-card {
+    padding: 14px;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .contact-parallax-layer {
+    will-change: auto;
+  }
+
+  .contact-link-card,
+  .contact-primary-btn {
+    transition: none;
+  }
+}
+
+
+/* ========================================
+   CONTACT PARALLAX LAYER
+======================================== */
+
+.contact-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.contact-parallax-layer {
+  position: absolute;
+  z-index: -1;
+  top: 5%;
+  left: 5%;
+  width: 90%;
+  height: 750px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(59, 130, 246, 0.13),
+    rgba(34, 211, 238, 0.045) 45%,
+    transparent 72%
+  );
+  filter: blur(50px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.app.theme-light .contact-parallax-layer {
+  background: radial-gradient(
+    ellipse,
+    rgba(37, 99, 235, 0.10),
+    rgba(8, 145, 178, 0.045) 45%,
+    transparent 72%
+  );
+}
+
+@media (max-width: 600px) {
+  .contact-parallax-layer {
+    left: 0;
+    width: 100%;
+    height: 550px;
+    filter: blur(35px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-parallax-layer {
+    will-change: auto;
+  }
+}

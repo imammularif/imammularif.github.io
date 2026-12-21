@@ -1,3 +1,4 @@
+import "./Contact.css";
 
 import { useRef } from "react";
 import {

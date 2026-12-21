@@ -1,3 +1,5 @@
+import "./Certificates.css";
+
 
 import { useRef } from "react";
 import {

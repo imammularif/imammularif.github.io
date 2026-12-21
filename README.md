@@ -1,5 +1,5 @@
 
-# Imammul Arif — Personal Portfolio
+# Imammul Arif - Personal Portfolio
 
 A modern, responsive, and interactive personal portfolio website built to showcase my professional profile, career journey, technical expertise, selected projects, certifications, and achievements.
 
@@ -7,7 +7,7 @@ This project represents the latest evolution of my personal portfolio, building 
 
 ## Development Status
 
-**Completed — Final Release**
+**Completed - Final Release**
 
 The core portfolio development and major visual refinements have been completed.
 
@@ -59,7 +59,7 @@ Future improvements may include minor refinements, additional projects, professi
 - Social media links with interactive hover effects.
 - Live WIB clock.
 
-### Ask Me — Interactive Portfolio Assistant
+### Ask Me - Interactive Portfolio Assistant
 
 - Guided topics and predefined responses.
 - Typewriter text animation for assistant messages.

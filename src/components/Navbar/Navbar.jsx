@@ -1,3 +1,4 @@
+
 import "./Navbar.css";
 
 import { useEffect, useRef, useState } from "react";
@@ -10,6 +11,7 @@ import {
   Moon,
   MessageCircle,
   Send,
+  Clock3,
 } from "lucide-react";
 
 const navLinks = [
@@ -22,7 +24,6 @@ const navLinks = [
   { name: "Beyond", href: "#beyond" },
   { name: "Contact", href: "#contact" },
 ];
-
 
 const topics = [
   {
@@ -69,9 +70,8 @@ const topics = [
   },
 ];
 
-
 function getWIBTime() {
-  return new Intl.DateTimeFormat("id-ID", {
+  return new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Jakarta",
     hour: "2-digit",
     minute: "2-digit",
@@ -101,7 +101,6 @@ function playAskMeTone({
       const now = audioContext.currentTime;
 
       oscillator.type = "sine";
-
       oscillator.frequency.setValueAtTime(startFrequency, now);
       oscillator.frequency.exponentialRampToValueAtTime(
         endFrequency,
@@ -139,7 +138,6 @@ function playAskMeTone({
   }
 }
 
-// OPEN SOUND
 function triggerAskMeFeedback() {
   const isMobile =
     window.matchMedia?.("(pointer: coarse)").matches ?? false;
@@ -157,7 +155,6 @@ function triggerAskMeFeedback() {
   });
 }
 
-// QUESTION CLICK SOUND
 function triggerQuestionSound() {
   playAskMeTone({
     startFrequency: 780,
@@ -167,7 +164,6 @@ function triggerQuestionSound() {
   });
 }
 
-// CLOSE SOUND
 function triggerAskMeCloseSound() {
   playAskMeTone({
     startFrequency: 850,
@@ -177,7 +173,6 @@ function triggerAskMeCloseSound() {
   });
 }
 
-// ASSISTANT MESSAGE SOUND
 function triggerMessagePopSound() {
   playAskMeTone({
     startFrequency: 1000,
@@ -220,7 +215,7 @@ function TypewriterText({ text, speed = 7, onComplete }) {
     }
 
     const timer = setTimeout(() => {
-      setIndex((prev) => prev + 1);
+      setIndex((previous) => previous + 1);
     }, speed);
 
     return () => clearTimeout(timer);
@@ -233,7 +228,7 @@ export default function Navbar({ theme, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
   const [showFloatingActions, setShowFloatingActions] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [wibTime, setWibTime] = useState(getWIBTime());
+  const [wibTime, setWibTime] = useState(getWIBTime);
   const [activeSection, setActiveSection] = useState("home");
 
   // ASK ME STATE
@@ -267,6 +262,7 @@ export default function Navbar({ theme, toggleTheme }) {
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
+
       setScrolled(scrollPosition > 30);
       setShowFloatingActions(scrollPosition > 350);
     };
@@ -344,7 +340,10 @@ export default function Navbar({ theme, toggleTheme }) {
 
   const closeMenu = (section) => {
     setMenuOpen(false);
-    if (section) setActiveSection(section);
+
+    if (section) {
+      setActiveSection(section);
+    }
   };
 
   const handleBackToTop = () => {
@@ -457,8 +456,6 @@ export default function Navbar({ theme, toggleTheme }) {
   // END CHAT
   const endChatSession = () => {
     clearChatTimer();
-
-    // Play closing sound when the final option is selected.
     triggerAskMeCloseSound();
 
     setAssistantTextComplete(false);
@@ -497,6 +494,7 @@ export default function Navbar({ theme, toggleTheme }) {
 
   return (
     <>
+      {/* MAIN NAVBAR */}
       <motion.header
         className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}
         initial={{ y: -30, opacity: 0 }}
@@ -513,6 +511,7 @@ export default function Navbar({ theme, toggleTheme }) {
             IMAMMUL<span className="logo-accent"> ARIF</span>
           </a>
 
+          {/* DESKTOP NAVIGATION */}
           <div
             className={`nav-links ${menuOpen ? "active" : ""}`}
             id="primary-navigation"
@@ -550,14 +549,19 @@ export default function Navbar({ theme, toggleTheme }) {
             })}
           </div>
 
+          {/* NAV ACTIONS */}
           <div className="nav-actions">
             <div
               className="nav-clock"
               aria-label={`Current time ${wibTime} WIB`}
             >
-              <span className="clock-dot" />
-              <span>{wibTime}</span>
-              <small>WIB</small>
+              <span className="clock-icon">
+                <Clock3 size={14} strokeWidth={2} />
+              </span>
+
+              <span className="clock-time">{wibTime}</span>
+
+              <span className="clock-timezone">WIB</span>
             </div>
 
             <button
@@ -587,6 +591,7 @@ export default function Navbar({ theme, toggleTheme }) {
             </a>
           </div>
 
+          {/* MOBILE MENU TOGGLE */}
           <button
             type="button"
             className="nav-toggle"
@@ -690,7 +695,9 @@ export default function Navbar({ theme, toggleTheme }) {
 
               <button
                 type="button"
-                className={`floating-ask-button ${chatOpen ? "chat-active" : ""}`}
+                className={`floating-ask-button ${
+                  chatOpen ? "chat-active" : ""
+                }`}
                 onClick={handleAskMeToggle}
                 aria-label={
                   chatOpen
@@ -724,7 +731,9 @@ export default function Navbar({ theme, toggleTheme }) {
       <AnimatePresence>
         {chatOpen && (
           <motion.section
-            className={`ask-chat-window ${theme === "light" ? "ask-chat-light" : ""}`}
+            className={`ask-chat-window ${
+              theme === "light" ? "ask-chat-light" : ""
+            }`}
             initial={{ opacity: 0, y: 25, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.94 }}
@@ -733,7 +742,7 @@ export default function Navbar({ theme, toggleTheme }) {
             aria-modal="false"
             aria-label="Ask Me portfolio assistant"
           >
-            {/* HEADER */}
+            {/* CHAT HEADER */}
             <div className="ask-chat-header">
               <div className="ask-chat-profile">
                 <div className="ask-chat-avatar">
@@ -775,7 +784,7 @@ export default function Navbar({ theme, toggleTheme }) {
               </button>
             </div>
 
-            {/* MESSAGES */}
+            {/* CHAT MESSAGES */}
             <div className="ask-chat-body" ref={chatBodyRef}>
               <div className="ask-chat-date">
                 PORTFOLIO CONVERSATION
@@ -898,7 +907,7 @@ export default function Navbar({ theme, toggleTheme }) {
                 )}
             </div>
 
-            {/* FOOTER */}
+            {/* CHAT FOOTER */}
             <div className="ask-chat-footer">
               <span>
                 <Send size={12} />

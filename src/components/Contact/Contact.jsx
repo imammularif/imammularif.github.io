@@ -1,6 +1,8 @@
+
 import "./Contact.css";
 
 import { useRef } from "react";
+
 import {
   motion,
   useScroll,
@@ -17,56 +19,84 @@ import {
   BriefcaseBusiness,
 } from "lucide-react";
 
+
+/* =====================================================
+   CONTACT LINKS
+===================================================== */
+
 const contacts = [
   {
     icon: Mail,
     label: "Email",
     value: "imammularif@gmail.com",
     href: "mailto:imammularif@gmail.com",
+    external: false,
   },
   {
     icon: BriefcaseBusiness,
     label: "LinkedIn",
     value: "linkedin.com/in/imammularif",
     href: "https://linkedin.com/in/imammularif",
+    external: true,
   },
   {
     icon: GitBranch,
     label: "GitHub",
     value: "github.com/imammularif",
     href: "https://github.com/imammularif",
+    external: true,
   },
 ];
+
+
+/* =====================================================
+   CONTACT COMPONENT
+===================================================== */
 
 export default function Contact() {
   const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
+
+  /* Scroll progress */
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
   });
 
-  // BACKGROUND PARALLAX
+
+  /* ========================================
+     PARALLAX TRANSFORMS
+  ======================================== */
+
+  // Background parallax
+
   const backgroundRaw = useTransform(
     scrollYProgress,
     [0, 1],
     shouldReduceMotion ? [0, 0] : [90, -90]
   );
 
-  // CONTENT PARALLAX
+  // Content parallax
+
   const contentRaw = useTransform(
     scrollYProgress,
     [0, 1],
     shouldReduceMotion ? [0, 0] : [45, -35]
   );
 
-  // CONTACT CARDS PARALLAX
+  // Contact cards parallax
+
   const cardsRaw = useTransform(
     scrollYProgress,
     [0, 1],
     shouldReduceMotion ? [0, 0] : [55, -45]
   );
+
+
+  /* ========================================
+     SPRING ANIMATIONS
+  ======================================== */
 
   const backgroundY = useSpring(backgroundRaw, {
     stiffness: 45,
@@ -84,36 +114,65 @@ export default function Contact() {
     damping: 22,
   });
 
+
+  /* ========================================
+     REVEAL ANIMATION
+  ======================================== */
+
+  const reveal = shouldReduceMotion
+    ? {
+        initial: false,
+      }
+    : {
+        initial: { opacity: 0 },
+        whileInView: { opacity: 1 },
+        viewport: {
+          once: true,
+          amount: 0.2,
+        },
+        transition: {
+          duration: 0.65,
+          ease: "easeOut",
+        },
+      };
+
+
+  /* ========================================
+     RENDER
+  ======================================== */
+
   return (
     <section
       className="contact-section"
       id="contact"
       ref={sectionRef}
     >
-      {/* PARALLAX BACKGROUND */}
+
+      {/* ========================================
+          PARALLAX BACKGROUND
+      ======================================== */}
+
       <motion.div
         className="contact-parallax-layer"
         style={{ y: backgroundY }}
         aria-hidden="true"
       />
 
+
       <div className="contact-container">
+
+        {/* ========================================
+            CONTACT CONTENT
+        ======================================== */}
+
         <motion.div
           className="contact-content"
           style={{ y: contentY }}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{
-            once: true,
-            amount: 0.2,
-          }}
-          transition={{
-            opacity: {
-              duration: 0.65,
-              ease: "easeOut",
-            },
-          }}
+          {...reveal}
         >
+
+          {/* Section heading */}
+
           <span className="section-eyebrow">
             GET IN TOUCH
           </span>
@@ -129,12 +188,24 @@ export default function Contact() {
             or project.
           </p>
 
+
+          {/* ========================================
+              LOCATION
+          ======================================== */}
+
           <div className="contact-location">
             <MapPin size={17} />
-            Open to Opportunities in Jakarta, Indonesia
+
+            <span>
+              Open to Opportunities in Jakarta, Indonesia
+            </span>
           </div>
 
-          {/* CONTACT LINKS */}
+
+          {/* ========================================
+              CONTACT LINKS
+          ======================================== */}
+
           <motion.div
             className="contact-links"
             style={{ y: cardsY }}
@@ -144,23 +215,39 @@ export default function Contact() {
 
               return (
                 <motion.a
-                  href={item.href}
                   key={item.label}
-                  target={
-                    item.label === "Email" ? undefined : "_blank"
-                  }
-                  rel={
-                    item.label === "Email"
-                      ? undefined
-                      : "noopener noreferrer"
-                  }
+                  href={item.href}
                   className="contact-link-card"
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
+
+                  target={
+                    item.external ? "_blank" : undefined
+                  }
+
+                  rel={
+                    item.external
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+
+                  aria-label={`${item.label}: ${item.value}`}
+
+                  initial={
+                    shouldReduceMotion
+                      ? false
+                      : { opacity: 0 }
+                  }
+
+                  whileInView={
+                    shouldReduceMotion
+                      ? {}
+                      : { opacity: 1 }
+                  }
+
                   viewport={{
                     once: true,
                     amount: 0.2,
                   }}
+
                   transition={{
                     opacity: {
                       duration: 0.5,
@@ -169,39 +256,55 @@ export default function Contact() {
                     },
                   }}
                 >
+
                   <div className="contact-link-icon">
                     <Icon size={21} />
                   </div>
 
                   <div className="contact-link-info">
                     <span>{item.label}</span>
+
                     <strong>{item.value}</strong>
                   </div>
 
                   <ArrowUpRight size={18} />
+
                 </motion.a>
               );
             })}
           </motion.div>
 
-          {/* PRIMARY EMAIL BUTTON */}
+
+          {/* ========================================
+              PRIMARY EMAIL BUTTON
+          ======================================== */}
+
           <motion.a
             href="mailto:imammularif@gmail.com?subject=Professional%20Opportunity"
             className="contact-primary-btn"
+
             whileHover={
               shouldReduceMotion
                 ? undefined
-                : { y: -4, scale: 1.02 }
+                : {
+                    y: -4,
+                    scale: 1.02,
+                  }
             }
+
             whileTap={
               shouldReduceMotion
                 ? undefined
-                : { scale: 0.98 }
+                : {
+                    scale: 0.98,
+                  }
             }
           >
-            Send Me an Email
+            <span>Send Me an Email</span>
+
             <ArrowUpRight size={18} />
           </motion.a>
+
         </motion.div>
       </div>
     </section>

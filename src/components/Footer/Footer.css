@@ -11,9 +11,43 @@
   border-top: 1px solid var(--border-color);
   background: rgba(5, 8, 22, 0.35);
   color: var(--text-primary);
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease;
 }
 
-/* AMBIENT GLOW */
+/* ========================================
+   DARK MODE
+======================================== */
+
+.app.theme-dark .footer-section {
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(37, 99, 235, 0.09),
+      transparent 55%
+    ),
+    rgba(5, 8, 22, 0.65);
+}
+
+/* ========================================
+   LIGHT MODE
+======================================== */
+
+.app.theme-light .footer-section {
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(59, 130, 246, 0.07),
+      transparent 55%
+    ),
+    #f8fafc;
+}
+
+/* ========================================
+   AMBIENT GLOW
+======================================== */
+
 .footer-ambient-glow {
   position: absolute;
   z-index: 0;
@@ -28,7 +62,18 @@
   pointer-events: none;
 }
 
-/* CONTAINER */
+.app.theme-dark .footer-ambient-glow {
+  background: rgba(37, 99, 235, 0.16);
+}
+
+.app.theme-light .footer-ambient-glow {
+  background: rgba(59, 130, 246, 0.09);
+}
+
+/* ========================================
+   CONTAINER
+======================================== */
+
 .footer-container {
   position: relative;
   z-index: 1;
@@ -36,7 +81,10 @@
   margin: 0 auto;
 }
 
-/* FOOTER TOP */
+/* ========================================
+   FOOTER TOP
+======================================== */
+
 .footer-top {
   display: flex;
   align-items: center;
@@ -45,7 +93,10 @@
   padding-bottom: 35px;
 }
 
-/* LOGO */
+/* ========================================
+   LOGO
+======================================== */
+
 .footer-logo {
   display: inline-flex;
   align-items: center;
@@ -57,24 +108,51 @@
   letter-spacing: 1px;
   text-decoration: none;
   white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.footer-logo:hover {
+  color: var(--accent-secondary);
 }
 
 .logo-mark {
   display: grid;
   width: 38px;
   height: 38px;
+  flex-shrink: 0;
   place-items: center;
-  color: #fff;
+  color: #ffffff;
   font-size: 1rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 11px;
-  background: linear-gradient(135deg, #2563eb, #0891b2);
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #0891b2
+  );
+  box-shadow:
+    0 5px 16px rgba(37, 99, 235, 0.2);
 }
 
 .logo-accent {
   color: var(--accent-secondary);
 }
 
-/* DESCRIPTION */
+/* LIGHT MODE LOGO */
+
+.app.theme-light .footer-logo {
+  color: #172554;
+}
+
+.app.theme-light .logo-accent {
+  color: #2563eb;
+}
+
+/* ========================================
+   DESCRIPTION
+======================================== */
+
 .footer-top > p {
   max-width: 420px;
   margin: 0;
@@ -83,7 +161,16 @@
   line-height: 1.7;
 }
 
-/* SOCIAL LINKS */
+/* LIGHT MODE DESCRIPTION */
+
+.app.theme-light .footer-top > p {
+  color: #64748b;
+}
+
+/* ========================================
+   SOCIAL LINKS
+======================================== */
+
 .footer-socials {
   display: flex;
   align-items: center;
@@ -92,9 +179,9 @@
 
 .footer-social-link {
   position: relative;
+  display: grid;
   width: 42px;
   height: 42px;
-  display: grid;
   flex-shrink: 0;
   place-items: center;
   color: var(--text-secondary);
@@ -103,17 +190,45 @@
   background: var(--bg-card);
   text-decoration: none;
   transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .footer-social-link:hover {
   color: var(--accent-secondary);
-  border-color: rgba(96, 165, 250, 0.5);
+  border-color: rgba(96, 165, 250, 0.55);
+  background: rgba(59, 130, 246, 0.08);
+  box-shadow:
+    0 5px 18px rgba(37, 99, 235, 0.12);
 }
 
-/* SOCIAL TOOLTIP */
+.footer-social-link:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 4px;
+}
+
+/* LIGHT MODE SOCIAL LINKS */
+
+.app.theme-light .footer-social-link {
+  color: #475569;
+  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.app.theme-light .footer-social-link:hover {
+  color: #2563eb;
+  border-color: rgba(37, 99, 235, 0.4);
+  background: #eff6ff;
+  box-shadow:
+    0 5px 18px rgba(37, 99, 235, 0.09);
+}
+
+/* ========================================
+   SOCIAL TOOLTIP
+======================================== */
+
 .footer-social-tooltip {
   position: absolute;
   bottom: calc(100% + 12px);
@@ -130,7 +245,8 @@
   border: 1px solid var(--border-color);
   border-radius: 8px;
   background: var(--bg-card);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.15);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -148,7 +264,20 @@
   transform: translate(-50%, 0);
 }
 
-/* DIVIDER */
+/* LIGHT MODE TOOLTIP */
+
+.app.theme-light .footer-social-tooltip {
+  color: #1e293b;
+  border-color: rgba(148, 163, 184, 0.35);
+  background: #ffffff;
+  box-shadow:
+    0 8px 24px rgba(15, 23, 42, 0.1);
+}
+
+/* ========================================
+   DIVIDER
+======================================== */
+
 .footer-divider {
   position: relative;
   height: 1px;
@@ -170,7 +299,26 @@
   opacity: 0.7;
 }
 
-/* FOOTER BOTTOM */
+/* LIGHT MODE DIVIDER */
+
+.app.theme-light .footer-divider {
+  background: rgba(148, 163, 184, 0.3);
+}
+
+.app.theme-light .footer-divider-light {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #3b82f6,
+    transparent
+  );
+  opacity: 0.8;
+}
+
+/* ========================================
+   FOOTER BOTTOM
+======================================== */
+
 .footer-bottom {
   display: flex;
   align-items: center;
@@ -179,9 +327,19 @@
   padding-top: 22px;
   color: var(--text-muted);
   font-size: 0.77rem;
+  line-height: 1.6;
 }
 
-/* RESPONSIVE */
+/* LIGHT MODE FOOTER BOTTOM */
+
+.app.theme-light .footer-bottom {
+  color: #64748b;
+}
+
+/* ========================================
+   RESPONSIVE — TABLET
+======================================== */
+
 @media (max-width: 800px) {
   .footer-top {
     flex-wrap: wrap;
@@ -194,6 +352,10 @@
     max-width: 520px;
   }
 }
+
+/* ========================================
+   RESPONSIVE — MOBILE
+======================================== */
 
 @media (max-width: 600px) {
   .footer-section {
@@ -209,6 +371,11 @@
 
   .footer-top > p {
     order: initial;
+    max-width: 100%;
+  }
+
+  .footer-socials {
+    gap: 10px;
   }
 
   .footer-bottom {
@@ -218,10 +385,15 @@
   }
 }
 
-/* REDUCED MOTION */
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
 @media (prefers-reduced-motion: reduce) {
+  .footer-logo,
   .footer-social-link,
-  .footer-social-tooltip {
+  .footer-social-tooltip,
+  .footer-section {
     transition: none;
   }
 }

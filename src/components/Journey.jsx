@@ -349,6 +349,33 @@ export default function Journey() {
         aria-hidden="true"
       />
 
+      {/* FILTER-AWARE BLUE GLOW — MOVES WITHOUT REPLACING THE ORIGINAL BACKGROUND */}
+      <motion.div
+        className="journey-filter-glow"
+        aria-hidden="true"
+        animate={{
+          x:
+            activeGroup === "education"
+              ? -230
+              : activeGroup === "career"
+                ? 230
+                : 0,
+          y:
+            activeGroup === "education"
+              ? -35
+              : activeGroup === "career"
+                ? 105
+                : 35,
+          opacity: activeGroup === "work" ? 0.78 : 0.68,
+        }}
+        transition={{
+          type: "spring",
+          stiffness: shouldReduceMotion ? 500 : 48,
+          damping: shouldReduceMotion ? 45 : 20,
+          mass: 0.8,
+        }}
+      />
+
       <div className="journey-container">
         {/* SECTION HEADING */}
         <motion.div

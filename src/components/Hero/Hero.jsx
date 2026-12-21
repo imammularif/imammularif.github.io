@@ -1,3 +1,4 @@
+import "./Hero.css";
 
 import { useRef } from "react";
 import {

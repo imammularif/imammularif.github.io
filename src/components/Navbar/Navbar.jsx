@@ -1,3 +1,4 @@
+import "./Navbar.css";
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";

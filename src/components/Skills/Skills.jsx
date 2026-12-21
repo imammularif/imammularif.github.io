@@ -21,6 +21,8 @@ import {
   PanelsTopLeft,
 } from "lucide-react";
 
+import "./Skills.css";
+
 const skillGroups = [
   {
     title: "Application Support & Incident Management",

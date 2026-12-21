@@ -1,3 +1,4 @@
+
 import "./Hero.css";
 
 import { useRef } from "react";
@@ -120,6 +121,7 @@ export default function Hero({ theme }) {
 
           {/* SOCIAL LINKS */}
           <div className="hero-socials">
+
             {/* GITHUB */}
             <a
               href="https://github.com/imammularif"
@@ -179,6 +181,7 @@ export default function Hero({ theme }) {
                 <path d="M4.37 7.2c.04-.4-.11-.8-.41-1.07L1 2.54V2h9.2l7.1 15.58L23.5 2h.5v20h-6.3l-.02-13.1-5.95 13.1h-.84L4.2 8.15v9.5c-.06.77.2 1.54.73 2.1l2.5 2.3v.55H.5v-.55L3 19.75c.52-.56.76-1.33.7-2.1V7.2h.67Z" />
               </svg>
             </a>
+
           </div>
         </motion.div>
 

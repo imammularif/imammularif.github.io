@@ -1,5 +1,7 @@
 
 import "./Footer.css";
+import useIsTouchDevice from "../../hooks/useIsTouchDevice";
+import { getEmailLinkProps } from "../../utils/emailLink";
 
 import {
   GitBranch,
@@ -44,6 +46,8 @@ const socialLinks = [
 
 export default function Footer() {
   const shouldReduceMotion = useReducedMotion();
+  const isTouchDevice = useIsTouchDevice();
+  const emailLinkProps = getEmailLinkProps(isTouchDevice);
   const currentYear = new Date().getFullYear();
 
   /* ========================================
@@ -140,20 +144,22 @@ export default function Footer() {
           >
             {socialLinks.map((social) => {
               const Icon = social.icon;
+              const isEmail = social.href.startsWith("mailto:");
+              const linkProps = isEmail
+                ? emailLinkProps
+                : {
+                    href: social.href,
+                    target: social.external ? "_blank" : undefined,
+                    rel: social.external
+                      ? "noopener noreferrer"
+                      : undefined,
+                  };
 
               return (
                 <motion.a
                   key={social.name}
-                  href={social.href}
                   className="footer-social-link"
-                  target={
-                    social.external ? "_blank" : undefined
-                  }
-                  rel={
-                    social.external
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
+                  {...linkProps}
                   aria-label={social.name}
                   title={social.name}
                   {...socialAnimation}

@@ -1,7 +1,9 @@
 
 import "./Hero.css";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+import useIsTouchDevice from "../../hooks/useIsTouchDevice";
+import { getEmailLinkProps } from "../../utils/emailLink";
 import {
   motion,
   useScroll,
@@ -14,29 +16,11 @@ import { ArrowUpRight, Mail } from "lucide-react";
 export default function Hero({ theme }) {
   const sectionRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
-
-  const [isTouchDevice, setIsTouchDevice] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return window.matchMedia("(pointer: coarse)").matches;
-  });
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(pointer: coarse)");
-
-    const handleChange = (event) => {
-      setIsTouchDevice(event.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleChange);
-    };
-  }, []);
-
-  const requestCvHref = isTouchDevice
-    ? "mailto:imammularif@gmail.com?subject=Request%20CV%20-%20Imammul%20Arif"
-    : "https://mail.google.com/mail/?view=cm&fs=1&to=imammularif@gmail.com&su=Request%20CV%20-%20Imammul%20Arif";
+  const isTouchDevice = useIsTouchDevice();
+  const requestCvLink = getEmailLinkProps(
+    isTouchDevice,
+    "Request CV - Imammul Arif"
+  );
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -159,10 +143,8 @@ export default function Hero({ theme }) {
             </a>
 
             <a
-              href={requestCvHref}
+              {...requestCvLink}
               className="hero-secondary-btn"
-              target={isTouchDevice ? undefined : "_blank"}
-              rel={isTouchDevice ? undefined : "noopener noreferrer"}
               aria-label={
                 isTouchDevice
                   ? "Request CV via email app"

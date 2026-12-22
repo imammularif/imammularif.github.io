@@ -2,6 +2,8 @@
 import "./Contact.css";
 
 import { useRef } from "react";
+import useIsTouchDevice from "../../hooks/useIsTouchDevice";
+import { getEmailLinkProps } from "../../utils/emailLink";
 
 import {
   motion,
@@ -54,6 +56,12 @@ const contacts = [
 export default function Contact() {
   const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
+  const isTouchDevice = useIsTouchDevice();
+  const emailCardLink = getEmailLinkProps(isTouchDevice);
+  const primaryEmailLink = getEmailLinkProps(
+    isTouchDevice,
+    "Professional Opportunity"
+  );
 
   /* Scroll progress */
 
@@ -213,18 +221,22 @@ export default function Contact() {
           >
             {contacts.map((item, index) => {
               const Icon = item.icon;
+              const isEmail = item.label === "Email";
+              const linkProps = isEmail
+                ? emailCardLink
+                : {
+                    href: item.href,
+                    target: item.external ? "_blank" : undefined,
+                    rel: item.external
+                      ? "noopener noreferrer"
+                      : undefined,
+                  };
 
               return (
                 <motion.a
                   key={item.label}
-                  href={item.href}
                   className="contact-link-card"
-                  target={item.external ? "_blank" : undefined}
-                  rel={
-                    item.external
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
+                  {...linkProps}
                   aria-label={`${item.label}: ${item.value}`}
                   {...cardReveal(index)}
                 >
@@ -246,7 +258,7 @@ export default function Contact() {
           {/* PRIMARY EMAIL BUTTON */}
 
           <motion.a
-            href="mailto:imammularif@gmail.com?subject=Professional%20Opportunity"
+            {...primaryEmailLink}
             className="contact-primary-btn"
             whileHover={
               shouldReduceMotion

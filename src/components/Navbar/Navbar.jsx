@@ -518,7 +518,15 @@ export default function Navbar({ theme, toggleTheme }) {
             onClick={() => closeMenu("home")}
             aria-label="Imammul Arif - Home"
           >
-            IMAMMUL<span className="logo-accent"> ARIF</span>
+            <img
+              src={
+                theme === "dark"
+                  ? "/logo-dark.png"
+                  : "/logo-light.png"
+              }
+              alt="Imammul Arif"
+              className="nav-logo-image"
+            />
           </a>
 
           {/* DESKTOP NAVIGATION */}

@@ -1788,3 +1788,20 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* logo */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  height: 70px;
+}
+
+.nav-logo-image {
+  display: block;
+  height: 170px;
+  width: auto;
+  max-width: 300px;
+  object-fit: contain;
+}
+

@@ -9,7 +9,7 @@ import {
   useSpring,
   useReducedMotion,
 } from "framer-motion";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 
 export default function Hero({ theme }) {
   const sectionRef = useRef(null);
@@ -136,13 +136,12 @@ export default function Hero({ theme }) {
             </a>
 
             <a
-              href={`${import.meta.env.BASE_URL}CV/CV-Imammul-Arif.pdf`}
+              href="mailto:imammularif@gmail.com?subject=Request%20CV%20-%20Imammul%20Arif"
               className="hero-secondary-btn"
-              target="_blank"
-              rel="noopener noreferrer"
+              aria-label="Request CV via email"
             >
-              <Download size={17} strokeWidth={2} />
-              Download CV
+              <Mail size={17} strokeWidth={2} />
+              Request CV
             </a>
           </div>
 

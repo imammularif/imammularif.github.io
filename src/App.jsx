@@ -16,12 +16,19 @@ import Footer from "./components/Footer/Footer";
 
 function App() {
   const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem("portfolio-theme");
-    return savedTheme || "dark";
+    try {
+      return localStorage.getItem("portfolio-theme") || "dark";
+    } catch {
+      return "dark";
+    }
   });
 
   useEffect(() => {
-    localStorage.setItem("portfolio-theme", theme);
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch {
+      // Storage may be unavailable in restricted browsing modes.
+    }
   }, [theme]);
 
   const toggleTheme = () => {

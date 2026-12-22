@@ -1,7 +1,8 @@
 
 import "./Certificates.css";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
+import useIsMobile from "../../hooks/useIsMobile";
 import {
   motion,
   useScroll,
@@ -84,26 +85,7 @@ export default function Certificates() {
   const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
 
-  const [isMobile, setIsMobile] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return window.matchMedia("(max-width: 768px)").matches;
-  });
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 768px)");
-
-    const handleViewportChange = (event) => {
-      setIsMobile(event.matches);
-    };
-
-    setIsMobile(mediaQuery.matches);
-
-    mediaQuery.addEventListener("change", handleViewportChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleViewportChange);
-    };
-  }, []);
+  const isMobile = useIsMobile(768);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,

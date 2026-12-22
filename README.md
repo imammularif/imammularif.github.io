@@ -51,7 +51,7 @@ Future improvements may include minor refinements, additional projects, professi
 - Animated statistics and counters.
 - Career and education journey, covering academic background, professional experience, and career development.
 - Technical skills and competencies showcase.
-- Interactive Skill Proficiency indicators with animated percentage counters and progress bars.
+- Skill Proficiency progress bar overview.
 - Technology stack showcase.
 - Featured projects and portfolio showcases.
 - Certifications and achievements.
@@ -87,10 +87,10 @@ imammularif.github.io/
 │   └── icons.svg
 │
 ├── src/
-│   ├── assets/
 │   ├── components/
 │   │   ├── Navbar/
 │   │   ├── Hero/
+│   │   ├── Marquee/
 │   │   ├── About/
 │   │   ├── Skills/
 │   │   ├── Projects/
@@ -99,6 +99,8 @@ imammularif.github.io/
 │   │   ├── Beyond/
 │   │   ├── Contact/
 │   │   └── Footer/
+│   ├── hooks/
+│   │   └── useIsMobile.js
 │   │
 │   ├── App.css
 │   ├── App.jsx

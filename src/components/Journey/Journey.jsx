@@ -1,7 +1,8 @@
 
 import "./Journey.css";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
+import useIsMobile from "../../hooks/useIsMobile";
 import {
   motion,
   AnimatePresence,
@@ -222,21 +223,18 @@ const journeyGroups = [
     id: "education",
     number: "01",
     label: "Education",
-    count: "02",
     types: ["education"],
   },
   {
     id: "work",
     number: "02",
     label: "Work Experience",
-    count: "02",
     types: ["work"],
   },
   {
     id: "career",
     number: "03",
     label: "Career Development",
-    count: "01",
     types: ["career"],
   },
 ];
@@ -346,26 +344,7 @@ export default function Journey() {
      RESPONSIVE MOTION DETECTION
   ======================================== */
 
-  const [isMobile, setIsMobile] = useState(() => {
-    return (
-      typeof window !== "undefined" &&
-      window.matchMedia("(max-width: 600px)").matches
-    );
-  });
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 600px)");
-
-    const handleChange = (event) => {
-      setIsMobile(event.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleChange);
-    };
-  }, []);
+  const isMobile = useIsMobile(600);
 
   const selectedGroup =
     journeyGroups.find((group) => group.id === activeGroup) ??
@@ -515,6 +494,9 @@ export default function Journey() {
         >
           {journeyGroups.map((group) => {
             const isActive = activeGroup === group.id;
+            const count = String(
+              journey.filter((item) => group.types.includes(item.type)).length
+            ).padStart(2, "0");
 
             return (
               <motion.button
@@ -556,7 +538,7 @@ export default function Journey() {
                 </span>
 
                 <span className="journey-filter-count">
-                  {group.count}
+                  {count}
                 </span>
               </motion.button>
             );

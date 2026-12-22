@@ -139,7 +139,7 @@ export default function Hero({ theme }) {
               href={`${import.meta.env.BASE_URL}CV/CV-Imammul-Arif.pdf`}
               className="hero-secondary-btn"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               <Download size={17} strokeWidth={2} />
               Download CV
@@ -152,7 +152,7 @@ export default function Hero({ theme }) {
             <a
               href="https://github.com/imammularif"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label="GitHub"
               title="GitHub"
             >
@@ -172,7 +172,7 @@ export default function Hero({ theme }) {
             <a
               href="https://linkedin.com/in/imammularif"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label="LinkedIn"
               title="LinkedIn"
             >
@@ -192,7 +192,7 @@ export default function Hero({ theme }) {
             <a
               href="https://medium.com/@imammularif"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label="Medium"
               title="Medium"
             >

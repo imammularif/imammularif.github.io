@@ -81,6 +81,21 @@ function getWIBTime() {
 }
 
 // AUDIO ENGINE
+let sharedAudioContext = null;
+
+function getAudioContext() {
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) return null;
+
+  if (!sharedAudioContext || sharedAudioContext.state === "closed") {
+    sharedAudioContext = new AudioContextClass();
+  }
+
+  return sharedAudioContext;
+}
+
 function playAskMeTone({
   startFrequency,
   endFrequency,
@@ -88,12 +103,9 @@ function playAskMeTone({
   duration,
 }) {
   try {
-    const AudioContextClass =
-      window.AudioContext || window.webkitAudioContext;
+    const audioContext = getAudioContext();
 
-    if (!AudioContextClass) return;
-
-    const audioContext = new AudioContextClass();
+    if (!audioContext) return;
 
     const playSound = () => {
       const oscillator = audioContext.createOscillator();
@@ -122,13 +134,11 @@ function playAskMeTone({
 
       oscillator.start(now);
       oscillator.stop(now + duration + 0.01);
-
-      oscillator.onended = () => audioContext.close();
     };
 
     if (audioContext.state === "suspended") {
       audioContext.resume().then(playSound).catch(() => {
-        audioContext.close();
+        // Audio playback may be blocked by browser policy.
       });
     } else {
       playSound();

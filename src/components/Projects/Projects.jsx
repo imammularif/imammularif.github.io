@@ -1,7 +1,8 @@
 
 import "./Projects.css";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import useIsMobile from "../../hooks/useIsMobile";
 import {
   motion,
   AnimatePresence,
@@ -236,22 +237,9 @@ export default function Projects() {
   const sectionRef = useRef(null);
 
   const [activeCategory, setActiveCategory] = useState("All Projects");
-  const [isMobile, setIsMobile] = useState(false);
+  const isMobile = useIsMobile(600);
 
   const shouldReduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 600px)");
-
-    const updateViewport = () => setIsMobile(mediaQuery.matches);
-
-    updateViewport();
-    mediaQuery.addEventListener("change", updateViewport);
-
-    return () => {
-      mediaQuery.removeEventListener("change", updateViewport);
-    };
-  }, []);
 
   const disableMotion = shouldReduceMotion || isMobile;
 

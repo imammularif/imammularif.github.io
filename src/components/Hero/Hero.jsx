@@ -136,9 +136,11 @@ export default function Hero({ theme }) {
             </a>
 
             <a
-              href="mailto:imammularif@gmail.com?subject=Request%20CV%20-%20Imammul%20Arif"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=imammularif@gmail.com&su=Request%20CV%20-%20Imammul%20Arif"
               className="hero-secondary-btn"
-              aria-label="Request CV via email"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Request CV via Gmail"
             >
               <Mail size={17} strokeWidth={2} />
               Request CV

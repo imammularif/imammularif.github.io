@@ -16,6 +16,28 @@ import {
 } from "framer-motion";
 
 /* =====================================================
+   CUSTOM INSTAGRAM ICON
+===================================================== */
+
+const InstagramIcon = ({ size = 19 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+  </svg>
+);
+
+/* =====================================================
    SOCIAL LINKS
 ===================================================== */
 
@@ -30,6 +52,12 @@ const socialLinks = [
     name: "LinkedIn Profile",
     icon: BriefcaseBusiness,
     href: "https://www.linkedin.com/in/imammularif/",
+    external: true,
+  },
+  {
+    name: "Instagram Profile",
+    icon: InstagramIcon,
+    href: "https://www.instagram.com/imammularf/",
     external: true,
   },
   {
@@ -145,6 +173,7 @@ export default function Footer() {
             {socialLinks.map((social) => {
               const Icon = social.icon;
               const isEmail = social.href.startsWith("mailto:");
+
               const linkProps = isEmail
                 ? emailLinkProps
                 : {

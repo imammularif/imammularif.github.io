@@ -44,7 +44,7 @@ const socialLinks = [
    FOOTER COMPONENT
 ===================================================== */
 
-export default function Footer() {
+export default function Footer({ theme }) {
   const shouldReduceMotion = useReducedMotion();
   const isTouchDevice = useIsTouchDevice();
   const emailLinkProps = getEmailLinkProps(isTouchDevice);

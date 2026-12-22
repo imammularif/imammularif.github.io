@@ -1790,7 +1790,7 @@
 }
 
 
-/* logo */
+/* LOGO DESKTOP */
 .nav-logo {
   display: flex;
   align-items: center;
@@ -1799,9 +1799,68 @@
 
 .nav-logo-image {
   display: block;
-  height: 170px;
-  width: auto;
-  max-width: 300px;
+  width: 160px;
+  height: 60px;
+  max-width: 100%;
   object-fit: contain;
 }
 
+/* =====================================
+   MOBILE NAVBAR LOGO & HAMBURGER FIX
+===================================== */
+
+@media (max-width: 600px) {
+  .navbar {
+    width: calc(100% - 24px);
+    left: 0;
+    right: 0;
+    box-sizing: border-box;
+  }
+
+  .nav-container {
+    width: 100%;
+    min-height: 60px;
+    padding: 0 10px;
+    gap: 6px;
+    box-sizing: border-box;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    flex: 0 1 auto;
+    min-width: 0;
+    height: 56px;
+  }
+
+  .nav-logo-image {
+    display: block;
+    width: 125px;
+    height: 45px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    margin-left: auto;
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .nav-theme-toggle {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .nav-toggle {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+}

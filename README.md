@@ -199,8 +199,8 @@ All major development milestones for this release have been completed.
 
 This repository represents the latest stage of my personal portfolio development:
 
-- **Portfolio 1.0** - My first personal portfolio website, introducing my professional profile and technical background.
-- **Portfolio 2.0** - A redesigned version with improved visual presentation, structure, and content organization.
+- **[Portfolio 1.0](https://github.com/imammularif/My-Portofolio-1.0)** - My first personal portfolio website, introducing my professional profile and technical background.
+- **[Portfolio V2.0](https://github.com/imammularif/portfolio-V2.0)** - A redesigned version with improved visual presentation, structure, and content organization.
 - **Personal Portfolio (React)** - The latest iteration, rebuilt with React and modern frontend technologies to provide a more refined design, interactive experience, and professional presentation.
 
 Each version represents a step forward in improving how I communicate my professional background, technical capabilities, and development journey.

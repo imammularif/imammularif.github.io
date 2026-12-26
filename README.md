@@ -1,5 +1,14 @@
-
 # Imammul Arif - Personal Portfolio
+
+<p align="center">
+  <img src="ss/hero-light.png" width="100%" alt="Imammul Arif Personal Portfolio - Light Mode">
+</p>
+
+<p align="center">
+  <em>Personal Portfolio · React · Vite · Product Operations · Data Analytics · SQL</em>
+</p>
+
+---
 
 A modern, responsive, and interactive personal portfolio website built to showcase my professional profile, career journey, technical expertise, selected projects, certifications, and achievements.
 
@@ -190,9 +199,9 @@ All major development milestones for this release have been completed.
 
 This repository represents the latest stage of my personal portfolio development:
 
-- **Portfolio 1.0** — My first personal portfolio website, introducing my professional profile and technical background.
-- **Portfolio 2.0** — A redesigned version with improved visual presentation, structure, and content organization.
-- **Personal Portfolio (React)** — The latest iteration, rebuilt with React and modern frontend technologies to provide a more refined design, interactive experience, and professional presentation.
+- **Portfolio 1.0** - My first personal portfolio website, introducing my professional profile and technical background.
+- **Portfolio 2.0** - A redesigned version with improved visual presentation, structure, and content organization.
+- **Personal Portfolio (React)** - The latest iteration, rebuilt with React and modern frontend technologies to provide a more refined design, interactive experience, and professional presentation.
 
 Each version represents a step forward in improving how I communicate my professional background, technical capabilities, and development journey.
 
